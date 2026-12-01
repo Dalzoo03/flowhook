@@ -2,7 +2,7 @@ name: Azure demo CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [dev]
     paths: ['backend/**', 'demo/receiver/**', 'infra/compose.azure.yaml', 'scripts/deploy-azure.sh', 'scripts/azure-deploy.py', 'scripts/tests/**', '.github/workflows/azure-deploy.yml']
   pull_request:
     paths: ['backend/**', 'demo/receiver/**', 'infra/compose.azure.yaml', 'scripts/deploy-azure.sh', 'scripts/azure-deploy.py', 'scripts/tests/**', '.github/workflows/azure-deploy.yml']
@@ -38,7 +38,7 @@ jobs:
 
   deploy:
     needs: verify
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: demo
