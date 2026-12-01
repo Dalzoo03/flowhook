@@ -32,17 +32,18 @@ SPRING_PROFILES_ACTIVE=local ./scripts/backend.sh
 | 인증 | 세션+CSRF, 프로젝트 소유권, 접수 전용 API 키·폐기 |
 | 전달 | 고정 URL·본문, 회차별 최대5회, lease 복구, 명시적 DEAD 재처리 |
 | 관리 화면 | 프로젝트·대상·키·이벤트·전달·상세·재처리 |
-| 테스트 | JUnit162개, 수신기 HTTP 자체 검사, 빌드 성공 |
+| 테스트 | 최신 로컬 전체 JUnit167개(040), 이후 GitHub 새 runner 검증 성공(042) |
 | Docker | 앱/수신기 비root 실행, 격리 Compose에서 서명 송신 성공 |
 | 지표·작은 부하 | 25건 접수202·SUCCEEDED, 성공 counter 증가25 |
 | Redis / Kafka / Kubernetes | 실제 격리 실험과 관측 결과 기록 |
-| CI / CD | 기존 테스트 CI 유지. 수동 이미지 게시·배포 준비, 원격 실행은 안 함 |
+| CI / CD | GitHub 테스트→ECR 게시→Azure 앱VM2대 자동 배포 실제 성공(042) |
 
 일반 외부 URL 송신·공개 회원가입·endpoint별 서명키 관리·운영 HA는 아직 지원하지 않는다. local은 `127.0.0.1`, Compose demo는 내부 `receiver`만 송신한다.
 
 ## 문서
 
 - [진행 현황과 검증 근거](docs/STATUS.md)
+- [원래 목표 대비 전체 정리](docs/PROJECT_REVIEW.md)
 - [실행·설정 설명](docs/GETTING_STARTED.md)
 - [자동 전송·재처리 실습](docs/SEND_ONCE.md)
 - [백엔드 API·구조](backend/README.md)
@@ -50,4 +51,6 @@ SPRING_PROFILES_ACTIVE=local ./scripts/backend.sh
 - [Redis](experiments/redis/README.md) · [Kafka](experiments/kafka/README.md) · [Kubernetes](experiments/kubernetes/README.md)
 - [기획·명세·학습 로드맵](docs/README.md) · [pi 하네스](docs/PI_HARNESS.md)
 
-이번 작업은 로컬 수정 상태이며 커밋·푸시·공개 배포는 하지 않았다.
+2026-12-01 기준 핵심 서비스와 제한된 Azure 배포를 검증했다. 공개 HTTPS 및 원래 명세 전체 인수 완료는 아직이다. [원래 목표 대비 현황과 다음 순서](docs/PROJECT_REVIEW.md)를 참고한다.
+
+개발 통합·Azure 실습 배포 브랜치는 `dev`, 검증 버전 보관은 `main`이다. [브랜치 운영](docs/BRANCH_WORKFLOW.md).

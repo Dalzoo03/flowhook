@@ -1,0 +1,360 @@
+{
+  "recordedAt": "2026-12-01T07:19:12.987209+00:00",
+  "action": "Moved untracked filename-2 duplicates outside repository; originals unchanged; reversible backup",
+  "backupDirectory": "/Users/dalzoo/.flowhook-infra/duplicate-backups/20261201T071912Z",
+  "total": 50,
+  "identical": 48,
+  "different": 2,
+  "files": [
+    {
+      "duplicate": "backend/src/main/java/dev/flowhook/deliveries/DeliveryQueries 2.java",
+      "original": "backend/src/main/java/dev/flowhook/deliveries/DeliveryQueries.java",
+      "identical": true,
+      "sha256": "c41bac1a0499a8280640d0130e822d3fa3d017168d045f59d1b6a4e8132bc1f1",
+      "originalSha256": "c41bac1a0499a8280640d0130e822d3fa3d017168d045f59d1b6a4e8132bc1f1"
+    },
+    {
+      "duplicate": "backend/src/main/java/dev/flowhook/events/EventQueryController 2.java",
+      "original": "backend/src/main/java/dev/flowhook/events/EventQueryController.java",
+      "identical": true,
+      "sha256": "4fd270cbe515ec79cfb2f17db171ce137e62200a889abebdd8a4e5fbb8cc6ed8",
+      "originalSha256": "4fd270cbe515ec79cfb2f17db171ce137e62200a889abebdd8a4e5fbb8cc6ed8"
+    },
+    {
+      "duplicate": "backend/src/main/resources/db/migration/V7__delivery_replays 2.sql",
+      "original": "backend/src/main/resources/db/migration/V7__delivery_replays.sql",
+      "identical": true,
+      "sha256": "65286ba3ec9eaef1a8511715c1b7c34de50a1b974c8a1ead2185e418b13281f7",
+      "originalSha256": "65286ba3ec9eaef1a8511715c1b7c34de50a1b974c8a1ead2185e418b13281f7"
+    },
+    {
+      "duplicate": "backend/src/test/java/dev/flowhook/deliveries/DeliveryManagementTest 2.java",
+      "original": "backend/src/test/java/dev/flowhook/deliveries/DeliveryManagementTest.java",
+      "identical": true,
+      "sha256": "8fc556512dbf75adcb803eb5b0f4634339763c733e506fef887420633e37383d",
+      "originalSha256": "8fc556512dbf75adcb803eb5b0f4634339763c733e506fef887420633e37383d"
+    },
+    {
+      "duplicate": "backend/src/test/java/dev/flowhook/deliveries/DeliverySearchIndexTest 2.java",
+      "original": "backend/src/test/java/dev/flowhook/deliveries/DeliverySearchIndexTest.java",
+      "identical": true,
+      "sha256": "48c1f9e499f416ac3df21a56f15d473ee612be2a1cd011838c6b37b35f46e40f",
+      "originalSha256": "48c1f9e499f416ac3df21a56f15d473ee612be2a1cd011838c6b37b35f46e40f"
+    },
+    {
+      "duplicate": "docs/TECHNICAL_DECISIONS 2.md",
+      "original": "docs/TECHNICAL_DECISIONS.md",
+      "identical": true,
+      "sha256": "0a88fd3cce969a6084c705c15dc3d8b639d6f67a33577766be248c7413205aef",
+      "originalSha256": "0a88fd3cce969a6084c705c15dc3d8b639d6f67a33577766be248c7413205aef"
+    },
+    {
+      "duplicate": "docs/progress/017-auth-projects 2.md",
+      "original": "docs/progress/017-auth-projects.md",
+      "identical": true,
+      "sha256": "e4eba70f1f132020e3358d925f8e8c9c7177c9caf5cd76bb365a63f550e9b2df",
+      "originalSha256": "e4eba70f1f132020e3358d925f8e8c9c7177c9caf5cd76bb365a63f550e9b2df"
+    },
+    {
+      "duplicate": "docs/progress/024-endpoint-event-type-limit 2.md",
+      "original": "docs/progress/024-endpoint-event-type-limit.md",
+      "identical": true,
+      "sha256": "8b00024f152eb31376c08938f21af277e0ebf2e4c79f30551d2f56ac172f47e2",
+      "originalSha256": "8b00024f152eb31376c08938f21af277e0ebf2e4c79f30551d2f56ac172f47e2"
+    },
+    {
+      "duplicate": "docs/progress/025-delivery-search-index 2.md",
+      "original": "docs/progress/025-delivery-search-index.md",
+      "identical": true,
+      "sha256": "846797ed6e8804ce7e43de603aeb1db41732ef6f0dde868776c524639d8cdcca",
+      "originalSha256": "846797ed6e8804ce7e43de603aeb1db41732ef6f0dde868776c524639d8cdcca"
+    },
+    {
+      "duplicate": "docs/progress/026-deployment-readiness-check 2.md",
+      "original": "docs/progress/026-deployment-readiness-check.md",
+      "identical": true,
+      "sha256": "003b7d130d5edc093ef7caed3dc2bfb3d64ed9714d95d0197e8eb35f4230f5c4",
+      "originalSha256": "003b7d130d5edc093ef7caed3dc2bfb3d64ed9714d95d0197e8eb35f4230f5c4"
+    },
+    {
+      "duplicate": "docs/progress/027-decision-evidence 2.md",
+      "original": "docs/progress/027-decision-evidence.md",
+      "identical": true,
+      "sha256": "49d0ba646e227c6eadd08b721719ab8fc1abbc59f0128509eb0e2db5459a2e08",
+      "originalSha256": "49d0ba646e227c6eadd08b721719ab8fc1abbc59f0128509eb0e2db5459a2e08"
+    },
+    {
+      "duplicate": "docs/progress/028-retrospective-measurement 2.md",
+      "original": "docs/progress/028-retrospective-measurement.md",
+      "identical": true,
+      "sha256": "599eabc20c199de40073c364d01e6e7daf9b808207117b81de11554eabd79067",
+      "originalSha256": "599eabc20c199de40073c364d01e6e7daf9b808207117b81de11554eabd79067"
+    },
+    {
+      "duplicate": "docs/progress/029-real-deployment-recovery 2.md",
+      "original": "docs/progress/029-real-deployment-recovery.md",
+      "identical": true,
+      "sha256": "89ec933eeeccf3c3e57a4ab9540e8ab1a05d82348307ad370c54b4ec6d71cfdf",
+      "originalSha256": "89ec933eeeccf3c3e57a4ab9540e8ab1a05d82348307ad370c54b4ec6d71cfdf"
+    },
+    {
+      "duplicate": "docs/progress/030-ecr-repository 2.md",
+      "original": "docs/progress/030-ecr-repository.md",
+      "identical": true,
+      "sha256": "35bcabd4a44f5c829ad4d9a02c42eff63110e8df2f8af95b777bd62d0b8bec03",
+      "originalSha256": "35bcabd4a44f5c829ad4d9a02c42eff63110e8df2f8af95b777bd62d0b8bec03"
+    },
+    {
+      "duplicate": "docs/progress/031-ecr-image-push 2.md",
+      "original": "docs/progress/031-ecr-image-push.md",
+      "identical": true,
+      "sha256": "3bbca2532eef995408f74fcf0a9f32801312ac66eb6739bda48759393a7d7575",
+      "originalSha256": "3bbca2532eef995408f74fcf0a9f32801312ac66eb6739bda48759393a7d7575"
+    },
+    {
+      "duplicate": "docs/progress/032-ecr-receiver-push 2.md",
+      "original": "docs/progress/032-ecr-receiver-push.md",
+      "identical": true,
+      "sha256": "66d0449556486b14f1d9766145354f0c230d71285c490ff1a69528d86eed8a47",
+      "originalSha256": "66d0449556486b14f1d9766145354f0c230d71285c490ff1a69528d86eed8a47"
+    },
+    {
+      "duplicate": "docs/progress/033-azure-cli-install 2.md",
+      "original": "docs/progress/033-azure-cli-install.md",
+      "identical": true,
+      "sha256": "686f47208faf84afceeb91819085da921dc515b178f2d16ecdf7d13ee6c9a55c",
+      "originalSha256": "686f47208faf84afceeb91819085da921dc515b178f2d16ecdf7d13ee6c9a55c"
+    },
+    {
+      "duplicate": "docs/progress/034-postgresql-preflight 2.md",
+      "original": "docs/progress/034-postgresql-preflight.md",
+      "identical": true,
+      "sha256": "900f1d6d4859ff945f73766b814dfa15de75c709df18a228368c6960c9f863d9",
+      "originalSha256": "900f1d6d4859ff945f73766b814dfa15de75c709df18a228368c6960c9f863d9"
+    },
+    {
+      "duplicate": "docs/progress/035-azure-postgresql 2.md",
+      "original": "docs/progress/035-azure-postgresql.md",
+      "identical": true,
+      "sha256": "5aa45f7ae028b1259c9b1f0e616bd046326475d075d77d0a9433397ff5331196",
+      "originalSha256": "5aa45f7ae028b1259c9b1f0e616bd046326475d075d77d0a9433397ff5331196"
+    },
+    {
+      "duplicate": "docs/progress/036-azure-region-recovery 2.md",
+      "original": "docs/progress/036-azure-region-recovery.md",
+      "identical": true,
+      "sha256": "2f372dea3d39d25559c9760ddd4c261b227291dfcf61f54f39ee646b501653a8",
+      "originalSha256": "2f372dea3d39d25559c9760ddd4c261b227291dfcf61f54f39ee646b501653a8"
+    },
+    {
+      "duplicate": "docs/progress/037-azure-deployment 2.md",
+      "original": "docs/progress/037-azure-deployment.md",
+      "identical": true,
+      "sha256": "f65fb534bb97e930601ff70ee26e616b7c355767c34a73531693952765ac2c42",
+      "originalSha256": "f65fb534bb97e930601ff70ee26e616b7c355767c34a73531693952765ac2c42"
+    },
+    {
+      "duplicate": "docs/progress/038-azure-ci-cd 2.md",
+      "original": "docs/progress/038-azure-ci-cd.md",
+      "identical": true,
+      "sha256": "ba4086d7803a1cf24a7b270b7b0a36c27e4636ccdddacbfeb44aa13a6f809a92",
+      "originalSha256": "ba4086d7803a1cf24a7b270b7b0a36c27e4636ccdddacbfeb44aa13a6f809a92"
+    },
+    {
+      "duplicate": "docs/progress/039-grafana-observability 2.md",
+      "original": "docs/progress/039-grafana-observability.md",
+      "identical": true,
+      "sha256": "ee74b2a3c06e325aaa76327ecdbb516c55196c5b73e1386e0fa6a2b30458750f",
+      "originalSha256": "ee74b2a3c06e325aaa76327ecdbb516c55196c5b73e1386e0fa6a2b30458750f"
+    },
+    {
+      "duplicate": "docs/progress/040-session-and-load-observer 2.md",
+      "original": "docs/progress/040-session-and-load-observer.md",
+      "identical": true,
+      "sha256": "052b671bed08fbc111241e911694d4ad0cab7d188661b79702adddf4a5a03621",
+      "originalSha256": "052b671bed08fbc111241e911694d4ad0cab7d188661b79702adddf4a5a03621"
+    },
+    {
+      "duplicate": "docs/progress/041-two-app-lb-faults 2.md",
+      "original": "docs/progress/041-two-app-lb-faults.md",
+      "identical": true,
+      "sha256": "f2abe256b20dd28d3b154b3865f89023ffcb7775ec808e857c568822649f02a5",
+      "originalSha256": "f2abe256b20dd28d3b154b3865f89023ffcb7775ec808e857c568822649f02a5"
+    },
+    {
+      "duplicate": "docs/progress/042-github-cd-execution 2.md",
+      "original": "docs/progress/042-github-cd-execution.md",
+      "identical": false,
+      "sha256": "12633e5d71019d5e63a9e84cc652f21689a177d5a43d99a0af8716af0ef9bd0e",
+      "originalSha256": "cef99d708a13a6291ab1f91401251ed2987b63d57561e33313043b6dd4a79528"
+    },
+    {
+      "duplicate": "docs/superpowers/plans/2026-11-18-service-and-experiments 2.md",
+      "original": "docs/superpowers/plans/2026-11-18-service-and-experiments.md",
+      "identical": true,
+      "sha256": "b72ea885c13c059c2ecfd49fc55f6078f50d60112b74217bc8c99ef8b2ecab20",
+      "originalSha256": "b72ea885c13c059c2ecfd49fc55f6078f50d60112b74217bc8c99ef8b2ecab20"
+    },
+    {
+      "duplicate": "experiments/kafka/README 2.md",
+      "original": "experiments/kafka/README.md",
+      "identical": true,
+      "sha256": "0a4ca9e75b2ca5e4dd60824e8c26e7feaec4e59f8b08db8c54c05057db4deeb0",
+      "originalSha256": "0a4ca9e75b2ca5e4dd60824e8c26e7feaec4e59f8b08db8c54c05057db4deeb0"
+    },
+    {
+      "duplicate": "experiments/kafka/run 2.py",
+      "original": "experiments/kafka/run.py",
+      "identical": true,
+      "sha256": "c5b54422e3f255067d194dc6140ba4b5fe0710c079a897c1a388139faeacb3b9",
+      "originalSha256": "c5b54422e3f255067d194dc6140ba4b5fe0710c079a897c1a388139faeacb3b9"
+    },
+    {
+      "duplicate": "experiments/kubernetes/README 2.md",
+      "original": "experiments/kubernetes/README.md",
+      "identical": true,
+      "sha256": "b84e13eb7c1dc02fd75c01aa73cc73ae18fbb3dd6a9e60fefb7034eaf651393e",
+      "originalSha256": "b84e13eb7c1dc02fd75c01aa73cc73ae18fbb3dd6a9e60fefb7034eaf651393e"
+    },
+    {
+      "duplicate": "experiments/kubernetes/kind 2.yaml",
+      "original": "experiments/kubernetes/kind.yaml",
+      "identical": true,
+      "sha256": "34fb184f4f03d2e653b1d668bc8ba366de66d349b4e437c1aca96b40bf272a7c",
+      "originalSha256": "34fb184f4f03d2e653b1d668bc8ba366de66d349b4e437c1aca96b40bf272a7c"
+    },
+    {
+      "duplicate": "experiments/kubernetes/lab 2.yaml",
+      "original": "experiments/kubernetes/lab.yaml",
+      "identical": true,
+      "sha256": "fb0140f01e9594fc49820abee6a590b0374a1f523d0b9dba055f2e338b7f2d49",
+      "originalSha256": "fb0140f01e9594fc49820abee6a590b0374a1f523d0b9dba055f2e338b7f2d49"
+    },
+    {
+      "duplicate": "experiments/kubernetes/run 2.py",
+      "original": "experiments/kubernetes/run.py",
+      "identical": true,
+      "sha256": "531f712158cfb56e10306ee0ffccf0d1490d2aa8eefc16df50add6a1730ad469",
+      "originalSha256": "531f712158cfb56e10306ee0ffccf0d1490d2aa8eefc16df50add6a1730ad469"
+    },
+    {
+      "duplicate": "experiments/redis/run 2.py",
+      "original": "experiments/redis/run.py",
+      "identical": true,
+      "sha256": "299227de386fc3517078712d0a96edec2093577d47bebff6dd4db17b0c7aa85d",
+      "originalSha256": "299227de386fc3517078712d0a96edec2093577d47bebff6dd4db17b0c7aa85d"
+    },
+    {
+      "duplicate": "infra/AZURE 2.md",
+      "original": "infra/AZURE.md",
+      "identical": false,
+      "sha256": "51e6307efc7f0b0dc4caf92cb9b671eb9cd112980276b179d815b2d744d05888",
+      "originalSha256": "36b0807a6d1a2ef1cbdfe8cd4f0362f4889c909f6965fff41eb30a2332ee2b85"
+    },
+    {
+      "duplicate": "infra/README 2.md",
+      "original": "infra/README.md",
+      "identical": true,
+      "sha256": "5262e585baa4ab8e65a3b866c499fc36960dc8b68081f63f5c39986f5acb2370",
+      "originalSha256": "5262e585baa4ab8e65a3b866c499fc36960dc8b68081f63f5c39986f5acb2370"
+    },
+    {
+      "duplicate": "infra/compose.azure 2.yaml",
+      "original": "infra/compose.azure.yaml",
+      "identical": true,
+      "sha256": "665b9820315ca6bb78e57a02f88f94438c52ff865a8a50fadd589bbcafef29e4",
+      "originalSha256": "665b9820315ca6bb78e57a02f88f94438c52ff865a8a50fadd589bbcafef29e4"
+    },
+    {
+      "duplicate": "infra/compose.images 2.yaml",
+      "original": "infra/compose.images.yaml",
+      "identical": true,
+      "sha256": "c7ff41213d9486b1f753f3ed45c662dcc6afe7b5cd1432d3f540cb70f5f3a864",
+      "originalSha256": "c7ff41213d9486b1f753f3ed45c662dcc6afe7b5cd1432d3f540cb70f5f3a864"
+    },
+    {
+      "duplicate": "scripts/azure-deploy 2.py",
+      "original": "scripts/azure-deploy.py",
+      "identical": true,
+      "sha256": "036cfbf394a560388d89d11b8a9ebf64ce8b970b372238975589c503e77082cc",
+      "originalSha256": "036cfbf394a560388d89d11b8a9ebf64ce8b970b372238975589c503e77082cc"
+    },
+    {
+      "duplicate": "scripts/azure-failover-check 2.py",
+      "original": "scripts/azure-failover-check.py",
+      "identical": true,
+      "sha256": "d8666febdf5c935519d95bdc0d295f2b7321df13a4e485ae4bcde4ec8ace55a1",
+      "originalSha256": "d8666febdf5c935519d95bdc0d295f2b7321df13a4e485ae4bcde4ec8ace55a1"
+    },
+    {
+      "duplicate": "scripts/container-smoke 2.py",
+      "original": "scripts/container-smoke.py",
+      "identical": true,
+      "sha256": "77fafdfc3246d18339d266c500b88c719b802b55abe447c969fa152ef07a9834",
+      "originalSha256": "77fafdfc3246d18339d266c500b88c719b802b55abe447c969fa152ef07a9834"
+    },
+    {
+      "duplicate": "scripts/deploy-azure 2.sh",
+      "original": "scripts/deploy-azure.sh",
+      "identical": true,
+      "sha256": "174c7318bb2a2fe65854556d6e2759327d03f44bd0ea3c5d11f4393f39df1198",
+      "originalSha256": "174c7318bb2a2fe65854556d6e2759327d03f44bd0ea3c5d11f4393f39df1198"
+    },
+    {
+      "duplicate": "scripts/deploy-demo 2.sh",
+      "original": "scripts/deploy-demo.sh",
+      "identical": true,
+      "sha256": "73f2b7cb9f3754fd69bc7ac62c65e7a74f540c87d0e4481d2bd4f060feb1b123",
+      "originalSha256": "73f2b7cb9f3754fd69bc7ac62c65e7a74f540c87d0e4481d2bd4f060feb1b123"
+    },
+    {
+      "duplicate": "scripts/deploy-smoke 2.py",
+      "original": "scripts/deploy-smoke.py",
+      "identical": true,
+      "sha256": "914010cadb09258ef9bb33d8bfeeca8586fd9776c4ead09eb120b51ddaf6ff69",
+      "originalSha256": "914010cadb09258ef9bb33d8bfeeca8586fd9776c4ead09eb120b51ddaf6ff69"
+    },
+    {
+      "duplicate": "scripts/load-check 2.py",
+      "original": "scripts/load-check.py",
+      "identical": true,
+      "sha256": "913f114a00383b68bffe3c45926f9f6e59546a5993eb412cd9c3ef812642f067",
+      "originalSha256": "913f114a00383b68bffe3c45926f9f6e59546a5993eb412cd9c3ef812642f067"
+    },
+    {
+      "duplicate": "scripts/tests/test_azure_deploy_payload 2.py",
+      "original": "scripts/tests/test_azure_deploy_payload.py",
+      "identical": true,
+      "sha256": "8f4f304b49480f6fe836e2cda5c001afb521468efe828f65a7d4b0a29b12ff55",
+      "originalSha256": "8f4f304b49480f6fe836e2cda5c001afb521468efe828f65a7d4b0a29b12ff55"
+    },
+    {
+      "duplicate": "scripts/tests/test_deploy_azure 2.py",
+      "original": "scripts/tests/test_deploy_azure.py",
+      "identical": true,
+      "sha256": "998495dae1bea73cab0810c803f7a3fa22fe5356fd600fe88218e8bfccaa7dea",
+      "originalSha256": "998495dae1bea73cab0810c803f7a3fa22fe5356fd600fe88218e8bfccaa7dea"
+    },
+    {
+      "duplicate": "scripts/tests/test_deploy_demo 2.py",
+      "original": "scripts/tests/test_deploy_demo.py",
+      "identical": true,
+      "sha256": "ac0922df48d494c32f9cc3b56a44ac7a19f4c41c9561739523a546980f4749cc",
+      "originalSha256": "ac0922df48d494c32f9cc3b56a44ac7a19f4c41c9561739523a546980f4749cc"
+    },
+    {
+      "duplicate": "scripts/tests/test_load_observer 2.py",
+      "original": "scripts/tests/test_load_observer.py",
+      "identical": true,
+      "sha256": "737f9d8607632e10e40f539e3abbbb7194a6ce7a1bc91a5047f2759a897575ec",
+      "originalSha256": "737f9d8607632e10e40f539e3abbbb7194a6ce7a1bc91a5047f2759a897575ec"
+    },
+    {
+      "duplicate": "scripts/tests/test_load_target 2.py",
+      "original": "scripts/tests/test_load_target.py",
+      "identical": true,
+      "sha256": "31a1695c8a0bf97b5464d190a206ee8d7775f6d6a90b730d209be345b0a2d44d",
+      "originalSha256": "31a1695c8a0bf97b5464d190a206ee8d7775f6d6a90b730d209be345b0a2d44d"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 ## 먼저 읽을 문서
 
-작업을 이어갈 때는 [현재 진행 현황](STATUS.md)과 [최종 통합 기록](progress/023-service-integration.md)을 먼저 읽는다.
+작업을 이어갈 때는 [현재 진행 현황](STATUS.md)과 [목표 대비 전체 정리](PROJECT_REVIEW.md), 해당 작업의 최신 progress를 먼저 읽는다. 023은 당시 통합 검증 기록이다.
 
 처음 실행한다면 [기초 세팅 설명서](GETTING_STARTED.md)와 [작업 기록](progress/001-health-api.md)부터 읽는다.
 

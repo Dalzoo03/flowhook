@@ -75,3 +75,7 @@ Grafana는최종점검중384MiB제한에서응답지연/메모리압박을관측
 ## GitHub CI/CD 실제 실행 확인
 
 2026-12-01 main5507f3c의[Actions attempt2](https://github.com/Dalzoo03/flowhook/actions/runs/46572124989/attempts/2)에서OIDC→ECR commit SHA게시→두VM순차digest배포/readiness성공. 위의미실행설명은당시상태다. GitHub는이저장소에immutable subject를사용하므로trust는실제OIDC메타데이터의저장소고유ID/environment:demo와일치해야한다. 긴수명키는업로드하지않았다. 새main의관련앱/배포파일변경은자동배포되고PR은verify만실행된다. 상세결과는docs/progress/042-github-cd-execution.md와원본JSON에보존한다.
+
+## 배포 브랜치 변경 — 2026-12-01
+
+현재Azure환경은dev에서배포한다. main의관련파일push로배포하지않는다. demo환경허용branch도dev하나. 기존042의main설명은당시실행기록이다. [브랜치운영](../docs/BRANCH_WORKFLOW.md).
