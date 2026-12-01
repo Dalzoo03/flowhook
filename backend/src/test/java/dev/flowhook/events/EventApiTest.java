@@ -25,8 +25,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@org.springframework.test.annotation.DirtiesContext(classMode=org.springframework.test.annotation.DirtiesContext.ClassMode.AFTER_CLASS)
 @SpringBootTest
 @AutoConfigureMockMvc
+@org.springframework.context.annotation.Import(dev.flowhook.test.TestAuthConfiguration.class)
 @Testcontainers
 class EventApiTest {
     @Container
@@ -242,6 +244,8 @@ class EventApiTest {
                 .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Swagger UI")));
         mvc.perform(get("/v3/api-docs"))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.components.securitySchemes.eventApiKey.scheme").value("bearer"))
+                .andExpect(jsonPath("$.paths['/v1/events'].post.security[0].eventApiKey").isArray())
                 .andExpect(jsonPath("$.paths['/v1/events'].post.requestBody.required").value(true))
                 .andExpect(jsonPath("$.paths['/v1/events'].post.requestBody.content['application/json'].schema['$ref']")
                         .value("#/components/schemas/EventInput"))

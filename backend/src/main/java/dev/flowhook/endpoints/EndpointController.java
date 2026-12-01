@@ -35,9 +35,15 @@ public class EndpointController {
         return service.findAll(projectId);
     }
 
+    @PatchMapping("/{endpointId}")
+    public Endpoint update(@PathVariable long projectId,@PathVariable long endpointId,@RequestBody UpdateEndpointRequest request) {
+        return service.update(projectId,endpointId,request.name(),request.url(),request.eventType(),request.active());
+    }
+    public record UpdateEndpointRequest(String name,String url,String eventType,boolean active){}
+
     public record CreateEndpointRequest(
             @Schema(example = "배송 서비스") String name,
             @Schema(example = "https://partner.example.com/webhooks") String url,
-            @Schema(example = "order.created") String eventType) {
+            @Schema(example = "order.created", minLength = 1, maxLength = 128) String eventType) {
     }
 }

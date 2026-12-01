@@ -19,6 +19,9 @@ repositories {
 }
 
 sourceSets {
+    kafkaExperiment {
+        java.srcDirs = ['../experiments/kafka/src/main/java']
+    }
     receiver {
         java.srcDirs = ['../demo/receiver']
         resources.srcDirs = ['../demo/receiver/resources']
@@ -35,6 +38,10 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.session:spring-session-jdbc'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
 	implementation 'org.springframework.boot:spring-boot-starter-flyway'
 	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0'
 	runtimeOnly 'org.postgresql:postgresql'
@@ -43,6 +50,9 @@ dependencies {
 	testImplementation 'org.testcontainers:testcontainers-postgresql'
 	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testImplementation 'org.springframework.security:spring-security-test'
+	kafkaExperimentImplementation 'org.apache.kafka:kafka-clients'
+	kafkaExperimentRuntimeOnly 'org.postgresql:postgresql'
 	receiverImplementation 'org.flywaydb:flyway-core'
 	receiverRuntimeOnly 'org.flywaydb:flyway-database-postgresql'
 	receiverRuntimeOnly 'org.postgresql:postgresql'
@@ -50,6 +60,7 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+    systemProperty 'flowhook.bootstrap.password', 'test-admin-password-2026'
 }
 
 tasks.named('compileTestJava') {
@@ -69,4 +80,18 @@ tasks.register('receiverCheck', JavaExec) {
     dependsOn tasks.named('receiverClasses')
     classpath = sourceSets.receiver.runtimeClasspath
     mainClass = 'ReceiverTest'
+}
+
+tasks.register('receiverDistribution', Sync) {
+    dependsOn tasks.named('receiverClasses')
+    into layout.buildDirectory.dir('receiver-distribution')
+    from(sourceSets.receiver.output) { into 'classes' }
+    from(sourceSets.main.output) { into 'classes' }
+    from(configurations.receiverRuntimeClasspath) { into 'lib' }
+}
+
+tasks.register('kafkaExperiment', JavaExec) {
+    dependsOn tasks.named('kafkaExperimentClasses')
+    classpath = sourceSets.kafkaExperiment.runtimeClasspath
+    mainClass = 'dev.flowhook.experiments.KafkaOutboxLab'
 }

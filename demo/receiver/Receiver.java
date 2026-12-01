@@ -26,11 +26,16 @@ public final class Receiver implements AutoCloseable {
     }
 
     static Receiver start(int port, int delayMillis, PrintStream log, ReceiverStore store, WebhookSignature signature) throws IOException {
+        return start(port, delayMillis, log, store, signature, "127.0.0.1");
+    }
+
+    private static Receiver start(int port,int delayMillis,PrintStream log,ReceiverStore store,WebhookSignature signature,String address) throws IOException {
+        if (!java.util.Set.of("127.0.0.1", "0.0.0.0").contains(address)) throw new IllegalArgumentException("Invalid bind address");
         java.util.Objects.requireNonNull(signature);
         if (port < 0 || port > 65535 || delayMillis < 0 || delayMillis > 30000) {
             throw new IllegalArgumentException("포트는 0~65535, 지연은 0~30000ms 범위여야 합니다.");
         }
-        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
+        HttpServer server = HttpServer.create(new InetSocketAddress(address, port), 0);
         // shortcut: 로컬 소량 요청 실습용 풀이다. 부하 실험 전에는 유한 대기열과 거절 정책을 적용한다.
         ExecutorService executor = Executors.newFixedThreadPool(4);
         server.setExecutor(executor);
@@ -53,7 +58,7 @@ public final class Receiver implements AutoCloseable {
         ReceiverStore store = ReceiverDatabase.configuredStore();
         try { store.migrate(); }
         catch (RuntimeException exception) { throw new IllegalStateException("수신기 DB 초기화 실패. DB 설정과 실행 상태를 확인하세요."); }
-        Receiver receiver = start(port, delay, System.out, store, signature);
+        Receiver receiver = start(port, delay, System.out, store, signature, System.getenv().getOrDefault("RECEIVER_BIND_ADDRESS", "127.0.0.1"));
         Runtime.getRuntime().addShutdownHook(new Thread(receiver::close));
         System.out.println("Receiver started: http://127.0.0.1:" + receiver.port() + "/webhooks (delay=" + delay + "ms)");
     }

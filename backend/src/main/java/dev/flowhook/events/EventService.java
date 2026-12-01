@@ -20,9 +20,7 @@ public class EventService {
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED, timeout = 10)
-    public EventReceipt accept(EventRequest request) {
-        // shortcut: API 키 인증 도입 전 로컬 실습 프로젝트 1로 고정한다.
-        long projectId = 1;
+    public EventReceipt accept(long projectId, EventRequest request) {
         endpoints.lockProject(projectId);
         EventJsonValidation.validate(request);
         String data = json.writeValueAsString(request.data());

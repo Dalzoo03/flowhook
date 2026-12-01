@@ -14,8 +14,10 @@ import dev.flowhook.deliveries.LocalReceiverPolicy;
 public class EndpointService {
     private final EndpointRepository repository;
     private final LocalReceiverPolicy localReceiver;
+    private final dev.flowhook.auth.ProjectAccess access;
 
-    public EndpointService(EndpointRepository repository, LocalReceiverPolicy localReceiver) {
+    public EndpointService(EndpointRepository repository, LocalReceiverPolicy localReceiver, dev.flowhook.auth.ProjectAccess access) {
+        this.access=access;
         this.repository = repository;
         this.localReceiver = localReceiver;
     }
@@ -26,8 +28,8 @@ public class EndpointService {
         if (name == null || name.strip().isEmpty() || name.strip().length() > 80) {
             throw badRequest("이름은 공백을 제외하고 1~80자여야 합니다.");
         }
-        if (eventType == null || eventType.isBlank()) {
-            throw badRequest("구독 이벤트 유형이 필요합니다.");
+        if (eventType == null || eventType.isBlank() || eventType.length() > 128) {
+            throw badRequest("구독 이벤트 유형은 1~128자여야 합니다.");
         }
         requireHttpsUrl(url);
         repository.lockProject(projectId);
@@ -42,11 +44,19 @@ public class EndpointService {
         return repository.findAllByProjectIdOrderById(projectId).stream().map(EndpointEntity::toResponse).toList();
     }
 
+    @Transactional(timeout=10)
+    public Endpoint update(long projectId,long id,String name,String url,String eventType,boolean active) {
+        requireProject(projectId);
+        if(name==null||name.strip().isBlank()||name.strip().length()>80||eventType==null||eventType.isBlank()||eventType.length()>128) throw badRequest("이름과 이벤트 유형을 확인하세요.");
+        requireHttpsUrl(url);
+        var endpoint=repository.findById(id).filter(e->e.toResponse().projectId()==projectId)
+                .orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"전달 대상을 찾을 수 없습니다."));
+        endpoint.update(name.strip(),url,eventType,active);
+        return endpoint.toResponse();
+    }
+
     private void requireProject(long projectId) {
-        // shortcut: 프로젝트 생성·인증 구현 전에는 로컬 실습 프로젝트 1만 제공한다.
-        if (projectId != 1) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "프로젝트를 찾을 수 없습니다.");
-        }
+        access.requireOwner(projectId);
     }
 
     private void requireHttpsUrl(String value) {

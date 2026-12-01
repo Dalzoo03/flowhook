@@ -1,55 +1,53 @@
 # FlowHook
 
-이벤트를 외부 서버에 전달하고, 실패를 재시도·조회·복구하는 백엔드를 만드는 학습 프로젝트.
+이벤트를 받아 목적지별로 전달하고, 실패를 재시도·조회·복구하는 Java/Spring 백엔드 학습 프로젝트.
 
-**현재 단계: 이벤트 접수·로컬 자동 전송·자동 재시도.** 이벤트·전달 대기·시도 결과를 PostgreSQL에 저장한다. local worker가 예약 시각 이후 자동 재전송하며, 30초 lease 만료 후 불명 작업을 복구한다. 수신자는 중복 전달에도 DB 업무 장부를 한 번만 저장한다. 로컬 HMAC 서명도 검증한다. 사용자 인증·endpoint별 키 관리는 이후 단계다.
+현재는 **관리 화면·로그인·프로젝트/API 키·이벤트 접수·자동 전달·상세 검색·DEAD 재처리**를 구현했다. PostgreSQL에 작업·시도·복구 이력을 보존하고, 데모 수신기는 HMAC 서명과 DB 멱등 처리를 수행한다. Redis/Kafka/Kubernetes는 본체와 분리한 학습 실험이다.
 
-## 처음에는 이것부터
+## 실행
 
-1. [설정 설명서](docs/GETTING_STARTED.md)를 읽는다. 파일별 역할, 실행 방법, 학습 순서를 설명한다.
-2. 아래 명령으로 서버를 실행한다.
-3. 브라우저에서 `http://localhost:8080/api/health`를 연다. 코드상 기대 응답은 `{"status":"UP"}`이다.
+Docker Desktop과 기존 PostgreSQL 설정을 준비한 뒤 프로젝트 루트에서:
 
 ```bash
 docker compose --profile db up -d postgres
-./scripts/backend.sh
+./scripts/receiver.sh
 ```
 
-종료: 터미널에서 `Ctrl+C`. 첫 실행에서는 Gradle과 라이브러리를 내려받을 수 있다.
+다른 터미널에서:
 
-## 현재 준비된 것
+```bash
+SPRING_PROFILES_ACTIVE=local ./scripts/backend.sh
+```
 
-| 구성 | 상태 |
-| --- | --- |
-| Java 21 / Spring Boot 4.1.1 / Gradle 9.7.1 | 기본 프로젝트 작성, 로컬 assemble 성공 |
-| `GET /api/health` | 코드 작성, HTTP 실행 확인 미실행 |
-| 전달 대상 등록·조회 | 프로젝트 1, PostgreSQL 저장, 입력 검증·10개 제한 |
-| 이벤트 접수 | POST /v1/events, 원자적 저장·대상 고정·중복 처리 |
-| 테스트 | 별도 PostgreSQL 컨테이너에서 147개 통과, API·실제 HTTP·DB·동시성 검증 |
-| Swagger UI | 앱 실행 후 http://localhost:8080/swagger-ui/index.html |
-| 데모 수신 서버 | Java 21 독립 실행, 9090에서 200·500·지연 응답 |
-| 저장 계층 | Spring Data JPA, 선점·JSONB 비교 등은 native SQL |
-| 로컬 서명 | HMAC-SHA256, 본문·전달ID·시각 보호,5분 범위 검증 |
-| 수신자 멱등 처리 | 별도 demo_receiver 스키마, 동시 중복·응답 유실·재시작에도 업무 장부 한 건 |
-| DB 구조 관리 | Flyway V1·V2·V3·V4·V5, 기존 데이터 보존 |
-| 실제 송신 | local 프로필에서 자동 전송·자동 재시도, 수동 API도 유지 |
-| Docker / PostgreSQL | 로컬 PostgreSQL 사용, 앱+DB Compose 설정 작성 |
-| GitHub Actions | PostgreSQL 테스트·빌드 CI 구성, 실행 결과는 Actions에서 확인 |
-| Git | 현재까지의 구현을 첫 커밋으로 기록 |
-| pi | 기존 계정 설정 유지, 프로젝트 확장 작성, 실제 로딩 미확인 |
+기존 구버전 앱은 먼저 종료한다. 새 앱이 Flyway V6/V7을 적용한다. 기존 프로젝트와 데이터는 admin 소유로 보존된다.
+브라우저에서 http://localhost:8080/ 를 연다. 아이디는 `admin`, 첫 비밀번호는 직접 지정한 `FLOWHOOK_ADMIN_PASSWORD` 또는 프로젝트의 비공개 `.local/admin-password` 파일에서 직접 확인한다. 파일·키 내용은 Git에 올리지 않는다. 이미 활성화한 계정의 비밀번호는 재시작으로 바뀌지 않는다.
+
+관리 화면에서 전달 대상을 확인하고 API 키를 발급한다. **이벤트 접수에는 로그인 세션 대신 `Authorization: Bearer <API키>`가 필요하다.** 원문 키는 발급 때만 표시한다.
+
+## 확인한 것
+
+| 구성 | 구현·검증 |
+|---|---|
+| Java21 / Spring MVC / JPA / PostgreSQL / Flyway V1~V8 | 기존 데이터·이력 보존, Hibernate 스키마 검증 |
+| 인증 | 세션+CSRF, 프로젝트 소유권, 접수 전용 API 키·폐기 |
+| 전달 | 고정 URL·본문, 회차별 최대5회, lease 복구, 명시적 DEAD 재처리 |
+| 관리 화면 | 프로젝트·대상·키·이벤트·전달·상세·재처리 |
+| 테스트 | JUnit162개, 수신기 HTTP 자체 검사, 빌드 성공 |
+| Docker | 앱/수신기 비root 실행, 격리 Compose에서 서명 송신 성공 |
+| 지표·작은 부하 | 25건 접수202·SUCCEEDED, 성공 counter 증가25 |
+| Redis / Kafka / Kubernetes | 실제 격리 실험과 관측 결과 기록 |
+| CI / CD | 기존 테스트 CI 유지. 수동 이미지 게시·배포 준비, 원격 실행은 안 함 |
+
+일반 외부 URL 송신·공개 회원가입·endpoint별 서명키 관리·운영 HA는 아직 지원하지 않는다. local은 `127.0.0.1`, Compose demo는 내부 `receiver`만 송신한다.
 
 ## 문서
 
-- [현재 진행 현황](docs/STATUS.md)
-- [Swagger로 자동 전송 실습](docs/SEND_ONCE.md)
-- [데모 수신 서버 실행·실습](demo/receiver/README.md)
-- [Flyway 설명과 사용법](docs/FLYWAY.md)
-- [설정 설명과 첫 학습](docs/GETTING_STARTED.md)
-- [백엔드 실행 방법](backend/README.md)
-- [pi 사용법](docs/PI_HARNESS.md)
-- [이번 작업 기록](docs/progress/001-health-api.md)
-- [기획서·PRD·로드맵](docs/README.md)
+- [진행 현황과 검증 근거](docs/STATUS.md)
+- [실행·설정 설명](docs/GETTING_STARTED.md)
+- [자동 전송·재처리 실습](docs/SEND_ONCE.md)
+- [백엔드 API·구조](backend/README.md)
+- [컨테이너·CD 준비](infra/README.md)
+- [Redis](experiments/redis/README.md) · [Kafka](experiments/kafka/README.md) · [Kubernetes](experiments/kubernetes/README.md)
+- [기획·명세·학습 로드맵](docs/README.md) · [pi 하네스](docs/PI_HARNESS.md)
 
-CI는 Testcontainers의 별도 PostgreSQL에서 테스트하고 컴파일·패키징한다. 테스트 실패 시 CI도 실패한다. 배포 자동화(CD)는 아직 구성하지 않았다.
-
-로컬 서명 적용 시 송신/수신을 모두 재시작한다. 첫 실행의 비공개 키는 .local에 저장되고 Git에서 제외된다. [서명 안내](docs/WEBHOOK_SIGNATURE.md).
+이번 작업은 로컬 수정 상태이며 커밋·푸시·공개 배포는 하지 않았다.

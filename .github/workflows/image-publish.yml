@@ -1,0 +1,45 @@
+name: Prepare demo images (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish images only after configuring the demo environment'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    environment: demo
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require an explicit publishing destination
+        if: inputs.publish
+        env:
+          REGISTRY: ${{ vars.DEMO_REGISTRY }}
+          IMAGE_NAMESPACE: ${{ vars.DEMO_IMAGE_NAMESPACE }}
+          REGISTRY_USER: ${{ secrets.DEMO_REGISTRY_USER }}
+          REGISTRY_TOKEN: ${{ secrets.DEMO_REGISTRY_TOKEN }}
+        run: |
+          test -n "$REGISTRY" && test -n "$IMAGE_NAMESPACE" && test -n "$REGISTRY_USER" && test -n "$REGISTRY_TOKEN"
+          printf '%s' "$REGISTRY_TOKEN" | docker login "$REGISTRY" --username "$REGISTRY_USER" --password-stdin
+      - name: Build local images
+        run: |
+          docker build --target app -f backend/Dockerfile -t flowhook-app:${{ github.sha }} .
+          docker build --target receiver -f backend/Dockerfile -t flowhook-receiver:${{ github.sha }} .
+      - name: Publish immutable commit tags
+        if: inputs.publish
+        env:
+          REGISTRY: ${{ vars.DEMO_REGISTRY }}
+          IMAGE_NAMESPACE: ${{ vars.DEMO_IMAGE_NAMESPACE }}
+        run: |
+          for image in app receiver; do
+            target="$REGISTRY/$IMAGE_NAMESPACE/flowhook-$image:${{ github.sha }}"
+            docker tag "flowhook-$image:${{ github.sha }}" "$target"
+            docker push "$target"
+          done

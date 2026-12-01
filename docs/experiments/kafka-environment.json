@@ -1,0 +1,15 @@
+{
+  "recordedAt": "2026-11-18T03:39:39.884032+00:00",
+  "kafkaImage": "apache/kafka:4.1.0",
+  "kafkaBrokerVersion": "4.1.0",
+  "postgresImage": "postgres:17.5-alpine",
+  "imageDigests": {
+    "apache/kafka:4.1.0": "apache/kafka@sha256:bff074a5d0051dbc0bbbcd25b045bb1fe84833ec0d3c7c965d1797dd289ec88f",
+    "postgres:17.5-alpine": "postgres@sha256:6567bca8d7bc8c82c5922425a0baee57be8402df92bae5eacad5f01ae9544daa"
+  },
+  "topology": "single broker/controller, one partition, replication factor 1, isolated PostgreSQL",
+  "memoryLimits": {
+    "kafka": "1GiB (heap512MiB)",
+    "postgres": "256MiB"
+  }
+}

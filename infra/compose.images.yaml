@@ -1,0 +1,6 @@
+# Explicit immutable images for the prepared deployment/rollback command.
+services:
+  app:
+    image: ${FLOWHOOK_APP_IMAGE:?Provide an app image digest}
+  receiver:
+    image: ${FLOWHOOK_RECEIVER_IMAGE:?Provide a receiver image digest}

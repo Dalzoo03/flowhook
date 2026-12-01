@@ -29,7 +29,7 @@ public class DeliveryWorker {
 
     @Scheduled(fixedDelay = 1000, initialDelay = 1000)
     public void runOnce() {
-        List<Long> candidates;
+        List<DeliveryTransactions.Ready> candidates;
         try {
             candidates = transactions.findReady(policy.workerTargets());
         } catch (RuntimeException exception) {
@@ -37,16 +37,16 @@ public class DeliveryWorker {
             return;
         }
         // 후보는 소유권이 아니다. 실제 HTTP 직전에 기존 claim으로 한 건씩 선점한다.
-        for (long id : candidates) {
+        for (var candidate : candidates) {
             if (Thread.currentThread().isInterrupted()) return;
             try {
-                service.sendOnce(1, id);
+                service.sendOnce(candidate.projectId(), candidate.id());
             } catch (ResponseStatusException exception) {
                 if (exception.getStatusCode().value() != 409 && exception.getStatusCode().value() != 404) {
-                    LOG.warn("Delivery worker rejected id={} status={}", id, exception.getStatusCode().value());
+                    LOG.warn("Delivery worker rejected id={} status={}", candidate.id(), exception.getStatusCode().value());
                 }
             } catch (RuntimeException exception) {
-                LOG.warn("Delivery worker failed id={} type={}", id, exception.getClass().getSimpleName());
+                LOG.warn("Delivery worker failed id={} type={}", candidate.id(), exception.getClass().getSimpleName());
             }
         }
     }

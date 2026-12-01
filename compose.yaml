@@ -21,18 +21,47 @@ services:
   app:
     profiles: ["app"]
     build:
-      context: ./backend
+      context: .
+      dockerfile: backend/Dockerfile
+      target: app
     ports:
       - "127.0.0.1:${APP_PORT:-8080}:8080"
     environment:
+      SPRING_PROFILES_ACTIVE: demo
+      FLOWHOOK_ADMIN_PASSWORD: ${FLOWHOOK_ADMIN_PASSWORD:-}
+      FLOWHOOK_ADMIN_PASSWORD_FILE: /app/.local/admin-password
+      FLOWHOOK_SIGNING_KEY_FILE: /app/.local/webhook-signing.key
       SERVER_ADDRESS: 0.0.0.0
       SERVER_PORT: 8080
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/flowhook
       SPRING_DATASOURCE_USERNAME: flowhook
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - signing-data:/app/.local
+    depends_on:
+      postgres:
+        condition: service_healthy
+      receiver:
+        condition: service_started
+
+  receiver:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: receiver
+    environment:
+      RECEIVER_BIND_ADDRESS: 0.0.0.0
+      RECEIVER_DB_URL: jdbc:postgresql://postgres:5432/flowhook
+      RECEIVER_DB_USER: flowhook
+      RECEIVER_DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      FLOWHOOK_SIGNING_KEY_FILE: /app/.local/webhook-signing.key
+    volumes:
+      - signing-data:/app/.local
     depends_on:
       postgres:
         condition: service_healthy
 
 volumes:
+  signing-data:
   postgres-data:

@@ -1,0 +1,24 @@
+{
+  "dashboardUid": "flowhook-operations",
+  "panels": 12,
+  "targets": [
+    {
+      "job": "flowhook",
+      "instance": "app-1",
+      "health": "up",
+      "error": ""
+    },
+    {
+      "job": "node",
+      "instance": "app-1",
+      "health": "up",
+      "error": ""
+    }
+  ],
+  "seriesChecks": {
+    "httpHistogramSeries": "138",
+    "deliveryHistogramSeries": "414",
+    "cpuSeries": "16",
+    "dbPending": "0"
+  }
+}

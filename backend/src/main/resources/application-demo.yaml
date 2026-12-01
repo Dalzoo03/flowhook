@@ -1,0 +1,6 @@
+flowhook:
+  delivery:
+    local-receiver-enabled: true
+    worker-enabled: true
+    receiver-host: receiver
+    local-receiver-port: 9090

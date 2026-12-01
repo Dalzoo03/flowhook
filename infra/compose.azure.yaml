@@ -1,0 +1,35 @@
+# Managed PostgreSQL deployment; secrets stay on the VM, outside this repository.
+services:
+  app:
+    image: ${FLOWHOOK_APP_IMAGE:?Provide immutable app digest}
+    restart: unless-stopped
+    env_file: app.env
+    environment:
+      SPRING_PROFILES_ACTIVE: demo
+      SPRING_APPLICATION_JSON: '{"management":{"metrics":{"distribution":{"percentiles-histogram":{"http.server.requests":true,"flowhook.delivery.duration":true}}}}}'
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: 5
+      FLOWHOOK_SIGNING_KEY_FILE: /app/.local/webhook-signing.key
+      JAVA_TOOL_OPTIONS: -Xms128m -Xmx512m
+    ports:
+      - "0.0.0.0:8080:8080"
+    volumes:
+      - signing-data:/app/.local
+    mem_limit: 768m
+    depends_on:
+      - receiver
+  receiver:
+    image: ${FLOWHOOK_RECEIVER_IMAGE:?Provide immutable receiver digest}
+    restart: unless-stopped
+    command: ["9090", "200"]
+    env_file: receiver.env
+    environment:
+      RECEIVER_BIND_ADDRESS: 0.0.0.0
+      FLOWHOOK_SIGNING_KEY_FILE: /app/.local/webhook-signing.key
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m
+    volumes:
+      - signing-data:/app/.local
+    mem_limit: 256m
+volumes:
+  signing-data:

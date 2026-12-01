@@ -1,0 +1,64 @@
+Endpoint search BEFORE:
+Limit  (cost=0.72..316.74 rows=21 width=214) (actual time=0.011..0.152 rows=21 loops=1)
+  Buffers: shared hit=153
+  ->  Nested Loop Left Join  (cost=0.72..1505.57 rows=100 width=214) (actual time=0.010..0.150 rows=21 loops=1)
+        Buffers: shared hit=153
+        ->  Nested Loop  (cost=0.57..887.07 rows=100 width=138) (actual time=0.009..0.142 rows=21 loops=1)
+              Buffers: shared hit=111
+              ->  Nested Loop  (cost=0.57..884.79 rows=100 width=125) (actual time=0.006..0.134 rows=21 loops=1)
+                    Buffers: shared hit=110
+                    ->  Index Scan Backward using deliveries_pkey on deliveries d  (cost=0.29..462.29 rows=100 width=117) (actual time=0.004..0.104 rows=21 loops=1)
+                          Filter: (endpoint_id = 2)
+                          Rows Removed by Filter: 1980
+                          Buffers: shared hit=47
+                    ->  Index Scan using events_pkey on events e  (cost=0.29..4.23 rows=1 width=16) (actual time=0.001..0.001 rows=1 loops=21)
+                          Index Cond: (id = d.event_id)
+                          Filter: (project_id = 1)
+                          Buffers: shared hit=63
+              ->  Materialize  (cost=0.00..1.03 rows=1 width=37) (actual time=0.000..0.000 rows=1 loops=21)
+                    Buffers: shared hit=1
+                    ->  Seq Scan on endpoints ep  (cost=0.00..1.03 rows=1 width=37) (actual time=0.002..0.002 rows=1 loops=1)
+                          Filter: ((id = 2) AND (project_id = 1))
+                          Rows Removed by Filter: 1
+                          Buffers: shared hit=1
+        ->  Limit  (cost=0.15..6.17 rows=1 width=80) (actual time=0.000..0.000 rows=0 loops=21)
+              Buffers: shared hit=42
+              ->  Index Scan Backward using delivery_attempts_delivery_number_unique on delivery_attempts  (cost=0.15..12.18 rows=2 width=80) (actual time=0.000..0.000 rows=0 loops=21)
+                    Index Cond: (delivery_id = d.id)
+                    Buffers: shared hit=42
+Planning:
+  Buffers: shared hit=266 read=1
+Planning Time: 0.299 ms
+Execution Time: 0.167 ms
+AFTER:
+Limit  (cost=0.72..251.19 rows=21 width=214) (actual time=0.020..0.071 rows=21 loops=1)
+  Buffers: shared hit=130 read=3
+  ->  Nested Loop Left Join  (cost=0.72..1193.46 rows=100 width=214) (actual time=0.020..0.069 rows=21 loops=1)
+        Buffers: shared hit=130 read=3
+        ->  Nested Loop  (cost=0.57..574.96 rows=100 width=138) (actual time=0.018..0.061 rows=21 loops=1)
+              Buffers: shared hit=88 read=3
+              ->  Nested Loop  (cost=0.57..572.68 rows=100 width=125) (actual time=0.015..0.053 rows=21 loops=1)
+                    Buffers: shared hit=87 read=3
+                    ->  Index Scan using idx_deliveries_endpoint_id on deliveries d  (cost=0.29..150.18 rows=100 width=117) (actual time=0.013..0.026 rows=21 loops=1)
+                          Index Cond: (endpoint_id = 2)
+                          Buffers: shared hit=24 read=3
+                    ->  Index Scan using events_pkey on events e  (cost=0.29..4.23 rows=1 width=16) (actual time=0.001..0.001 rows=1 loops=21)
+                          Index Cond: (id = d.event_id)
+                          Filter: (project_id = 1)
+                          Buffers: shared hit=63
+              ->  Materialize  (cost=0.00..1.03 rows=1 width=37) (actual time=0.000..0.000 rows=1 loops=21)
+                    Buffers: shared hit=1
+                    ->  Seq Scan on endpoints ep  (cost=0.00..1.03 rows=1 width=37) (actual time=0.002..0.002 rows=1 loops=1)
+                          Filter: ((id = 2) AND (project_id = 1))
+                          Rows Removed by Filter: 1
+                          Buffers: shared hit=1
+        ->  Limit  (cost=0.15..6.17 rows=1 width=80) (actual time=0.000..0.000 rows=0 loops=21)
+              Buffers: shared hit=42
+              ->  Index Scan Backward using delivery_attempts_delivery_number_unique on delivery_attempts  (cost=0.15..12.18 rows=2 width=80) (actual time=0.000..0.000 rows=0 loops=21)
+                    Index Cond: (delivery_id = d.id)
+                    Buffers: shared hit=42
+Planning:
+  Buffers: shared hit=41 read=1
+Planning Time: 0.180 ms
+Execution Time: 0.083 ms
+

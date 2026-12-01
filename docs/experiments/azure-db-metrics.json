@@ -1,0 +1,141 @@
+{
+  "cost": 24,
+  "interval": "PT1M",
+  "namespace": "Microsoft.DBforPostgreSQL/flexibleServers",
+  "resourceregion": "japaneast",
+  "timespan": "2026-12-01T03:40:00Z/2026-12-01T03:45:00Z",
+  "value": [
+    {
+      "displayDescription": "CPU percent",
+      "errorCode": "Success",
+      "id": "/subscriptions/2609aa28-74a2-499a-8cd6-9c5a3f3e91e9/resourceGroups/rg-flowhook-dev/providers/Microsoft.DBforPostgreSQL/flexibleServers/pg-flowhook-jpe/providers/Microsoft.Insights/metrics/cpu_percent",
+      "name": {
+        "localizedValue": "CPU percent",
+        "value": "cpu_percent"
+      },
+      "resourceGroup": "rg-flowhook-dev",
+      "timeseries": [
+        {
+          "data": [
+            {
+              "average": 6.785526653114134,
+              "maximum": 6.819716407832547,
+              "timeStamp": "2026-12-01T03:40:00Z"
+            },
+            {
+              "average": 9.022667132714343,
+              "maximum": 11.62947937795808,
+              "timeStamp": "2026-12-01T03:41:00Z"
+            },
+            {
+              "average": 8.238255033557047,
+              "maximum": 10.604026845637584,
+              "timeStamp": "2026-12-01T03:42:00Z"
+            },
+            {
+              "average": 15.64540844855532,
+              "maximum": 16.340086350049816,
+              "timeStamp": "2026-12-01T03:43:00Z"
+            },
+            {
+              "average": 15.58268865882018,
+              "maximum": 18.949848535846517,
+              "timeStamp": "2026-12-01T03:44:00Z"
+            }
+          ],
+          "metadatavalues": []
+        }
+      ],
+      "type": "Microsoft.Insights/metrics",
+      "unit": "Percent"
+    },
+    {
+      "displayDescription": "Memory percent",
+      "errorCode": "Success",
+      "id": "/subscriptions/2609aa28-74a2-499a-8cd6-9c5a3f3e91e9/resourceGroups/rg-flowhook-dev/providers/Microsoft.DBforPostgreSQL/flexibleServers/pg-flowhook-jpe/providers/Microsoft.Insights/metrics/memory_percent",
+      "name": {
+        "localizedValue": "Memory percent",
+        "value": "memory_percent"
+      },
+      "resourceGroup": "rg-flowhook-dev",
+      "timeseries": [
+        {
+          "data": [
+            {
+              "average": 54.974210587404016,
+              "maximum": 55.34817234210221,
+              "timeStamp": "2026-12-01T03:40:00Z"
+            },
+            {
+              "average": 55.28311338178309,
+              "maximum": 55.2993017615808,
+              "timeStamp": "2026-12-01T03:41:00Z"
+            },
+            {
+              "average": 55.57592961007386,
+              "maximum": 55.66542386065368,
+              "timeStamp": "2026-12-01T03:42:00Z"
+            },
+            {
+              "average": 55.12968012168774,
+              "maximum": 55.417405664507534,
+              "timeStamp": "2026-12-01T03:43:00Z"
+            },
+            {
+              "average": 56.14557731427652,
+              "maximum": 56.32252954124779,
+              "timeStamp": "2026-12-01T03:44:00Z"
+            }
+          ],
+          "metadatavalues": []
+        }
+      ],
+      "type": "Microsoft.Insights/metrics",
+      "unit": "Percent"
+    },
+    {
+      "displayDescription": "Active Connections",
+      "errorCode": "Success",
+      "id": "/subscriptions/2609aa28-74a2-499a-8cd6-9c5a3f3e91e9/resourceGroups/rg-flowhook-dev/providers/Microsoft.DBforPostgreSQL/flexibleServers/pg-flowhook-jpe/providers/Microsoft.Insights/metrics/active_connections",
+      "name": {
+        "localizedValue": "Active Connections",
+        "value": "active_connections"
+      },
+      "resourceGroup": "rg-flowhook-dev",
+      "timeseries": [
+        {
+          "data": [
+            {
+              "average": 17.0,
+              "maximum": 17.0,
+              "timeStamp": "2026-12-01T03:40:00Z"
+            },
+            {
+              "average": 16.0,
+              "maximum": 16.0,
+              "timeStamp": "2026-12-01T03:41:00Z"
+            },
+            {
+              "average": 17.5,
+              "maximum": 18.0,
+              "timeStamp": "2026-12-01T03:42:00Z"
+            },
+            {
+              "average": 13.0,
+              "maximum": 13.0,
+              "timeStamp": "2026-12-01T03:43:00Z"
+            },
+            {
+              "average": 18.0,
+              "maximum": 18.0,
+              "timeStamp": "2026-12-01T03:44:00Z"
+            }
+          ],
+          "metadatavalues": []
+        }
+      ],
+      "type": "Microsoft.Insights/metrics",
+      "unit": "Count"
+    }
+  ]
+}

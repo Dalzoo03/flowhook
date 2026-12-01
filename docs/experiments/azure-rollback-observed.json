@@ -1,0 +1,7 @@
+{
+  "scenario": "Azure managed command deploys an immediate-exit candidate and restores cached previous images/manifest",
+  "candidate": "380906050529.dkr.ecr.ap-northeast-2.amazonaws.com/flowhook-app@sha256:b3857ed04322b81851c2c1dd471e54f849aa144fb4c5e0472e36e72170520ad0",
+  "commandExit": 1,
+  "elapsedSeconds": 152.044,
+  "restoredMessageObserved": true
+}

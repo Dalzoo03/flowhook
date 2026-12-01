@@ -8,7 +8,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 
 @Configuration(proxyBeanMethods = false)
-@Profile("local")
+@Profile({"local","demo"})
 @ConditionalOnProperty(prefix = "flowhook.delivery",
         name = {"worker-enabled", "local-receiver-enabled"}, havingValue = "true")
 @EnableScheduling

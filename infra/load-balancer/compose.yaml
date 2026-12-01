@@ -1,0 +1,8 @@
+services:
+  nginx:
+    image: ${NGINX_IMAGE:?Use a pinned digest}
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    mem_limit: 64m

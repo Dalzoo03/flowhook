@@ -1,0 +1,102 @@
+name: Azure demo CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**', 'demo/receiver/**', 'infra/compose.azure.yaml', 'scripts/deploy-azure.sh', 'scripts/azure-deploy.py', 'scripts/tests/**', '.github/workflows/azure-deploy.yml']
+  pull_request:
+    paths: ['backend/**', 'demo/receiver/**', 'infra/compose.azure.yaml', 'scripts/deploy-azure.sh', 'scripts/azure-deploy.py', 'scripts/tests/**', '.github/workflows/azure-deploy.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azure-demo-deployment
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify application and deployment failure paths
+        run: |
+          cd backend
+          ./gradlew --no-daemon test receiverCheck assemble
+          cd ..
+          bash -n scripts/deploy-azure.sh
+          python3 scripts/tests/test_deploy_azure.py
+          python3 scripts/tests/test_azure_deploy_payload.py
+          python3 scripts/tests/test_load_target.py
+          python3 scripts/tests/test_load_observer.py
+
+  deploy:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: demo
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      ECR_REGISTRY: ${{ vars.ECR_REGISTRY }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_VM_NAMES: ${{ vars.AZURE_VM_NAMES }}
+      AZURE_LOCATION: japaneast
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: AWS short-lived credentials
+        uses: aws-actions/configure-aws-credentials@ff717079ee2060e4bcee96c4779b553acc87447c # v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Azure federated login
+        uses: Azure/login@8216e11d8cd9b42fe925c852af8e76311ff067ac # v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Build and publish immutable commit images
+        id: images
+        shell: bash
+        run: |
+          set -euo pipefail
+          aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY"
+          for target in app receiver; do
+            repository="flowhook-$target"
+            if aws ecr describe-images --repository-name "$repository" --image-ids "imageTag=$GITHUB_SHA" > /tmp/image.json 2>/tmp/image-error; then
+              echo "Reusing published commit image for $target"
+            elif grep -q ImageNotFoundException /tmp/image-error; then
+              docker build --platform linux/amd64 --target "$target" -f backend/Dockerfile -t "$ECR_REGISTRY/$repository:$GITHUB_SHA" .
+              docker push "$ECR_REGISTRY/$repository:$GITHUB_SHA"
+            else
+              cat /tmp/image-error >&2
+              exit 1
+            fi
+            digest=$(aws ecr describe-images --repository-name "$repository" --image-ids "imageTag=$GITHUB_SHA" --query 'imageDetails[0].imageDigest' --output text)
+            echo "$target=$ECR_REGISTRY/$repository@$digest" >> "$GITHUB_OUTPUT"
+          done
+      - name: Start the existing VM and deploy protected image credentials
+        env:
+          APP_IMAGE: ${{ steps.images.outputs.app }}
+          RECEIVER_IMAGE: ${{ steps.images.outputs.receiver }}
+        run: |
+          IFS=, read -r -a vms <<< "$AZURE_VM_NAMES"
+          test "${#vms[@]}" -gt 0
+          for vm in "${vms[@]}"; do
+            test -n "$vm"
+            az vm start --resource-group "$AZURE_RESOURCE_GROUP" --name "$vm"
+            AZURE_VM_NAME="$vm" python3 scripts/azure-deploy.py "$APP_IMAGE" "$RECEIVER_IMAGE"
+          done
+      - name: Remove runner registry login
+        if: always()
+        run: docker logout "$ECR_REGISTRY" || true

@@ -1,0 +1,51 @@
+{
+  "recordedAt": "2026-11-29T04:19:26.685447+00:00",
+  "scenario": "sequential synthetic ingestion, one endpoint, existing worker, loopback app with isolated receiver",
+  "concurrency": 1,
+  "projectId": 2,
+  "requestedEvents": 5,
+  "ingestionHttpCounts": {
+    "202": 5
+  },
+  "deliveryStatusCounts": {
+    "SUCCEEDED": 5
+  },
+  "observedSuccessCounterDelta": 5.0,
+  "ingestionLatencyMs": {
+    "samples": 5,
+    "p50": 37.96858699999461,
+    "p95": 178.6102490000019
+  },
+  "observedCompletionLatencyMs": {
+    "samples": 5,
+    "p50": 1166.3666200000193,
+    "p95": 1242.906301000005
+  },
+  "elapsedSeconds": 2.148792181999994,
+  "pollIntervalSeconds": 0.5,
+  "cleanup": {
+    "endpointDisabled": true,
+    "apiKeyRevoked": true
+  },
+  "assertions": "PASS",
+  "error": null,
+  "limits": "small sequential smoke; completion includes poll delay; no capacity or production percentile claim",
+  "deployment": "Azure Japan East app and managed PostgreSQL, ECR immutable images",
+  "dbChecks": {
+    "flowhook_app": [
+      "8",
+      "f",
+      "f"
+    ],
+    "flowhook_receiver": [
+      "5",
+      "f",
+      "f"
+    ]
+  },
+  "restartReadiness": "UP",
+  "receiverBusinessEffectsAfterRestart": 5,
+  "containerUid": 10001,
+  "signingFileMode": "600",
+  "access": "loopback SSH tunnel, public app ports closed"
+}

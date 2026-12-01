@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: FlowHook
+    folder: FlowHook
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

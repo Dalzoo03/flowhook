@@ -16,3 +16,16 @@
 
 # Runtime-generated local webhook signing key
 .local/
+
+# Cloud SSH private keys
+*.pem
+*.key
+
+# Runtime secret mounts used by the private monitoring stack
+*.password
+app.env
+receiver.env
+
+# Python verification artifacts
+__pycache__/
+*.py[cod]

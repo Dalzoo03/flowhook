@@ -22,5 +22,7 @@ public class EndpointEntity {
         this.eventType = eventType;
     }
 
+    public void update(String name,String url,String eventType,boolean active) {this.name=name;this.url=url;this.eventType=eventType;this.active=active;}
+
     public Endpoint toResponse() { return new Endpoint(id, projectId, name, url, eventType, active); }
 }

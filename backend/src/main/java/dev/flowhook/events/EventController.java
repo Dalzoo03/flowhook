@@ -3,6 +3,9 @@ package dev.flowhook.events;
 import java.io.IOException;
 import java.util.UUID;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.security.SecurityScheme;
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -11,6 +14,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.slf4j.Logger;
@@ -25,7 +29,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@Tag(name = "이벤트", description = "프로젝트 1의 이벤트를 접수합니다. local worker가 활성화되면 데모 수신기로 자동 전송합니다.")
+@SecurityScheme(name = "eventApiKey", type = SecuritySchemeType.HTTP, scheme = "bearer")
+@SecurityRequirement(name = "eventApiKey")
+@Tag(name = "이벤트", description = "API 키에 연결된 프로젝트의 이벤트를 접수합니다. local worker가 활성화되면 데모 수신기로 자동 전송합니다.")
 public class EventController {
     private static final Logger LOG = LoggerFactory.getLogger(EventController.class);
     private final EventService service;
@@ -48,8 +54,8 @@ public class EventController {
             @ApiResponse(responseCode = "413", description = "64 KiB 초과", content = @Content(schema = @Schema(implementation = ApiError.class))),
             @ApiResponse(responseCode = "503", description = "저장 실패", content = @Content(schema = @Schema(implementation = ApiError.class)))
     })
-    public ResponseEntity<EventReceipt> accept(@Valid @RequestBody EventRequest request) {
-        EventReceipt receipt = service.accept(request);
+    public ResponseEntity<EventReceipt> accept(@RequestAttribute("flowhook.projectId") long projectId, @Valid @RequestBody EventRequest request) {
+        EventReceipt receipt = service.accept(projectId, request);
         return ResponseEntity.status(receipt.duplicate() ? HttpStatus.OK : HttpStatus.ACCEPTED).body(receipt);
     }
 

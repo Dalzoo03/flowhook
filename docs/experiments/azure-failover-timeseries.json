@@ -1,0 +1,135 @@
+[
+  {
+    "time": "2026-12-01T03:45:24.820846+00:00",
+    "healthyApps": 1.0,
+    "pending": 9.0,
+    "processing": 2.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:45:30.285263+00:00",
+    "healthyApps": 1.0,
+    "pending": 9.0,
+    "processing": 2.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:45:35.747282+00:00",
+    "healthyApps": 1.0,
+    "pending": 9.0,
+    "processing": 2.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:45:41.197741+00:00",
+    "healthyApps": 1.0,
+    "pending": 4.0,
+    "processing": 1.0,
+    "retryWait": 1.0
+  },
+  {
+    "time": "2026-12-01T03:45:46.575393+00:00",
+    "healthyApps": 1.0,
+    "pending": 4.0,
+    "processing": 1.0,
+    "retryWait": 1.0
+  },
+  {
+    "time": "2026-12-01T03:45:52.179742+00:00",
+    "healthyApps": 1.0,
+    "pending": 4.0,
+    "processing": 1.0,
+    "retryWait": 1.0
+  },
+  {
+    "time": "2026-12-01T03:45:57.599792+00:00",
+    "healthyApps": 1.0,
+    "pending": 0.0,
+    "processing": 1.0,
+    "retryWait": 1.0
+  },
+  {
+    "time": "2026-12-01T03:46:03.100047+00:00",
+    "healthyApps": 1.0,
+    "pending": 0.0,
+    "processing": 1.0,
+    "retryWait": 1.0
+  },
+  {
+    "time": "2026-12-01T03:46:08.579707+00:00",
+    "healthyApps": 1.0,
+    "pending": 0.0,
+    "processing": 0.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:46:14.013454+00:00",
+    "healthyApps": 1.0,
+    "pending": 0.0,
+    "processing": 0.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:46:19.455105+00:00",
+    "healthyApps": 2.0,
+    "pending": 0.0,
+    "processing": 0.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:46:24.862189+00:00",
+    "healthyApps": 2.0,
+    "pending": 0.0,
+    "processing": 0.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:46:30.309276+00:00",
+    "healthyApps": 2.0,
+    "pending": 0.0,
+    "processing": 0.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:46:35.770940+00:00",
+    "healthyApps": 2.0,
+    "pending": 0.0,
+    "processing": 0.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:46:41.663401+00:00",
+    "healthyApps": 2.0,
+    "pending": 0.0,
+    "processing": 0.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:46:47.107731+00:00",
+    "healthyApps": 2.0,
+    "pending": 0.0,
+    "processing": 0.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:46:52.653152+00:00",
+    "healthyApps": 2.0,
+    "pending": 0.0,
+    "processing": 0.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:46:58.075823+00:00",
+    "healthyApps": 2.0,
+    "pending": 0.0,
+    "processing": 0.0,
+    "retryWait": 0.0
+  },
+  {
+    "time": "2026-12-01T03:47:03.531499+00:00",
+    "healthyApps": 2.0,
+    "pending": 0.0,
+    "processing": 0.0,
+    "retryWait": 0.0
+  }
+]

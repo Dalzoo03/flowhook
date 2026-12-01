@@ -1,0 +1,35 @@
+{
+  "recordedAt": "2026-12-01T03:40:55.016282+00:00",
+  "scenario": "sequential synthetic ingestion, one endpoint, existing worker, loopback app with isolated receiver",
+  "concurrency": 1,
+  "metricInstances": 2,
+  "projectId": 9,
+  "requestedEvents": 20,
+  "ingestionHttpCounts": {
+    "202": 20
+  },
+  "deliveryStatusCounts": {
+    "SUCCEEDED": 20
+  },
+  "observedSuccessCounterDelta": 20.0,
+  "ingestionLatencyMs": {
+    "samples": 20,
+    "p50": 183.88654199952725,
+    "p95": 328.28879200678784
+  },
+  "observedCompletionLatencyMs": {
+    "samples": 20,
+    "p50": 2429.9265000008745,
+    "p95": 3213.2928750070278
+  },
+  "elapsedSeconds": 9.75420079100877,
+  "pollIntervalSeconds": 0.5,
+  "completionObservation": "concurrent polling during submission and drain",
+  "cleanup": {
+    "endpointDisabled": true,
+    "apiKeyRevoked": true
+  },
+  "assertions": "PASS",
+  "error": null,
+  "limits": "small sequential smoke; completion includes poll delay; no capacity or production percentile claim"
+}

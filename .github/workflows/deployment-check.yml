@@ -1,0 +1,22 @@
+name: Deployment script checks
+
+on:
+  push:
+    paths: ["scripts/deploy-demo.sh", "scripts/tests/test_deploy_demo.py", ".github/workflows/deployment-check.yml"]
+  pull_request:
+    paths: ["scripts/deploy-demo.sh", "scripts/tests/test_deploy_demo.py", ".github/workflows/deployment-check.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check shell syntax and deployment control flow
+        run: |
+          bash -n scripts/deploy-demo.sh
+          python3 scripts/tests/test_deploy_demo.py

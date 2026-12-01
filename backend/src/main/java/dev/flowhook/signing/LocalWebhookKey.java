@@ -20,7 +20,7 @@ public final class LocalWebhookKey {
         if (encoded != null && !encoded.isEmpty()) return decode(encoded);
         String configured = System.getenv("FLOWHOOK_SIGNING_KEY_FILE");
         Path path = configured == null || configured.isBlank()
-                ? projectRoot().resolve(".local/webhook-signing.key") : Path.of(configured).toAbsolutePath();
+                ? privateFile("webhook-signing.key") : Path.of(configured).toAbsolutePath();
         return loadFile(path);
     }
 
@@ -60,6 +60,11 @@ public final class LocalWebhookKey {
         } catch (IllegalArgumentException invalid) {
             throw new IllegalArgumentException("Signing key must be Base64 encoding of 32 bytes");
         }
+    }
+
+    public static Path privateFile(String name) throws IOException {
+        if (!name.matches("[A-Za-z0-9._-]+")) throw new IllegalArgumentException("Invalid private file name");
+        return projectRoot().resolve(".local").resolve(name);
     }
 
     private static Path projectRoot() throws IOException {

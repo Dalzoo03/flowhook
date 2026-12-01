@@ -27,8 +27,8 @@ class FlywayMigrationTest {
     @Test
     void createsEmptyDatabaseOnceAndValidatesHistory() throws Exception {
         Flyway flyway = flyway();
-        assertEquals(5, flyway.migrate().migrationsExecuted);
-        assertEquals("5", flyway.info().current().getVersion().getVersion());
+        assertEquals(8, flyway.migrate().migrationsExecuted);
+        assertEquals("8", flyway.info().current().getVersion().getVersion());
         assertEquals("SQL", flyway.info().current().getType().name());
         assertEquals(0, flyway.migrate().migrationsExecuted);
         flyway.validate();
@@ -51,8 +51,8 @@ class FlywayMigrationTest {
         Flyway flyway = flyway();
         assertThrows(FlywayException.class, flyway::migrate);
         flyway.baseline();
-        assertEquals(4, flyway.migrate().migrationsExecuted);
-        assertEquals("5", flyway.info().current().getVersion().getVersion());
+        assertEquals(7, flyway.migrate().migrationsExecuted);
+        assertEquals("8", flyway.info().current().getVersion().getVersion());
         assertTrue(java.util.Arrays.stream(flyway.info().all())
                 .anyMatch(info -> info.getType().name().equals("BASELINE")
                         && info.getVersion().getVersion().equals("1")));
@@ -78,7 +78,7 @@ class FlywayMigrationTest {
             statement.executeUpdate("INSERT INTO public.deliveries (event_id,endpoint_id,target_url,payload,status) SELECT id,1,'https://example.com','{}'::jsonb, CASE id WHEN 1 THEN 'DEAD' WHEN 2 THEN 'SUCCEEDED' WHEN 3 THEN 'PROCESSING' ELSE 'PENDING' END FROM public.events");
             statement.executeUpdate("INSERT INTO public.delivery_attempts (delivery_id,outcome,http_status,finished_at) SELECT id, CASE id WHEN 1 THEN 'HTTP_ERROR' WHEN 2 THEN 'SUCCESS' ELSE 'UNKNOWN' END, CASE id WHEN 1 THEN 500 WHEN 2 THEN 200 END, CASE WHEN id<>3 THEN clock_timestamp() END FROM public.deliveries WHERE id<=3");
         }
-        assertEquals(2, flyway().migrate().migrationsExecuted);
+        assertEquals(5, flyway().migrate().migrationsExecuted);
         try (var connection = DriverManager.getConnection(postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword());
              var statement = connection.createStatement()) {
             try (var rows = statement.executeQuery("SELECT status,attempt_count,next_attempt_at FROM public.deliveries ORDER BY id")) {
@@ -107,7 +107,7 @@ class FlywayMigrationTest {
             statement.executeUpdate("INSERT INTO public.deliveries(event_id,endpoint_id,target_url,payload,status,attempt_count,next_attempt_at) SELECT id,1,'http://127.0.0.1:9090/webhooks','{}'::jsonb,CASE id WHEN 1 THEN 'PROCESSING' WHEN 2 THEN 'SUCCEEDED' ELSE 'RETRY_WAIT' END,1,CASE WHEN id=3 THEN TIMESTAMPTZ '2030-01-01 00:00:00+00' END FROM public.events");
             statement.executeUpdate("INSERT INTO public.delivery_attempts(delivery_id,attempt_no,outcome,finished_at) SELECT id,1,CASE id WHEN 1 THEN 'UNKNOWN' WHEN 2 THEN 'SUCCESS' ELSE 'HTTP_ERROR' END,CASE WHEN id<>1 THEN clock_timestamp() END FROM public.deliveries");
         }
-        assertEquals(1, flyway().migrate().migrationsExecuted);
+        assertEquals(4, flyway().migrate().migrationsExecuted);
         try (var connection = DriverManager.getConnection(postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword());
              var statement = connection.createStatement()) {
             try (var rows = statement.executeQuery("SELECT status,attempt_count,lease_token,lease_expires_at > clock_timestamp() AS future,lease_expires_at <= clock_timestamp()+interval '31 seconds' AS bounded,next_attempt_at FROM public.deliveries ORDER BY id")) {

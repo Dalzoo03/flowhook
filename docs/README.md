@@ -4,7 +4,7 @@
 
 ## 먼저 읽을 문서
 
-작업을 이어갈 때는 [현재 진행 현황](STATUS.md)과 [CI·Flyway 및 학습 기록](progress/004-ci-flyway.md)을 먼저 읽는다.
+작업을 이어갈 때는 [현재 진행 현황](STATUS.md)과 [최종 통합 기록](progress/023-service-integration.md)을 먼저 읽는다.
 
 처음 실행한다면 [기초 세팅 설명서](GETTING_STARTED.md)와 [작업 기록](progress/001-health-api.md)부터 읽는다.
 
@@ -25,3 +25,20 @@
 - [참고 소스 목록](references/sources.json) — 고정한 소스와 파일 해시.
 
 V1의 사용자 동작·정책은 PRD와 기능 명세서를 기준으로 읽는다. 로드맵은 구현 순서를 다루며, 인수인계 ZIP은 초기 참고 자료다.
+
+## 현재 구현과 실험
+
+- [로그인·프로젝트·API 키](progress/017-auth-projects.md)
+- [전달 검색·상세·재처리](progress/018-delivery-management.md)
+- [관리 화면](progress/019-console.md)
+- [Docker·CD 준비](progress/020-deployment.md)
+- [Redis·Kafka 실험](progress/021-redis-kafka.md)
+- [관측과 작은 부하](progress/022-observability-load.md)
+- [Kubernetes 실제 실험](experiments/kubernetes.md)
+
+기획서의 모든 인수조건을 운영 환경에서 검증했다는 뜻은 아니다. 실제 완료·제한은 STATUS와 각 기록을 기준으로 구분한다.
+
+- [기술 선택·트레이드오프·성과 근거](TECHNICAL_DECISIONS.md) — 실제 검증, 사후 분석과 본인 역할을 구분한다.
+
+- [기존 작업 전체의 판단·디버깅·성과](IMPLEMENTATION_REVIEW.md) — 001~027과 Kubernetes, 당시 검증과 미측정 범위.
+- [향후 디버깅·성과 측정 절차](DEBUGGING_AND_MEASUREMENT.md) — 변경 전 기준부터 동일 조건 검증까지.

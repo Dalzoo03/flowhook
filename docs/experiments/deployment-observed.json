@@ -1,0 +1,21 @@
+{
+  "project": "flowhook-deploy-3dd96794",
+  "scope": "isolated local registry and Compose; no remote deployment",
+  "assertions": "PASS",
+  "initialDeploymentSeconds": 11.396,
+  "failedUpdateAndRecoverySeconds": 7.857,
+  "initialDigestDeployment": true,
+  "crashingUpdateRejected": true,
+  "previousImageRestored": true,
+  "readinessRecovered": true,
+  "appRecreated": true,
+  "databaseMarkerPreserved": true,
+  "signingVolumePreserved": true,
+  "signingFileMode": "600",
+  "composeCleanupSucceeded": true,
+  "registryCleanupSucceeded": true,
+  "sourceJarSha256": "ab213b61ae2ec3cd8103d5aa77663d469181a658a904934e511c5ffddbef8947",
+  "baseAppImageId": "sha256:0cbbd9001cee0c80b5cb66700e50705e3e850e8f8d0a7ac7f5b7ae1fa1ac6bed",
+  "receiverImageId": "sha256:841fc1eac2d4edbf5f5a84dbee95d6d91b4edd5874787d0269d6129437dab11e",
+  "recordedDate": "2026-11-24"
+}

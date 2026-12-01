@@ -29,6 +29,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
 @SpringBootTest
+@org.springframework.context.annotation.Import(dev.flowhook.test.TestAuthConfiguration.class)
 @AutoConfigureMockMvc
 @ActiveProfiles("local")
 @Testcontainers
@@ -146,7 +147,7 @@ class DeliveryWorkerTest {
         assertEquals("SUCCESS", jdbc.sql("SELECT outcome FROM public.delivery_attempts WHERE delivery_id=:id").param("id", id).query(String.class).single());
     }
 
-    @Test void skipsFuturePausedForeignAndTerminalJobsWithoutStarvingLocalWork() throws Exception {
+    @Test void skipsFuturePausedAndTerminalJobsAndProcessesOtherProjects() throws Exception {
         long[] ids = seed(() -> {
             for (int i = 0; i < 12; i++) delivery("https://example.com/webhooks", 1, true);
             long future = delivery(target(), 1, true);
@@ -163,12 +164,12 @@ class DeliveryWorkerTest {
             long ready = delivery(target(), 1, true);
             return new long[]{future, paused, foreign, terminals[0], terminals[1], terminals[2], ready};
         });
-        await(() -> deliveryStatus(ids[6]).equals("SUCCEEDED"));
-        assertEquals(1, hits.get());
+        await(() -> deliveryStatus(ids[6]).equals("SUCCEEDED") && deliveryStatus(ids[2]).equals("SUCCEEDED"));
+        assertEquals(2, hits.get());
         assertEquals("RETRY_WAIT", deliveryStatus(ids[0]));
         assertEquals(1, attempts(ids[0]));
         assertEquals("PENDING", deliveryStatus(ids[1]));
-        assertEquals("PENDING", deliveryStatus(ids[2]));
+        assertEquals("SUCCEEDED", deliveryStatus(ids[2]));
         assertEquals("DEAD", deliveryStatus(ids[3]));
         assertEquals("SUCCEEDED", deliveryStatus(ids[4]));
         assertEquals("PROCESSING", deliveryStatus(ids[5]));

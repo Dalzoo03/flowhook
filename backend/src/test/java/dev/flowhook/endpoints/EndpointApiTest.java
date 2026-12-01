@@ -24,8 +24,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@org.springframework.test.annotation.DirtiesContext(classMode=org.springframework.test.annotation.DirtiesContext.ClassMode.AFTER_CLASS)
 @SpringBootTest(properties = "flowhook.delivery.local-receiver-enabled=false")
 @AutoConfigureMockMvc
+@org.springframework.context.annotation.Import(dev.flowhook.test.TestAuthConfiguration.class)
 @Testcontainers
 class EndpointApiTest {
     @Container
@@ -52,6 +54,25 @@ class EndpointApiTest {
 
     @Autowired
     MockMvc mvc;
+
+    @ParameterizedTest
+    @ValueSource(ints = {128, 129})
+    void validatesEventTypeLengthOnCreateAndUpdate(int length) throws Exception {
+        String type = "x".repeat(length);
+        String body = "{\"name\":\"demo\",\"url\":\"https://example.com/webhooks\",\"eventType\":\"" + type + "\"}";
+        mvc.perform(post(PATH).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().is(length == 128 ? 201 : 400));
+        assertEquals(length == 128 ? 1L : 0L,
+                jdbc.sql("SELECT count(*) FROM public.endpoints").query(Long.class).single());
+        mvc.perform(post(PATH).contentType(MediaType.APPLICATION_JSON).content(VALID))
+                .andExpect(status().isCreated());
+        long id = jdbc.sql("SELECT max(id) FROM public.endpoints").query(Long.class).single();
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch(PATH + "/" + id)
+                .contentType(MediaType.APPLICATION_JSON).content(body.substring(0, body.length()-1) + ",\"active\":true}"))
+                .andExpect(status().is(length == 128 ? 200 : 400));
+        assertEquals(length == 128 ? type : "order.created",
+                jdbc.sql("SELECT event_type FROM public.endpoints WHERE id=:id").param("id", id).query(String.class).single());
+    }
 
     @Test
     void createsAndListsEndpoint() throws Exception {

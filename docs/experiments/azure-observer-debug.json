@@ -1,0 +1,33 @@
+{
+  "recordedAt": "2026-12-01T03:24:21.611931+00:00",
+  "scenario": "sequential synthetic ingestion, one endpoint, existing worker, loopback app with isolated receiver",
+  "concurrency": 1,
+  "metricInstances": 2,
+  "projectId": 5,
+  "requestedEvents": 20,
+  "ingestionHttpCounts": {
+    "202": 20
+  },
+  "deliveryStatusCounts": {},
+  "observedSuccessCounterDelta": null,
+  "ingestionLatencyMs": {
+    "samples": 20,
+    "p50": 198.14666599268094,
+    "p95": 298.82983399147633
+  },
+  "observedCompletionLatencyMs": {
+    "samples": 0,
+    "p50": null,
+    "p95": null
+  },
+  "elapsedSeconds": 5.5597537499998,
+  "pollIntervalSeconds": 0.5,
+  "completionObservation": "concurrent polling during submission and drain",
+  "cleanup": {
+    "endpointDisabled": false,
+    "apiKeyRevoked": false
+  },
+  "assertions": "FAIL",
+  "error": "Completion polling failed: HTTP 401 at GET /api/projects/5/deliveries?page=0&size=100",
+  "limits": "small sequential smoke; completion includes poll delay; no capacity or production percentile claim"
+}

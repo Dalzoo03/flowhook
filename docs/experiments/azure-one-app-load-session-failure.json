@@ -1,0 +1,37 @@
+{
+  "recordedAt": "2026-12-01T03:21:40.097226+00:00",
+  "scenario": "sequential synthetic ingestion, one endpoint, existing worker, loopback app with isolated receiver",
+  "concurrency": 1,
+  "metricInstances": 1,
+  "projectId": 4,
+  "requestedEvents": 100,
+  "ingestionHttpCounts": {
+    "202": 100
+  },
+  "deliveryStatusCounts": {
+    "PENDING": 3,
+    "PROCESSING": 1,
+    "SUCCEEDED": 1
+  },
+  "observedSuccessCounterDelta": null,
+  "ingestionLatencyMs": {
+    "samples": 100,
+    "p50": 189.3295829941053,
+    "p95": 324.8024579952471
+  },
+  "observedCompletionLatencyMs": {
+    "samples": 1,
+    "p50": 950.723707996076,
+    "p95": 950.723707996076
+  },
+  "elapsedSeconds": 20.919326084011118,
+  "pollIntervalSeconds": 0.5,
+  "completionObservation": "concurrent polling during submission and drain",
+  "cleanup": {
+    "endpointDisabled": false,
+    "apiKeyRevoked": false
+  },
+  "assertions": "FAIL",
+  "error": "Completion polling failed: RuntimeError",
+  "limits": "small sequential smoke; completion includes poll delay; no capacity or production percentile claim"
+}

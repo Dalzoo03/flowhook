@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-11-18T03:39:39.773584Z",
+  "javaVersion": "21.0.10",
+  "kafkaClientVersion": "4.2.1",
+  "postgresVersion": "17.5",
+  "orderOutboxRollback": true,
+  "ordersCommitted": 1,
+  "outboxCommitted": 1,
+  "publisherAcknowledgedSends": 2,
+  "brokerOffsets": [0, 1],
+  "deliveryBeforeCrash": {"records": 2, "newBusinessEffects": 1, "committedOffset": -1},
+  "deliveryAfterRestart": {"records": 2, "newBusinessEffects": 0, "committedOffset": 2},
+  "aggregateGroup": {"records": 2, "newBusinessEffects": 1, "committedOffset": 2},
+  "totalDurableBusinessEffects": 2,
+  "failureInjection": "controlled omission of outbox mark and offset commit; consumer recreated",
+  "assertions": "PASS"
+}

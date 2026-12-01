@@ -29,7 +29,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@org.springframework.test.annotation.DirtiesContext(classMode=org.springframework.test.annotation.DirtiesContext.ClassMode.AFTER_CLASS)
 @SpringBootTest(properties = "flowhook.delivery.local-receiver-enabled=true")
+@org.springframework.context.annotation.Import(dev.flowhook.test.TestAuthConfiguration.class)
 @AutoConfigureMockMvc
 @Testcontainers
 class DeliveryApiTest {
@@ -120,7 +122,7 @@ class DeliveryApiTest {
                 .content("{\"eventId\":\"api\",\"type\":\"order.created\",\"data\":{}}"))
                 .andExpect(status().isAccepted());
         mvc.perform(get("/api/projects/1/deliveries")).andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(1)).andExpect(jsonPath("$[0].status").value("PENDING"));
+                .andExpect(jsonPath("$.content[0].id").value(1)).andExpect(jsonPath("$.content[0].status").value("PENDING"));
         mvc.perform(post(send(1))).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("SUCCEEDED"));
     }
 
@@ -258,7 +260,7 @@ class DeliveryApiTest {
         }
         assertEquals(3L, jdbc.sql("SELECT count(*) FROM public.delivery_attempts").query(Long.class).single());
         mvc.perform(get("/api/projects/1/deliveries")).andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(1)).andExpect(jsonPath("$[0].outcome").value("SUCCESS"));
+                .andExpect(jsonPath("$.content.length()").value(1)).andExpect(jsonPath("$.content[0].outcome").value("SUCCESS"));
         assertTrue(jdbc.sql("SELECT next_attempt_at IS NULL FROM public.deliveries").query(Boolean.class).single());
     }
 

@@ -1,0 +1,36 @@
+{
+  "grafanaHealth": {
+    "database": "ok",
+    "version": "13.3.2",
+    "commit": "bd754986872f554d30a147ebd605a7fe15881a28"
+  },
+  "grafanaHealthMs": 137.91,
+  "dashboardMs": 186.35,
+  "dashboardPanels": 12,
+  "targets": [
+    {
+      "job": "flowhook",
+      "instance": "app-1",
+      "health": "up"
+    },
+    {
+      "job": "flowhook",
+      "instance": "app-2",
+      "health": "up"
+    },
+    {
+      "job": "node",
+      "instance": "app-2",
+      "health": "up"
+    },
+    {
+      "job": "node",
+      "instance": "app-1",
+      "health": "up"
+    }
+  ],
+  "appReadiness": {
+    "status": "UP"
+  },
+  "verifiedAt": "2026-12-01T03:52:03Z"
+}

@@ -1,0 +1,54 @@
+{
+  "scenario": "forced app-1 exit with two workers, 3s receiver delay, shared DB and signing key",
+  "requestedEvents": 20,
+  "cleanup": {
+    "primaryRestored": true,
+    "endpointDisabled": true,
+    "apiKeyRevoked": true,
+    "fixtureRestored-20.48.36.202": true,
+    "fixtureRestored-52.140.197.81": true
+  },
+  "projectId": 12,
+  "inFlightBeforeKill": 2,
+  "readinessDuringPrimaryOutage": {
+    "200": 20
+  },
+  "backendsDuringOutage": {
+    "10.30.0.5:8080": 19,
+    "127.0.0.1:8080, 10.30.0.5:8080": 1
+  },
+  "deliveryStatusCounts": {
+    "SUCCEEDED": 20
+  },
+  "leaseExpiryAttempts": 1,
+  "deliveryIds": [
+    465,
+    464,
+    463,
+    462,
+    461,
+    460,
+    459,
+    458,
+    457,
+    456,
+    455,
+    454,
+    453,
+    452,
+    451,
+    450,
+    449,
+    448,
+    447,
+    446
+  ],
+  "secondsFromKillToAllSucceeded": 56.604,
+  "assertions": "PASS",
+  "elapsedSeconds": 73.671,
+  "receiverLedger": {
+    "businessEffects": 20,
+    "distinctReceipts": 20,
+    "committedReceiptCount": 21
+  }
+}

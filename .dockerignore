@@ -1,0 +1,22 @@
+**/.git
+**/.local
+**/.env
+**/.env.*
+**/.gradle
+**/build
+**/node_modules
+**/*.log
+docs
+experiments
+.pi
+.local-tools
+.tools
+
+# SSH private keys must never enter Docker build contexts.
+**/*.pem
+**/*.key
+
+**/*.password
+**/app.env
+**/receiver.env
+**/__pycache__

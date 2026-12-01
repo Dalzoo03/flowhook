@@ -1,0 +1,51 @@
+{
+  "recordedAt": "2026-11-18T03:31:53.861775+00:00",
+  "image": "redis:7.4.2-alpine",
+  "imageDigest": "redis@sha256:02419de7eddf55aa5bcf49efb74e88fa8d931b4d77c07eff8a6b2144472b6952",
+  "redisVersion": "7.4.2",
+  "workers": 2,
+  "requestsPerWorker": 12,
+  "limit": 10,
+  "windowMillis": 30000,
+  "memory": [
+    {
+      "pid": 62671,
+      "accepted": 10,
+      "deferred": 0
+    },
+    {
+      "pid": 62670,
+      "accepted": 10,
+      "deferred": 0
+    }
+  ],
+  "shared": [
+    {
+      "pid": 62673,
+      "accepted": 5,
+      "deferred": 0
+    },
+    {
+      "pid": 62672,
+      "accepted": 5,
+      "deferred": 0
+    }
+  ],
+  "sharedCounter": 24,
+  "ttlAfterRequestsMillis": 29464,
+  "expiryObserved": true,
+  "outage": [
+    {
+      "pid": 62714,
+      "accepted": 0,
+      "deferred": 2
+    },
+    {
+      "pid": 62713,
+      "accepted": 0,
+      "deferred": 2
+    }
+  ],
+  "failurePolicy": "defer, no fail-open",
+  "assertions": "PASS"
+}

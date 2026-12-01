@@ -24,6 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(classes = FlowhookApplication.class)
 @ActiveProfiles("local")
 @AutoConfigureMockMvc
+@org.springframework.context.annotation.Import(dev.flowhook.test.TestAuthConfiguration.class)
 @Testcontainers
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class FlowHookReceiverIntegrationTest {
