@@ -64,4 +64,4 @@ VM03:00KST자동종료. 디스크/공용IP/DNS/ECR 등별도비용가능;최신�
 
 ## dev 배포로 전환 — 2026-12-01
 
-main은검증버전보관/dev는개발통합·기존Azure실습환경배포. 현재폴더dev체크아웃. 기존미커밋문서정리도dev에반영. [브랜치운영](BRANCH_WORKFLOW.md)·[045실행기록](progress/045-dev-deployment.md). main배포조건제거/환경허용dev전환완료,실제dev배포확인진행중.
+main은검증버전보관/dev는개발통합·기존Azure실습환경배포. 현재폴더dev체크아웃. 기존미커밋문서정리도dev에반영. [브랜치운영](BRANCH_WORKFLOW.md)·[045실행기록](progress/045-dev-deployment.md). main배포조건제거/환경허용dev전환완료. dev a3886d0의실제Actions46611970325 verify/deploy성공(175/191초job시간). 두VM배포후확인은045와원본JSON참조.

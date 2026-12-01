@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-12-01T11:02:42.347641+00:00",
+  "run": {
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/Dalzoo03/flowhook/actions/runs/46611970325",
+    "headSha": "a3886d0eb5f3d0700103993b9465a0d7cefb9029"
+  },
+  "jobs": [
+    {
+      "name": "verify",
+      "conclusion": "success",
+      "startedAt": "2026-12-01T08:58:55Z",
+      "completedAt": "2026-12-01T09:01:50Z",
+      "durationSeconds": 175.0
+    },
+    {
+      "name": "deploy",
+      "conclusion": "success",
+      "startedAt": "2026-12-01T09:01:55Z",
+      "completedAt": "2026-12-01T09:05:06Z",
+      "durationSeconds": 191.0
+    }
+  ],
+  "vms": [
+    {
+      "name": "vm-flowhook-jpe",
+      "app": "380906050529.dkr.ecr.ap-northeast-2.amazonaws.com/flowhook-app@sha256:1a6aca045e250f7fb0aae05cbef3132341629e1a5541b87b604651278051ca25",
+      "receiver": "380906050529.dkr.ecr.ap-northeast-2.amazonaws.com/flowhook-receiver@sha256:9ee07fe2fe8012fa2ff0d5660565c9dcd2dd07bbd3754a5d326912228bf3806c",
+      "readiness": "UP"
+    },
+    {
+      "name": "vm-flowhook-jpe-2",
+      "app": "380906050529.dkr.ecr.ap-northeast-2.amazonaws.com/flowhook-app@sha256:1a6aca045e250f7fb0aae05cbef3132341629e1a5541b87b604651278051ca25",
+      "receiver": "380906050529.dkr.ecr.ap-northeast-2.amazonaws.com/flowhook-receiver@sha256:9ee07fe2fe8012fa2ff0d5660565c9dcd2dd07bbd3754a5d326912228bf3806c",
+      "readiness": "UP"
+    }
+  ],
+  "verificationAccess": "Azure Run Command; direct SSH timed out; firewall unchanged",
+  "branches": [
+    "a3886d0eb5f3d0700103993b9465a0d7cefb9029\trefs/heads/dev",
+    "b4a352d19a56ff1c9fa65b7fbb2465080e5134b8\trefs/heads/main"
+  ]
+}

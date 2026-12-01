@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-12-01T08:59:25.422851+00:00",
+  "remoteBranches": [
+    "dev",
+    "main"
+  ],
+  "localBranches": [
+    "dev",
+    "main"
+  ],
+  "currentBranch": "dev",
+  "environmentPolicy": {
+    "total_count": 1,
+    "branch_policies": [
+      {
+        "id": 68694323,
+        "node_id": "MDE2OkdhdGVCcmFuY2hQb2xpY3k2ODY5NDMyMw==",
+        "name": "dev",
+        "type": "branch"
+      }
+    ]
+  },
+  "bothBranchWorkflowGuards": "dev only",
+  "runUrl": "https://github.com/Dalzoo03/flowhook/actions/runs/46611970325"
+}
