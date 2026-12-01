@@ -1,0 +1,135 @@
+{
+  "url": "https://github.com/Dalzoo03/flowhook/actions/runs/46572124989",
+  "headSha": "5507f3ce1cd325fda9950c91e2589577a0f03940",
+  "attempt": 2,
+  "createdAt": "2026-12-01T03:56:19Z",
+  "updatedAt": "2026-12-01T04:05:18Z",
+  "jobs": [
+    {
+      "name": "deploy",
+      "conclusion": "success",
+      "startedAt": "2026-12-01T04:02:11Z",
+      "completedAt": "2026-12-01T04:05:17Z",
+      "durationSeconds": 186.0,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T04:02:12Z",
+          "completedAt": "2026-12-01T04:02:13Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T04:02:13Z",
+          "completedAt": "2026-12-01T04:02:14Z"
+        },
+        {
+          "name": "AWS short-lived credentials",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T04:02:14Z",
+          "completedAt": "2026-12-01T04:02:15Z"
+        },
+        {
+          "name": "Azure federated login",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T04:02:15Z",
+          "completedAt": "2026-12-01T04:02:22Z"
+        },
+        {
+          "name": "Build and publish immutable commit images",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T04:02:22Z",
+          "completedAt": "2026-12-01T04:03:34Z"
+        },
+        {
+          "name": "Start the existing VM and deploy protected image credentials",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T04:03:34Z",
+          "completedAt": "2026-12-01T04:05:14Z"
+        },
+        {
+          "name": "Remove runner registry login",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T04:05:14Z",
+          "completedAt": "2026-12-01T04:05:14Z"
+        },
+        {
+          "name": "Post Azure federated login",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T04:05:14Z",
+          "completedAt": "2026-12-01T04:05:15Z"
+        },
+        {
+          "name": "Post AWS short-lived credentials",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T04:05:15Z",
+          "completedAt": "2026-12-01T04:05:15Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T04:05:15Z",
+          "completedAt": "2026-12-01T04:05:16Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T04:05:16Z",
+          "completedAt": "2026-12-01T04:05:16Z"
+        }
+      ]
+    },
+    {
+      "name": "verify",
+      "conclusion": "success",
+      "startedAt": "2026-12-01T03:56:21Z",
+      "completedAt": "2026-12-01T03:59:25Z",
+      "durationSeconds": 184.0,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T03:56:22Z",
+          "completedAt": "2026-12-01T03:56:23Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T03:56:23Z",
+          "completedAt": "2026-12-01T03:56:24Z"
+        },
+        {
+          "name": "Run actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T03:56:24Z",
+          "completedAt": "2026-12-01T03:56:24Z"
+        },
+        {
+          "name": "Verify application and deployment failure paths",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T03:56:24Z",
+          "completedAt": "2026-12-01T03:59:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T03:59:23Z",
+          "completedAt": "2026-12-01T03:59:23Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T03:59:23Z",
+          "completedAt": "2026-12-01T03:59:23Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedAt": "2026-12-01T03:59:23Z",
+          "completedAt": "2026-12-01T03:59:23Z"
+        }
+      ]
+    }
+  ]
+}

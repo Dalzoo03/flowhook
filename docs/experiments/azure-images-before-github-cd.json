@@ -1,0 +1,5 @@
+{
+  "app": "380906050529.dkr.ecr.ap-northeast-2.amazonaws.com/flowhook-app@sha256:5fcbfbdeeb893abb5dcfececfc1d3d58c2a454bb0c8003575d80c01ed7a44e52",
+  "receiver": "380906050529.dkr.ecr.ap-northeast-2.amazonaws.com/flowhook-receiver@sha256:82f81fe2172f533cd95fe37f5774739a1121667ee135acd87c63ea619807f9f1",
+  "source": "working tree session strategy fix; not a Git commit release"
+}

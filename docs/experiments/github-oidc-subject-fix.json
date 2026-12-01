@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-01T04:02:04.045344+00:00",
+  "failedRunId": 46572124989,
+  "error": "AccessDenied: sts:AssumeRoleWithWebIdentity",
+  "oldSubject": "repo:Dalzoo03/flowhook:environment:demo",
+  "actualAndConfiguredSubject": "repo:Dalzoo03@102957371/flowhook@1452222580:environment:demo",
+  "githubSubjectMetadata": {
+    "use_default": true,
+    "use_immutable_subject": true,
+    "sub_claim_prefix": "repo:Dalzoo03@102957371/flowhook@1452222580"
+  },
+  "changed": "Exact subject in existing AWS trust and Azure federation; audiences/scopes unchanged"
+}

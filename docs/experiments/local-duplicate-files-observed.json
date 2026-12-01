@@ -1,0 +1,256 @@
+{
+  "source": "Untracked duplicate files appeared during user-resumed interval; cause not established",
+  "action": "Left untouched and excluded from result commit",
+  "files": [
+    {
+      "duplicate": "backend/src/main/java/dev/flowhook/deliveries/DeliveryQueries 2.java",
+      "original": "backend/src/main/java/dev/flowhook/deliveries/DeliveryQueries.java",
+      "identical": true
+    },
+    {
+      "duplicate": "backend/src/main/java/dev/flowhook/events/EventQueryController 2.java",
+      "original": "backend/src/main/java/dev/flowhook/events/EventQueryController.java",
+      "identical": true
+    },
+    {
+      "duplicate": "backend/src/main/resources/db/migration/V7__delivery_replays 2.sql",
+      "original": "backend/src/main/resources/db/migration/V7__delivery_replays.sql",
+      "identical": true
+    },
+    {
+      "duplicate": "backend/src/test/java/dev/flowhook/deliveries/DeliveryManagementTest 2.java",
+      "original": "backend/src/test/java/dev/flowhook/deliveries/DeliveryManagementTest.java",
+      "identical": true
+    },
+    {
+      "duplicate": "backend/src/test/java/dev/flowhook/deliveries/DeliverySearchIndexTest 2.java",
+      "original": "backend/src/test/java/dev/flowhook/deliveries/DeliverySearchIndexTest.java",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/TECHNICAL_DECISIONS 2.md",
+      "original": "docs/TECHNICAL_DECISIONS.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/017-auth-projects 2.md",
+      "original": "docs/progress/017-auth-projects.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/024-endpoint-event-type-limit 2.md",
+      "original": "docs/progress/024-endpoint-event-type-limit.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/025-delivery-search-index 2.md",
+      "original": "docs/progress/025-delivery-search-index.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/026-deployment-readiness-check 2.md",
+      "original": "docs/progress/026-deployment-readiness-check.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/027-decision-evidence 2.md",
+      "original": "docs/progress/027-decision-evidence.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/028-retrospective-measurement 2.md",
+      "original": "docs/progress/028-retrospective-measurement.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/029-real-deployment-recovery 2.md",
+      "original": "docs/progress/029-real-deployment-recovery.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/030-ecr-repository 2.md",
+      "original": "docs/progress/030-ecr-repository.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/031-ecr-image-push 2.md",
+      "original": "docs/progress/031-ecr-image-push.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/032-ecr-receiver-push 2.md",
+      "original": "docs/progress/032-ecr-receiver-push.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/033-azure-cli-install 2.md",
+      "original": "docs/progress/033-azure-cli-install.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/034-postgresql-preflight 2.md",
+      "original": "docs/progress/034-postgresql-preflight.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/035-azure-postgresql 2.md",
+      "original": "docs/progress/035-azure-postgresql.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/036-azure-region-recovery 2.md",
+      "original": "docs/progress/036-azure-region-recovery.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/037-azure-deployment 2.md",
+      "original": "docs/progress/037-azure-deployment.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/038-azure-ci-cd 2.md",
+      "original": "docs/progress/038-azure-ci-cd.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/039-grafana-observability 2.md",
+      "original": "docs/progress/039-grafana-observability.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/040-session-and-load-observer 2.md",
+      "original": "docs/progress/040-session-and-load-observer.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/041-two-app-lb-faults 2.md",
+      "original": "docs/progress/041-two-app-lb-faults.md",
+      "identical": true
+    },
+    {
+      "duplicate": "docs/progress/042-github-cd-execution 2.md",
+      "original": "docs/progress/042-github-cd-execution.md",
+      "identical": false
+    },
+    {
+      "duplicate": "docs/superpowers/plans/2026-11-18-service-and-experiments 2.md",
+      "original": "docs/superpowers/plans/2026-11-18-service-and-experiments.md",
+      "identical": true
+    },
+    {
+      "duplicate": "experiments/kafka/README 2.md",
+      "original": "experiments/kafka/README.md",
+      "identical": true
+    },
+    {
+      "duplicate": "experiments/kafka/run 2.py",
+      "original": "experiments/kafka/run.py",
+      "identical": true
+    },
+    {
+      "duplicate": "experiments/kubernetes/README 2.md",
+      "original": "experiments/kubernetes/README.md",
+      "identical": true
+    },
+    {
+      "duplicate": "experiments/kubernetes/kind 2.yaml",
+      "original": "experiments/kubernetes/kind.yaml",
+      "identical": true
+    },
+    {
+      "duplicate": "experiments/kubernetes/lab 2.yaml",
+      "original": "experiments/kubernetes/lab.yaml",
+      "identical": true
+    },
+    {
+      "duplicate": "experiments/kubernetes/run 2.py",
+      "original": "experiments/kubernetes/run.py",
+      "identical": true
+    },
+    {
+      "duplicate": "experiments/redis/run 2.py",
+      "original": "experiments/redis/run.py",
+      "identical": true
+    },
+    {
+      "duplicate": "infra/AZURE 2.md",
+      "original": "infra/AZURE.md",
+      "identical": false
+    },
+    {
+      "duplicate": "infra/README 2.md",
+      "original": "infra/README.md",
+      "identical": true
+    },
+    {
+      "duplicate": "infra/compose.azure 2.yaml",
+      "original": "infra/compose.azure.yaml",
+      "identical": true
+    },
+    {
+      "duplicate": "infra/compose.images 2.yaml",
+      "original": "infra/compose.images.yaml",
+      "identical": true
+    },
+    {
+      "duplicate": "scripts/azure-deploy 2.py",
+      "original": "scripts/azure-deploy.py",
+      "identical": true
+    },
+    {
+      "duplicate": "scripts/azure-failover-check 2.py",
+      "original": "scripts/azure-failover-check.py",
+      "identical": true
+    },
+    {
+      "duplicate": "scripts/container-smoke 2.py",
+      "original": "scripts/container-smoke.py",
+      "identical": true
+    },
+    {
+      "duplicate": "scripts/deploy-azure 2.sh",
+      "original": "scripts/deploy-azure.sh",
+      "identical": true
+    },
+    {
+      "duplicate": "scripts/deploy-demo 2.sh",
+      "original": "scripts/deploy-demo.sh",
+      "identical": true
+    },
+    {
+      "duplicate": "scripts/deploy-smoke 2.py",
+      "original": "scripts/deploy-smoke.py",
+      "identical": true
+    },
+    {
+      "duplicate": "scripts/load-check 2.py",
+      "original": "scripts/load-check.py",
+      "identical": true
+    },
+    {
+      "duplicate": "scripts/tests/test_azure_deploy_payload 2.py",
+      "original": "scripts/tests/test_azure_deploy_payload.py",
+      "identical": true
+    },
+    {
+      "duplicate": "scripts/tests/test_deploy_azure 2.py",
+      "original": "scripts/tests/test_deploy_azure.py",
+      "identical": true
+    },
+    {
+      "duplicate": "scripts/tests/test_deploy_demo 2.py",
+      "original": "scripts/tests/test_deploy_demo.py",
+      "identical": true
+    },
+    {
+      "duplicate": "scripts/tests/test_load_observer 2.py",
+      "original": "scripts/tests/test_load_observer.py",
+      "identical": true
+    },
+    {
+      "duplicate": "scripts/tests/test_load_target 2.py",
+      "original": "scripts/tests/test_load_target.py",
+      "identical": true
+    }
+  ]
+}

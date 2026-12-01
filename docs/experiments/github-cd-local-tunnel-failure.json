@@ -1,0 +1,7 @@
+{
+  "recordedAt": "2026-12-01T07:06:45.683904+00:00",
+  "phase": "post-deployment verification preflight",
+  "error": "Local loopback SSH tunnel connection refused before event submission",
+  "resolution": "Reopened primary SSH forwarding and reran smoke; no application change",
+  "successfulReport": "github-cd-smoke.json"
+}

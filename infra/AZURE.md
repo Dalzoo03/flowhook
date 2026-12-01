@@ -71,3 +71,7 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18082:127.0.0.1:8082 -L 127.0.0.
 Nginx ingress가VM1에있으므로VM1전체장애에는접속불가하다. 관리형Azure LB/공개TLS는미구현. GitHub자동배포는설정파일과OIDC가준비되었지만원격workflow실행은아직미검증. 두VM추가비용과중지후디스크/IP잔여비용을확인한다.
 
 Grafana는최종점검중384MiB제한에서응답지연/메모리압박을관측하여768MiB로조정했다. health/대시보드와4개scrape대상복구확인. 장기안정성은추가관측한다.
+
+## GitHub CI/CD 실제 실행 확인
+
+2026-12-01 main5507f3c의[Actions attempt2](https://github.com/Dalzoo03/flowhook/actions/runs/46572124989/attempts/2)에서OIDC→ECR commit SHA게시→두VM순차digest배포/readiness성공. 위의미실행설명은당시상태다. GitHub는이저장소에immutable subject를사용하므로trust는실제OIDC메타데이터의저장소고유ID/environment:demo와일치해야한다. 긴수명키는업로드하지않았다. 새main의관련앱/배포파일변경은자동배포되고PR은verify만실행된다. 상세결과는docs/progress/042-github-cd-execution.md와원본JSON에보존한다.

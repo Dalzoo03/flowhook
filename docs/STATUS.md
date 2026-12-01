@@ -204,3 +204,7 @@ VM2앱배포·동일서명키/공유DB설정, Nginx20요청각10분산확인. �
 ## GitHub 자동 배포 실행 승인 — 2026-12-01
 
 사용자가커밋·푸시및실제CD실행을승인하여진행중. 로컬Gradle은기존결과재사용, receiverCheck실행성공/Python22개12.384초성공. 원격실제결과는[042](progress/042-github-cd-execution.md)에추가기록한다.
+
+## GitHub 자동 배포 실제 성공 — 2026-12-01
+
+main5507f3c푸시→GitHub verify성공→OIDC/ECR게시→두VM순차배포/readiness성공. 최초인증실패는GitHub immutable subject불일치로확인하여기존AWS/Azure의정확한subject만수정, attempt2성공. verify184초/deploy186초는job시간이며SLA아님. 배포후20건모두202/SUCCEEDED·counter+20/실험키·대상정리성공. 두VM실행digest와commit ECR일치, Grafana12패널/4target up확인. [042 원인·수치·원본](progress/042-github-cd-execution.md). 이전미실행기록은당시상태로보존.
