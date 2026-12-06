@@ -1,0 +1,17 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileReceiverJava
+> Task :processReceiverResources UP-TO-DATE
+> Task :receiverClasses
+
+> Task :receiverCheck
+received mode=success bytes=2 Content-Type=application/json X-FlowHook-Delivery-Id=dd743d33-5424-4404-8f27-8c28da5fee4e body={}
+received mode=success bytes=2 Content-Type=application/json X-FlowHook-Delivery-Id=4325ea39-275c-40df-b1ea-e05d7c8da90e body={}
+Receiver checks passed (real loopback HTTP, no external services or DB).
+
+BUILD SUCCESSFUL in 4s
+5 actionable tasks: 2 executed, 3 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html

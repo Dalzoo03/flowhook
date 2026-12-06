@@ -22,6 +22,11 @@ final class ReceiverDatabase {
         return new WebhookSignature(LocalWebhookKey.load(value(localProperties(), "FLOWHOOK_SIGNING_KEY", "")), Clock.systemUTC());
     }
 
+    static ReceiverKeys configuredKeys() throws IOException {
+        String directory=value(localProperties(),"RECEIVER_SIGNING_KEY_DIRECTORY","");
+        return ReceiverKeys.load(configuredSignature(),directory.isBlank()?null:Path.of(directory));
+    }
+
     private static Properties localProperties() throws IOException {
         Properties local = new Properties();
         Path file = Path.of(".env");

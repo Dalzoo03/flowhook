@@ -1,0 +1,41 @@
+Building and starting isolated Compose project flowhook-smoke-e9ae9f13
+PASS: protection and receiver keys use separate read-only mounts; compatibility labels present
+PASS: app readiness UP, app/receiver UID10001, shared signing key mode600
+PASS: session+CSRF login, project/API key, event ingestion, signed worker delivery and one receiver business effect
+{
+  "recordedAt": "2026-12-05T01:22:50.927715+00:00",
+  "scenario": "sequential synthetic ingestion, one endpoint, existing worker, loopback app with isolated receiver",
+  "concurrency": 1,
+  "metricInstances": 1,
+  "projectId": 3,
+  "requestedEvents": 25,
+  "ingestionHttpCounts": {
+    "202": 25
+  },
+  "deliveryStatusCounts": {
+    "SUCCEEDED": 25
+  },
+  "observedSuccessCounterDelta": 25.0,
+  "ingestionLatencyMs": {
+    "samples": 25,
+    "p50": 7.626541999343317,
+    "p95": 9.672874999523629
+  },
+  "observedCompletionLatencyMs": {
+    "samples": 25,
+    "p50": 2447.109791000912,
+    "p95": 3985.3306250006426
+  },
+  "elapsedSeconds": 4.345886125000106,
+  "pollIntervalSeconds": 0.5,
+  "completionObservation": "concurrent polling during submission and drain",
+  "cleanup": {
+    "endpointDisabled": true,
+    "apiKeyRevoked": true
+  },
+  "assertions": "PASS",
+  "error": null,
+  "limits": "small sequential smoke; completion includes poll delay; no capacity or production percentile claim"
+}
+PASS: empty password env bootstrapped enabled admin with private UID10001 password file; no file contents read
+Removed only this smoke project and its disposable volumes flowhook-smoke-e9ae9f13

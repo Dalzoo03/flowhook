@@ -66,3 +66,9 @@ scripts/deploy-demo.sh \
 루트에서현재JAR를assemble하고 `flowhook-app:lab`/`flowhook-receiver:lab` 이미지를준비한다. 없으면각각 `docker build --target app -f backend/Dockerfile -t flowhook-app:lab .`, `docker build --target receiver -f backend/Dockerfile -t flowhook-receiver:lab .`로만든다. 공식 `registry:2` 이미지도사용한다.
 
 `python3 scripts/deploy-smoke.py --allow-isolated-deployment`는로컬registry와별도Compose에서정상digest배포→즉시종료이미지교체→실패감지/이전digest복구→DBmarker/서명볼륨/readiness를검증한다. `.env`를읽지않고합성비밀번호를사용한다. 종료시자신의자원만정리하고 docs/experiments/deployment-observed.json에결과를쓴다. 실제원격배포·무중단·스키마rollback검증은아니다. 2026-11-24실제성공근거는 [029](../docs/progress/029-real-deployment-recovery.md)에있다.
+
+### 키 저장소와 배포 호환 하한
+
+앱 보호키와 receiver 키는 각각 protection-data와 receiver-key-data 읽기 전용 볼륨으로 분리한다. 공통키 볼륨은 과거 전달 때문에 유지한다. 새 key ID를 실제 사용하기 전 두 receiver 등록/재시작과 두 앱 검증값 일치가 필요하다.
+
+로컬 deploy-demo.sh는 `${DEMO_STATE_DIR:-.local/deploy-state}/<DEMO_PROJECT>/endpoint-signing-compatible`에 성공한 호환 배포의 하한을 보존한다. 상태 디렉터리는 해당 데모 DB/볼륨과 함께 백업·복원하고 이후 삭제하지 않는다. 하한 또는 현재 호환 이미지가 있으면 후보/rollback 모두 `dev.flowhook.signing-keys=1`이어야 한다. 새 호스트에 기존 DB를 연결할 때는 하한을 먼저 복원해야 한다. 관리형 DB 배포는 AZURE.md의 DEPLOY_DIR 하한 규칙을 따른다.

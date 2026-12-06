@@ -1,0 +1,7 @@
+**Reviewing validation results**
+
+
+- **Passed:** Used the existing project and created the HTTPS `demo` target. It initially showed inactive; the one-time modal contained a 36-character key ID and a 44-character signing key. I did not read or return either value.
+- **Passed:** After closing the modal, secret-related DOM was absent. The edit view showed the key ID only. I explicitly activated the target and verified it remained active after reload.
+- **Passed:** Delayed a second create response. The key modal was open before the POST resolved; after closing it and allowing the 201 response through, it did not reopen. That test target remains inactive.
+- **Error/recovery:** Direct route interception was unavailable, so I used a browser-side fetch delay instead. No application errors observed.

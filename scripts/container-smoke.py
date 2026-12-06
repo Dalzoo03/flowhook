@@ -23,6 +23,8 @@ def free_port():
 
 def main():
     name = 'flowhook-smoke-' + secrets.token_hex(4)
+    report_directory = ROOT / 'docs/experiments' / name
+    report_directory.mkdir(exist_ok=False)
     environment = dict(os.environ, POSTGRES_PASSWORD=secrets.token_urlsafe(32),
                        FLOWHOOK_ADMIN_PASSWORD=secrets.token_urlsafe(32),
                        APP_PORT=str(free_port()), POSTGRES_PORT=str(free_port()))
@@ -66,6 +68,14 @@ def main():
         assert dc('exec', '-T', 'app', 'id', '-u') == '10001'
         assert dc('exec', '-T', 'receiver', 'id', '-u') == '10001'
         assert dc('exec', '-T', 'app', 'stat', '-c', '%a:%u', '/app/.local/webhook-signing.key') == '600:10001'
+        for service, destination in [('app','/app/protection'),('receiver','/app/receiver-keys')]:
+            container_id=dc('ps','--quiet',service)
+            mounts=json.loads(subprocess.check_output(['docker','inspect','--format','{{json .Mounts}}',container_id],text=True))
+            assert any(m['Destination']==destination and m['RW'] is False for m in mounts)
+            forbidden='/app/receiver-keys' if service=='app' else '/app/protection'
+            assert not any(m['Destination']==forbidden for m in mounts)
+            assert subprocess.check_output(['docker','inspect','--format','{{ index .Config.Labels "dev.flowhook.signing-keys" }}',container_id],text=True).strip()=='1'
+        print('PASS: protection and receiver keys use separate read-only mounts; compatibility labels present',flush=True)
         print('PASS: app readiness UP, app/receiver UID10001, shared signing key mode600', flush=True)
         _, csrf = request('/api/auth/csrf')
         request('/api/auth/login', {'username': 'admin', 'password': environment['FLOWHOOK_ADMIN_PASSWORD']},
@@ -96,7 +106,7 @@ def main():
                                 LOAD_ADMIN_PASSWORD=environment['FLOWHOOK_ADMIN_PASSWORD'],
                                 LOAD_RECEIVER_URL='http://receiver:9090/webhooks')
         subprocess.run(['python3', 'scripts/load-check.py', '--allow-isolated-load', '--events', '25',
-                        '--wait-seconds', '90', '--report', 'docs/experiments/load-observed.json'],
+                        '--wait-seconds', '90', '--report', str(report_directory / 'load.json')],
                        cwd=ROOT, env=load_environment, check=True)
         dc('down', '--volumes', '--remove-orphans')
         environment['FLOWHOOK_ADMIN_PASSWORD'] = ''

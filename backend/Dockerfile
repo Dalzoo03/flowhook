@@ -9,8 +9,10 @@ RUN --mount=type=cache,target=/root/.gradle ./gradlew --no-daemon bootJar receiv
 
 FROM eclipse-temurin:21-jre-jammy AS runtime
 WORKDIR /app
+LABEL dev.flowhook.signing-keys="1"
 RUN groupadd --gid 10001 flowhook && useradd --uid 10001 --gid flowhook --no-create-home flowhook \
-    && mkdir /app/.local && chown 10001:10001 /app/.local
+    && mkdir /app/.local /app/protection /app/receiver-keys \
+    && chown 10001:10001 /app/.local /app/protection /app/receiver-keys
 USER 10001:10001
 
 FROM runtime AS receiver

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.signing.WebhookSignatureTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-05T01:45:16.186Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="0.016">
+  <properties/>
+  <testcase name="[1] seconds = -301" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.001"/>
+  <testcase name="[2] seconds = 301" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.0"/>
+  <testcase name="recomputesTimestampAndMacForNewAttemptTime()" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.0"/>
+  <testcase name="idTimestampAndExactBodyBytesAreAllProtected()" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.001"/>
+  <testcase name="[1] seconds = -300" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.0"/>
+  <testcase name="[2] seconds = 300" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.001"/>
+  <testcase name="[1] timestamp = &quot;&quot;" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.0"/>
+  <testcase name="[2] timestamp = &quot;-1&quot;" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.0"/>
+  <testcase name="[3] timestamp = &quot;01700000000&quot;" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.0"/>
+  <testcase name="[4] timestamp = &quot;1700000000.0&quot;" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.001"/>
+  <testcase name="[5] timestamp = &quot; 1700000000&quot;" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.0"/>
+  <testcase name="[6] timestamp = &quot;9223372036854775808&quot;" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.001"/>
+  <testcase name="[7] timestamp = &quot;9999999999999999999&quot;" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.0"/>
+  <testcase name="matchesIndependentPythonHmacVectorForExactUtf8Body()" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.0"/>
+  <testcase name="rejectsMissingHeadersAndInvalidId()" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.001"/>
+  <testcase name="[1] signature = &quot;&quot;" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.0"/>
+  <testcase name="[2] signature = &quot;v2=abcd&quot;" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.001"/>
+  <testcase name="[3] signature = &quot;v1=abcd&quot;" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.0"/>
+  <testcase name="[4] signature = &quot;v1=zzzz&quot;" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.001"/>
+  <testcase name="[5] signature = &quot;v1=&quot;" classname="dev.flowhook.signing.WebhookSignatureTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

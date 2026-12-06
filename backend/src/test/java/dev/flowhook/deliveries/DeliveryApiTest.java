@@ -54,9 +54,16 @@ class DeliveryApiTest {
         } catch (IOException exception) { throw new ExceptionInInitializerError(exception); }
     }
 
-    @AfterAll static void closeReceiver() { receiver.stop(0); httpThreads.shutdownNow(); }
+    @AfterAll static void closeReceiver() throws IOException {
+        receiver.stop(0); httpThreads.shutdownNow();
+        try (var files=java.nio.file.Files.list(protectionDirectory)) {
+            for (var file:files.toList()) java.nio.file.Files.deleteIfExists(file);
+        }
+        java.nio.file.Files.deleteIfExists(protectionDirectory);
+    }
 
     @DynamicPropertySource static void properties(DynamicPropertyRegistry registry) {
+        registry.add("flowhook.delivery.protection-key-directory", () -> protectionDirectory.toString());
         registry.add("flowhook.delivery.signing-key", () -> dev.flowhook.signing.SigningTestSupport.KEY);
         registry.add("spring.datasource.url", postgres::getJdbcUrl);
         registry.add("spring.datasource.username", postgres::getUsername);
@@ -68,10 +75,13 @@ class DeliveryApiTest {
     @Autowired JdbcClient jdbc;
     @Autowired DeliveryService service;
     @Autowired DeliveryTransactions transactions;
+    @Autowired LocalReceiverPolicy receiverPolicy;
+    @Autowired DeliverySigningKeys signingKeys;
     @Autowired org.springframework.transaction.PlatformTransactionManager transactionManager;
 
     @BeforeEach void reset() {
-        jdbc.sql("TRUNCATE public.events, public.endpoints RESTART IDENTITY CASCADE").update();
+        jdbc.sql("TRUNCATE public.events, public.endpoints, public.signing_protection_keys RESTART IDENTITY CASCADE").update();
+        jdbc.sql("INSERT INTO endpoint_signing_configuration(singleton,enabled) VALUES(true,false)").update();
         hits.set(0);
         handler.set(exchange -> reply(exchange, 200, "ok".getBytes(StandardCharsets.UTF_8)));
     }
@@ -90,6 +100,156 @@ class DeliveryApiTest {
                 .query(Long.class).single();
         return jdbc.sql("INSERT INTO public.deliveries (event_id,endpoint_id,target_url,payload) VALUES (:event,:endpoint,:url,'{\"eventId\":\"test\",\"type\":\"order.created\",\"data\":{}}') RETURNING id")
                 .param("event", eventId).param("endpoint", endpointId).param("url", url).query(Long.class).single();
+    }
+
+    static final java.nio.file.Path protectionDirectory = protectionDirectory();
+    private static java.nio.file.Path protectionDirectory() {
+        try { return java.nio.file.Files.createTempDirectory("flowhook-a2-"); }
+        catch (IOException e) { throw new ExceptionInInitializerError(e); }
+    }
+
+    private java.util.UUID installKey(long id, byte value) throws Exception {
+        long endpoint = jdbc.sql("SELECT endpoint_id FROM deliveries WHERE id=:id").param("id", id).query(Long.class).single();
+        jdbc.sql("INSERT INTO signing_protection_keys(id,fingerprint) VALUES('master',:fp) ON CONFLICT(id) DO NOTHING")
+                .param("fp",java.security.MessageDigest.getInstance("SHA-256").digest(new byte[32])).update();
+        var keyId = java.util.UUID.randomUUID();
+        byte[] plain = new byte[32]; java.util.Arrays.fill(plain, value);
+        var encrypted = new dev.flowhook.signing.SigningKeyCipher(new byte[32]).encrypt(plain,
+                "flowhook:endpoint-key:v1:1:" + endpoint + ":" + keyId + ":master");
+        jdbc.sql("INSERT INTO endpoint_signing_keys(id,endpoint_id,protection_key_id,nonce,ciphertext) VALUES(:key,:ep,'master',:nonce,:cipher)")
+                .param("key",keyId).param("ep",endpoint).param("nonce",encrypted.nonce()).param("cipher",encrypted.ciphertext()).update();
+        jdbc.sql("UPDATE deliveries SET signing_key_id=:key WHERE id=:id").param("key",keyId).param("id",id).update();
+        var file = protectionDirectory.resolve("master.key");
+        java.nio.file.Files.writeString(file, java.util.Base64.getEncoder().encodeToString(new byte[32]));
+        java.nio.file.Files.setPosixFilePermissions(file, java.nio.file.attribute.PosixFilePermissions.fromString("rw-------"));
+        return keyId;
+    }
+
+    @Test void sendsPinnedKeyAfterEndpointChangesAndAnotherSenderCanUseIt() throws Exception {
+        long id = delivery(target());
+        var keyId = installKey(id, (byte)7);
+        jdbc.sql("UPDATE endpoints SET current_signing_key_id=NULL").update();
+        handler.set(exchange -> {
+            assertEquals(keyId.toString(), exchange.getRequestHeaders().getFirst("X-FlowHook-Key-Id"));
+            byte[] plain = new byte[32]; java.util.Arrays.fill(plain,(byte)7);
+            assertTrue(new dev.flowhook.signing.WebhookSignature(plain,java.time.Clock.systemUTC()).verify(
+                    String.valueOf(id),exchange.getRequestHeaders().getFirst("X-FlowHook-Timestamp"),
+                    exchange.getRequestHeaders().getFirst("X-FlowHook-Signature"),exchange.getRequestBody().readAllBytes()));
+            reply(exchange,hits.get()==1 ? 500 : 200,new byte[0]);
+        });
+        assertEquals("RETRY_WAIT",service.sendOnce(1,id).status());
+        jdbc.sql("UPDATE deliveries SET next_attempt_at=clock_timestamp()-interval '1 second' WHERE id=:id").param("id",id).update();
+        var otherKeys = new DeliverySigningKeys(jdbc,protectionDirectory.toString());
+        otherKeys.requireReady();
+        var other = new LocalWebhookSender(receiverPolicy,dev.flowhook.signing.SigningTestSupport.KEY,otherKeys);
+        try {
+            var claim=transactions.claim(1,id);
+            assertEquals(keyId,claim.signingKeyId());
+            assertEquals("SUCCEEDED",transactions.finish(claim,other.send(claim)).status());
+            assertEquals(2,hits.get());
+        } finally { other.close(); }
+    }
+
+    @Test void missingProtectionKeyBlocksBeforeClaimAndReportsNotReady() throws Exception {
+        long id = delivery(target()); installKey(id,(byte)7);
+        java.nio.file.Files.delete(protectionDirectory.resolve("master.key"));
+        mvc.perform(post(send(id))).andExpect(status().isServiceUnavailable());
+        assertEquals("PENDING",jdbc.sql("SELECT status FROM deliveries WHERE id=:id").param("id",id).query(String.class).single());
+        assertEquals(0L,jdbc.sql("SELECT count(*) FROM delivery_attempts").query(Long.class).single());
+        assertEquals(0,hits.get());
+        mvc.perform(get("/actuator/health/readiness")).andExpect(status().isServiceUnavailable());
+    }
+
+    @Test void eachEndpointUsesOnlyItsOwnKey() throws Exception {
+        long first=delivery(target()); var firstKey=installKey(first,(byte)7);
+        long endpoint=jdbc.sql("INSERT INTO endpoints(project_id,name,url,event_type) VALUES(1,'second',:url,'order.created') RETURNING id").param("url",target()).query(Long.class).single();
+        long second=jdbc.sql("INSERT INTO deliveries(event_id,endpoint_id,target_url,payload) VALUES(1,:ep,:url,'{}') RETURNING id")
+                .param("ep",endpoint).param("url",target()).query(Long.class).single();
+        var secondKey=installKey(second,(byte)9);
+        handler.set(exchange -> {
+            String deliveryId=exchange.getRequestHeaders().getFirst("X-FlowHook-Delivery-Id");
+            boolean isFirst=String.valueOf(first).equals(deliveryId);
+            assertEquals((isFirst?firstKey:secondKey).toString(),exchange.getRequestHeaders().getFirst("X-FlowHook-Key-Id"));
+            byte[] own=new byte[32],other=new byte[32];
+            java.util.Arrays.fill(own,isFirst?(byte)7:(byte)9); java.util.Arrays.fill(other,isFirst?(byte)9:(byte)7);
+            byte[] body=exchange.getRequestBody().readAllBytes();
+            String time=exchange.getRequestHeaders().getFirst("X-FlowHook-Timestamp"), signature=exchange.getRequestHeaders().getFirst("X-FlowHook-Signature");
+            assertTrue(new dev.flowhook.signing.WebhookSignature(own,java.time.Clock.systemUTC()).verify(deliveryId,time,signature,body));
+            assertFalse(new dev.flowhook.signing.WebhookSignature(other,java.time.Clock.systemUTC()).verify(deliveryId,time,signature,body));
+            reply(exchange,200,new byte[0]);
+        });
+        assertEquals("SUCCEEDED",service.sendOnce(1,first).status());
+        assertEquals("SUCCEEDED",service.sendOnce(1,second).status());
+    }
+
+    @Test void wrongButWellFormedProtectionKeyBlocksBeforeClaim() throws Exception {
+        long id=delivery(target()); installKey(id,(byte)7);
+        byte[] wrong=new byte[32]; wrong[0]=1;
+        java.nio.file.Files.writeString(protectionDirectory.resolve("master.key"),java.util.Base64.getEncoder().encodeToString(wrong));
+        mvc.perform(post(send(id))).andExpect(status().isServiceUnavailable());
+        mvc.perform(get("/actuator/health/readiness")).andExpect(status().isServiceUnavailable());
+        assertEquals("PENDING",jdbc.sql("SELECT status FROM deliveries WHERE id=:id").param("id",id).query(String.class).single());
+        assertEquals(0L,jdbc.sql("SELECT count(*) FROM delivery_attempts").query(Long.class).single());
+        assertEquals(0,hits.get());
+        java.nio.file.Files.writeString(protectionDirectory.resolve("master.key"),java.util.Base64.getEncoder().encodeToString(new byte[32]));
+        jdbc.sql("DELETE FROM signing_protection_keys").update();
+        mvc.perform(post(send(id))).andExpect(status().isServiceUnavailable());
+        assertEquals(0L,jdbc.sql("SELECT count(*) FROM delivery_attempts").query(Long.class).single());
+        assertEquals("PENDING",jdbc.sql("SELECT status FROM deliveries WHERE id=:id").param("id",id).query(String.class).single());
+    }
+
+    @Test void unsafeProtectionFilesBlockWithoutClaim() throws Exception {
+        long id=delivery(target()); installKey(id,(byte)7);
+        assertThrows(org.springframework.web.server.ResponseStatusException.class,() -> new DeliverySigningKeys(jdbc,"").requireReady());
+        var file=protectionDirectory.resolve("master.key");
+        java.nio.file.Files.setPosixFilePermissions(file,java.nio.file.attribute.PosixFilePermissions.fromString("rw-r--r--"));
+        assertThrows(org.springframework.web.server.ResponseStatusException.class,() -> service.sendOnce(1,id));
+        java.nio.file.Files.setPosixFilePermissions(file,java.nio.file.attribute.PosixFilePermissions.fromString("rw-------"));
+        java.nio.file.Files.writeString(file,"invalid-base64");
+        assertThrows(org.springframework.web.server.ResponseStatusException.class,() -> service.sendOnce(1,id));
+        installKey(id,(byte)8);
+        var saved=protectionDirectory.resolve("saved.key");
+        java.nio.file.Files.move(file,saved);
+        try {
+            java.nio.file.Files.createSymbolicLink(file,saved);
+            assertThrows(org.springframework.web.server.ResponseStatusException.class,() -> service.sendOnce(1,id));
+        } finally { java.nio.file.Files.deleteIfExists(file); java.nio.file.Files.move(saved,file); }
+        jdbc.sql("UPDATE endpoint_signing_keys SET protection_key_id='../escape'").update();
+        assertThrows(org.springframework.web.server.ResponseStatusException.class,() -> service.sendOnce(1,id));
+        assertEquals(0L,jdbc.sql("SELECT count(*) FROM delivery_attempts").query(Long.class).single());
+        assertEquals(0,hits.get());
+    }
+
+    @Test void manualReplayKeepsPinnedKey() throws Exception {
+        long id=delivery(target()); var keyId=installKey(id,(byte)7);
+        handler.set(exchange -> reply(exchange,400,new byte[0]));
+        assertEquals("DEAD",service.sendOnce(1,id).status());
+        long version=jdbc.sql("SELECT version FROM deliveries WHERE id=:id").param("id",id).query(Long.class).single();
+        jdbc.sql("UPDATE endpoints SET current_signing_key_id=NULL").update();
+        mvc.perform(post("/api/projects/1/deliveries/"+id+"/replays").header("Idempotency-Key","a2-replay")
+                .contentType(MediaType.APPLICATION_JSON).content("{\"expectedVersion\":"+version+",\"reason\":\"retry\"}"))
+                .andExpect(status().isAccepted());
+        handler.set(exchange -> {
+            assertEquals(keyId.toString(),exchange.getRequestHeaders().getFirst("X-FlowHook-Key-Id"));
+            reply(exchange,200,new byte[0]);
+        });
+        assertEquals("SUCCEEDED",service.sendOnce(1,id).status());
+        assertEquals(keyId,jdbc.sql("SELECT signing_key_id FROM deliveries WHERE id=:id").param("id",id).query(java.util.UUID.class).single());
+    }
+
+    @Test void corruptCiphertextDiesWithoutHttpButLegacyStillWorks() throws Exception {
+        long id = delivery(target()); installKey(id,(byte)7);
+        jdbc.sql("UPDATE endpoint_signing_keys SET ciphertext=set_byte(ciphertext,0,get_byte(ciphertext,0)#1)").update();
+        var result=service.sendOnce(1,id);
+        assertEquals("DEAD",result.status()); assertEquals("KEY_UNAVAILABLE",result.outcome());
+        assertEquals(0,hits.get());
+        jdbc.sql("UPDATE deliveries SET status='PENDING',attempt_count=0,signing_key_id=NULL WHERE id=:id").param("id",id).update();
+        jdbc.sql("DELETE FROM delivery_attempts").update();
+        handler.set(exchange -> {
+            assertNull(exchange.getRequestHeaders().getFirst("X-FlowHook-Key-Id"));
+            reply(exchange,200,new byte[0]);
+        });
+        assertEquals("SUCCEEDED",service.sendOnce(1,id).status());
     }
 
     @Test void sendsFrozenPayloadAfterClaimCommitAndRecordsSuccess() throws Exception {
@@ -149,7 +309,8 @@ class DeliveryApiTest {
         for (String bad : new String[]{"http://localhost:" + receiver.getAddress().getPort() + "/webhooks", target() + "/other", target() + "?redirect=http://example.com", "https://example.com"}) {
             long id = delivery(bad);
             mvc.perform(post(send(id))).andExpect(status().isOk()).andExpect(jsonPath("$.outcome").value("URL_BLOCKED"));
-            jdbc.sql("TRUNCATE public.events, public.endpoints RESTART IDENTITY CASCADE").update();
+            jdbc.sql("TRUNCATE public.events, public.endpoints, public.signing_protection_keys RESTART IDENTITY CASCADE").update();
+        jdbc.sql("INSERT INTO endpoint_signing_configuration(singleton,enabled) VALUES(true,false)").update();
         }
         assertEquals(0, hits.get());
     }
@@ -444,7 +605,7 @@ class DeliveryApiTest {
     @Test void wrongTokenCannotFinishCurrentUnexpiredAttempt() {
         long id = delivery(target());
         var claim = transactions.claim(1, id);
-        var wrong = new DeliveryTransactions.Claim(claim.id(), claim.attemptId(), claim.targetUrl(), claim.payload(), claim.attemptCount(), java.util.UUID.randomUUID());
+        var wrong = new DeliveryTransactions.Claim(claim.id(), claim.attemptId(), claim.targetUrl(), claim.payload(), claim.attemptCount(), java.util.UUID.randomUUID(), claim.endpointId(), claim.signingKeyId());
         var error = assertThrows(org.springframework.web.server.ResponseStatusException.class,
                 () -> transactions.finish(wrong, new LocalWebhookSender.SendResult("SUCCESS", 200, 1, new byte[0], false, null)));
         assertEquals(409, error.getStatusCode().value());

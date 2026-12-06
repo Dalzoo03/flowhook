@@ -10,12 +10,14 @@ services:
       SERVER_ADDRESS: 0.0.0.0
       SERVER_PORT: 8080
       SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: 5
+      FLOWHOOK_PROTECTION_KEY_DIRECTORY: /app/protection
       FLOWHOOK_SIGNING_KEY_FILE: /app/.local/webhook-signing.key
       JAVA_TOOL_OPTIONS: -Xms128m -Xmx512m
     ports:
       - "0.0.0.0:8080:8080"
     volumes:
       - signing-data:/app/.local
+      - protection-data:/app/protection:ro
     mem_limit: 768m
     depends_on:
       - receiver
@@ -26,10 +28,14 @@ services:
     env_file: receiver.env
     environment:
       RECEIVER_BIND_ADDRESS: 0.0.0.0
+      RECEIVER_SIGNING_KEY_DIRECTORY: /app/receiver-keys
       FLOWHOOK_SIGNING_KEY_FILE: /app/.local/webhook-signing.key
       JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m
     volumes:
       - signing-data:/app/.local
+      - receiver-key-data:/app/receiver-keys:ro
     mem_limit: 256m
 volumes:
   signing-data:
+  protection-data:
+  receiver-key-data:

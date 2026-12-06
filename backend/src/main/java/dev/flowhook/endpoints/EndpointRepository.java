@@ -9,7 +9,7 @@ public interface EndpointRepository extends JpaRepository<EndpointEntity, Long> 
     long countByProjectId(long projectId);
     List<EndpointEntity> findAllByProjectIdOrderById(long projectId);
 
-    // 같은 프로젝트의 등록과 이벤트 접수를 트랜잭션 종료까지 직렬화한다.
+    // 같은 프로젝트의 대상 변경과 이벤트 접수를 트랜잭션 종료까지 직렬화한다.
     @Query(value = "SELECT 1 FROM pg_advisory_xact_lock(:projectId)", nativeQuery = true)
     Integer lockProject(@Param("projectId") long projectId);
 }

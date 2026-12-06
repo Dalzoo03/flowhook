@@ -79,3 +79,13 @@ Grafana는최종점검중384MiB제한에서응답지연/메모리압박을관측
 ## 배포 브랜치 변경 — 2026-12-01
 
 현재Azure환경은dev에서배포한다. main의관련파일push로배포하지않는다. demo환경허용branch도dev하나. 기존042의main설명은당시실행기록이다. [브랜치운영](../docs/BRANCH_WORKFLOW.md).
+
+## Endpoint별 키 호환 배포 (A3 준비)
+
+새 manifest는 app에만 `protection-data:/app/protection:ro`, receiver에만 `receiver-key-data:/app/receiver-keys:ro`를 마운트한다. 기존 공통키 signing-data는 과거 delivery 재시도/재처리를 위해 유지한다. 새 볼륨은 비어 있어도 legacy 동작을 유지하지만, 신규 키 활성화 전에는 운영자가 올바른 UID10001 소유·600/400 파일과 DB 검증값을 준비해야 한다. 여기서는 파일 원문·자격 증명을 읽거나 공급하지 않았다.
+
+보호키 파일은 `<protectionKeyId>.key`, 수신기 파일은 `<key UUID>.key`이며 내용은 각각 Base64 32바이트다. 앱에는 보호키만, 수신기에는 해당 수신 endpoint 키만 공급한다. 파일은 시작/검사에 필요하며 이미지/Git/CI 산출물에 넣지 않는다. receiver 매핑은 시작 시 로드되므로 양쪽 수신기를 준비·재시작·검증한 후 신규 대상 활성화/기존 대상 전환을 수행한다.
+
+이미지의 `dev.flowhook.signing-keys=1`은 A 송신/수신 계약을 구현했다는 빌드 계약이다. deploy-azure.sh는 성공한 호환 이미지 쌍에 대해 DEPLOY_DIR의 `.endpoint-signing-compatible`을 보존하고, 이후 후보와 rollback 이미지 쌍 모두의 라벨을 검사한다. 호환 하한보다 낮은 이미지는 실행하지 않으며, 안전한 rollback이 없으면 데이터/볼륨을 보존하고 실패로 종료한다. 최초 A 배포가 실패해 하한이 아직 없을 때만 기존 legacy 이미지로 복귀할 수 있다. B 활성화는 두 VM 모두 A 배포 성공·하한 보존·구버전 worker 종료를 확인한 뒤에만 허용한다.
+
+이 하한 파일은 삭제/초기화하면 안 되며 DB·배포 manifest·볼륨 복구 시 함께 복원한다. 새 VM/DEPLOY_DIR를 만들어 기존 DB에 연결할 때도 신규 키 이력이 있으면 하한을 먼저 복구해야 한다. 새 호스트에서 DB를 읽어 하한을 자동 추론하지 않는다. 라벨만으로 코드 리뷰/검증을 대체하지 않는다. 이번 변경은 로컬 구현/검증이며 Azure 파일·이미지·실행 중 서비스에는 반영하지 않았다.

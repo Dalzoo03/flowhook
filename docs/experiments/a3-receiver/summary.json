@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-12-05T01:19:42.979147+00:00",
+  "command": "./scripts/backend.sh test --tests 'FlowHookReceiverIntegrationTest' receiverCheck assemble",
+  "exitCode": 0,
+  "suite": {
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": "2026-12-05T01:17:59.672Z",
+    "time": "17.465"
+  },
+  "conditions": "local Java21; isolated Testcontainers PostgreSQL; actual sender worker and loopback receiver; receiver stop/start with same DB and port",
+  "original": "integration.txt",
+  "red": "red.txt: unknown key ID accepted by old receiver",
+  "intermediateFailure": "green-receiver.txt: missing IOException import in added test; corrected without product behavior change",
+  "receiverCheck": "actual loopback passed",
+  "assemble": "UP-TO-DATE; not a new artifact build",
+  "limits": "no cloud, no compose/deploy changes in A3a"
+}

@@ -21,6 +21,8 @@ public class ReceiverTest {
             var missingId = CLIENT.send(HttpRequest.newBuilder(URI.create(base + "/webhooks"))
                     .header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString("{}")).build(), HttpResponse.BodyHandlers.ofString());
             check(missingId.statusCode() == 401, "delivery ID required");
+            check(sendWithKey(base,SIGNER,"00000000-0000-0000-0000-000000000001",false).statusCode()==401,
+                    "unknown key ID must not fall back to legacy key");
             check(send(base, "", "{}").statusCode() == 200, "success mode");
             check(send(base, "?mode=failure", "{}").statusCode() == 500, "failure mode");
             long start = System.nanoTime();
@@ -54,6 +56,31 @@ public class ReceiverTest {
                 check(delayed.get().statusCode() == 200, "parallel delay completes");
             }
         }
+        var directory=java.nio.file.Files.createTempDirectory("flowhook-receiver-keys-");
+        String keyId="00000000-0000-0000-0000-000000000001";
+        var file=directory.resolve(keyId+".key");
+        byte[] key=new byte[32]; java.util.Arrays.fill(key,(byte)7);
+        var signer=new WebhookSignature(key,Clock.systemUTC());
+        try {
+            java.nio.file.Files.writeString(file,java.util.Base64.getEncoder().encodeToString(key));
+            java.nio.file.Files.setPosixFilePermissions(file,java.nio.file.attribute.PosixFilePermissions.fromString("rw-------"));
+            var keys=ReceiverKeys.load(SIGNER,directory);
+            try(var receiver=Receiver.start(0,0,System.out,null,keys)) {
+                String base="http://127.0.0.1:"+receiver.port();
+                check(sendWithKey(base,signer,keyId,false).statusCode()==200,"registered endpoint key accepted");
+                check(sendWithKey(base,SIGNER,keyId,false).statusCode()==401,"known ID never falls back to legacy");
+                check(sendWithKey(base,signer,keyId,true).statusCode()==401,"duplicate key headers denied");
+                check(sendWithKey(base,signer,"../escape",false).statusCode()==401,"malformed key ID denied");
+                check(sendWithKey(base,signer,"00000000-0000-0000-0000-000000000002",false).statusCode()==401,"unregistered ID denied");
+                check(send(base,"","{}").statusCode()==200,"legacy still accepted without key ID");
+            }
+            java.nio.file.Files.setPosixFilePermissions(file,java.nio.file.attribute.PosixFilePermissions.fromString("rw-r--r--"));
+            expectInvalidKeys(directory);
+            java.nio.file.Files.setPosixFilePermissions(file,java.nio.file.attribute.PosixFilePermissions.fromString("rw-------"));
+            java.nio.file.Files.writeString(file,"not-a-key"); expectInvalidKeys(directory);
+            java.nio.file.Files.delete(file);
+            java.nio.file.Files.createSymbolicLink(file,directory.resolve("missing")); expectInvalidKeys(directory);
+        } finally { java.nio.file.Files.deleteIfExists(file); java.nio.file.Files.deleteIfExists(directory); }
         try {
             Receiver.start(0, -1, System.out, SIGNER);
             throw new AssertionError("negative delay accepted");
@@ -61,6 +88,21 @@ public class ReceiverTest {
             // 잘못된 설정은 서버를 열기 전에 거절한다.
         }
         System.out.println("Receiver checks passed (real loopback HTTP, no external services or DB).");
+    }
+
+    private static void expectInvalidKeys(java.nio.file.Path directory) throws Exception {
+        try { ReceiverKeys.load(SIGNER,directory); throw new AssertionError("invalid key directory accepted"); }
+        catch(java.io.IOException expected) { }
+    }
+
+    private static HttpResponse<String> sendWithKey(String base,WebhookSignature signer,String keyId,boolean duplicate) throws Exception {
+        String id=java.util.UUID.randomUUID().toString();
+        var signed=signer.sign(id,"{}".getBytes(StandardCharsets.UTF_8));
+        var request=HttpRequest.newBuilder(URI.create(base+"/webhooks")).header("Content-Type","application/json")
+                .header("X-FlowHook-Delivery-Id",id).header("X-FlowHook-Timestamp",signed.timestamp())
+                .header("X-FlowHook-Signature",signed.signature()).header("X-FlowHook-Key-Id",keyId);
+        if(duplicate) request.header("X-FlowHook-Key-Id",keyId);
+        return CLIENT.send(request.POST(HttpRequest.BodyPublishers.ofString("{}")).build(),HttpResponse.BodyHandlers.ofString());
     }
 
     private static HttpResponse<String> send(String base, String query, String body) throws Exception {

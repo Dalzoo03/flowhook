@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.deliveries.DeliveryWorkerConfigurationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:40:26.886Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="0.012">
+  <properties/>
+  <testcase name="disabledWithoutWorkerFlag()" classname="dev.flowhook.deliveries.DeliveryWorkerConfigurationTest" time="0.007"/>
+  <testcase name="disabledOutsideLocalEvenWhenBothFlagsAreTrue()" classname="dev.flowhook.deliveries.DeliveryWorkerConfigurationTest" time="0.001"/>
+  <testcase name="disabledWhenLocalReceiverIsDisabled()" classname="dev.flowhook.deliveries.DeliveryWorkerConfigurationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -44,7 +44,7 @@ management:
       show-details: never
       group:
         readiness:
-          include: readinessState,db
+          include: readinessState,db,deliverySigningKeys
         liveness:
           include: livenessState
 spring.session.jdbc.initialize-schema: never

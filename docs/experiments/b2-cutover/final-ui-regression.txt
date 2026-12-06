@@ -1,0 +1,18 @@
+✔ endpointForm: none before issuance response (2.242542ms)
+✔ endpointForm: close before issuance response (0.271917ms)
+✔ endpointForm: logout before issuance response (0.246375ms)
+✔ endpointForm: other-project before issuance response (0.283458ms)
+✔ endpointForm: new-modal before issuance response (0.258416ms)
+✔ keyForm: none before issuance response (0.310667ms)
+✔ keyForm: close before issuance response (0.237917ms)
+✔ keyForm: logout before issuance response (0.739417ms)
+✔ keyForm: other-project before issuance response (0.267667ms)
+✔ keyForm: new-modal before issuance response (0.29375ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.430375

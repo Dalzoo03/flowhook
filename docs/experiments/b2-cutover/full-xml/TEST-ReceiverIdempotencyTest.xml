@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ReceiverIdempotencyTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:32:58.456Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="2.554">
+  <properties/>
+  <testcase name="sameDeliveryReturnsSuccessTwiceButAppliesBusinessOnce()" classname="ReceiverIdempotencyTest" time="0.065"/>
+  <testcase name="[1] name = &quot;X-FlowHook-Timestamp&quot;" classname="ReceiverIdempotencyTest" time="0.026"/>
+  <testcase name="[2] name = &quot;X-FlowHook-Signature&quot;" classname="ReceiverIdempotencyTest" time="0.018"/>
+  <testcase name="newReceiverAndStoreRetainDuplicateDecision()" classname="ReceiverIdempotencyTest" time="0.094"/>
+  <testcase name="lostResponseRetrySkipsDelayAndDoesNotRepeatBusiness()" classname="ReceiverIdempotencyTest" time="0.475"/>
+  <testcase name="failureModeStillRequiresValidSignature()" classname="ReceiverIdempotencyTest" time="0.019"/>
+  <testcase name="distinctDeliveryIdsAreDistinctBusinessEffects()" classname="ReceiverIdempotencyTest" time="0.044"/>
+  <testcase name="jsonComparisonKeepsLargeNumbersExact()" classname="ReceiverIdempotencyTest" time="0.066"/>
+  <testcase name="[1] body = &quot;broken&quot;" classname="ReceiverIdempotencyTest" time="0.032"/>
+  <testcase name="[2] body = &quot;[]&quot;" classname="ReceiverIdempotencyTest" time="0.025"/>
+  <testcase name="[3] body = &quot;null&quot;" classname="ReceiverIdempotencyTest" time="0.02"/>
+  <testcase name="[4] body = &quot;{\&quot;x\&quot;:\&quot;\\u0000\&quot;}&quot;" classname="ReceiverIdempotencyTest" time="0.02"/>
+  <testcase name="failureModeDoesNotApplyOrClaimDelivery()" classname="ReceiverIdempotencyTest" time="0.033"/>
+  <testcase name="sameIdDifferentContentConflictsWithoutNewEffect()" classname="ReceiverIdempotencyTest" time="0.035"/>
+  <testcase name="duplicateIdHeadersAndInvalidUtf8AreRejected()" classname="ReceiverIdempotencyTest" time="0.015"/>
+  <testcase name="tamperedAndStaleRequestsCannotTouchEvenAnExistingReceipt()" classname="ReceiverIdempotencyTest" time="0.045"/>
+  <testcase name="unsignedRequestIsRejectedBeforeBusiness()" classname="ReceiverIdempotencyTest" time="0.018"/>
+  <testcase name="concurrentDuplicatesApplyBusinessOnlyOnce()" classname="ReceiverIdempotencyTest" time="0.102"/>
+  <testcase name="businessFailureRollsBackInboxAndCanBeRetried()" classname="ReceiverIdempotencyTest" time="0.053"/>
+  <system-out><![CDATA[2026-12-05T16:32:58.459+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Creating container for image: postgres:17-bookworm
+2026-12-05T16:32:58.556+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm is starting: 0b881c8eca880435c412954d50d2fb5354fc969858deecc67a20c965a51644d3
+2026-12-05T16:32:59.674+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm started in PT1.215762S
+2026-12-05T16:32:59.675+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container is started (JDBC URL: jdbc:postgresql://localhost:52801/test?loggerLevel=OFF)
+2026-12-05T16:32:59.699+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:52801/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:32:59.713+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.database.base.Schema   : Creating schema "demo_receiver" ...
+2026-12-05T16:32:59.715+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "demo_receiver"."flyway_schema_history" ...
+2026-12-05T16:32:59.741+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "demo_receiver": null
+2026-12-05T16:32:59.745+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "demo_receiver" to version "1 - receiver inbox and business effects"
+2026-12-05T16:32:59.758+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "demo_receiver", now at version v1 (execution time 00:00.007s)
+2026-12-05T16:32:59.944+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:52801/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:32:59.953+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.003s)
+2026-12-05T16:32:59.967+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "demo_receiver": 1
+2026-12-05T16:32:59.967+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Schema "demo_receiver" is up to date. No migration necessary.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

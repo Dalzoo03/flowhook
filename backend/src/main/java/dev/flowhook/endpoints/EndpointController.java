@@ -23,10 +23,24 @@ public class EndpointController {
     @PostMapping
     @Operation(summary = "전달 대상 등록")
     @ApiResponse(responseCode = "201", description = "등록 완료")
-    public ResponseEntity<Endpoint> create(@Parameter(description = "현재 실습 프로젝트는 1", example = "1") @PathVariable long projectId, @RequestBody CreateEndpointRequest request) {
-        Endpoint endpoint = service.create(projectId, request.name(), request.url(), request.eventType());
-        return ResponseEntity.created(URI.create("/api/projects/" + projectId + "/endpoints/" + endpoint.id()))
-                .body(endpoint);
+    public ResponseEntity<EndpointCreated> create(@Parameter(description = "현재 실습 프로젝트는 1", example = "1") @PathVariable long projectId, @RequestBody CreateEndpointRequest request) {
+        EndpointCreated endpoint = service.create(projectId, request.name(), request.url(), request.eventType());
+        return ResponseEntity.created(URI.create("/api/projects/" + projectId + "/endpoints/" + endpoint.endpoint().id()))
+                .cacheControl(org.springframework.http.CacheControl.noStore()).body(endpoint);
+    }
+
+    @PostMapping("/{endpointId}/signing-keys")
+    @Operation(summary="기존 전달을 유지하며 새 서명키 준비",description="원문은 이 응답에만 표시합니다. 수신기에 등록한 뒤 별도 전환하세요.")
+    public ResponseEntity<PreparedSigningKey> prepareSigningKey(@PathVariable long projectId,@PathVariable long endpointId) {
+        return ResponseEntity.status(201).cacheControl(org.springframework.http.CacheControl.noStore())
+                .body(service.prepareSigningKey(projectId,endpointId));
+    }
+
+    @PostMapping("/{endpointId}/signing-keys/activate")
+    @Operation(summary="등록한 준비 서명키로 명시 전환",description="기존 delivery의 고정 키와 대상 활성 상태는 유지됩니다.")
+    public Endpoint activateSigningKey(@PathVariable long projectId,@PathVariable long endpointId,
+            @RequestBody ActivateSigningKeyRequest request) {
+        return service.activateSigningKey(projectId,endpointId,request);
     }
 
     @GetMapping

@@ -26,12 +26,16 @@ public final class Receiver implements AutoCloseable {
     }
 
     static Receiver start(int port, int delayMillis, PrintStream log, ReceiverStore store, WebhookSignature signature) throws IOException {
-        return start(port, delayMillis, log, store, signature, "127.0.0.1");
+        return start(port, delayMillis, log, store, new ReceiverKeys(signature,java.util.Map.of()), "127.0.0.1");
     }
 
-    private static Receiver start(int port,int delayMillis,PrintStream log,ReceiverStore store,WebhookSignature signature,String address) throws IOException {
+    static Receiver start(int port,int delayMillis,PrintStream log,ReceiverStore store,ReceiverKeys keys) throws IOException {
+        return start(port,delayMillis,log,store,keys,"127.0.0.1");
+    }
+
+    private static Receiver start(int port,int delayMillis,PrintStream log,ReceiverStore store,ReceiverKeys keys,String address) throws IOException {
         if (!java.util.Set.of("127.0.0.1", "0.0.0.0").contains(address)) throw new IllegalArgumentException("Invalid bind address");
-        java.util.Objects.requireNonNull(signature);
+        java.util.Objects.requireNonNull(keys);
         if (port < 0 || port > 65535 || delayMillis < 0 || delayMillis > 30000) {
             throw new IllegalArgumentException("포트는 0~65535, 지연은 0~30000ms 범위여야 합니다.");
         }
@@ -41,7 +45,7 @@ public final class Receiver implements AutoCloseable {
         server.setExecutor(executor);
         server.createContext("/", exchange -> {
             try {
-                receive(exchange, delayMillis, log, store, signature);
+                receive(exchange, delayMillis, log, store, keys);
             } finally {
                 exchange.close();
             }
@@ -54,16 +58,16 @@ public final class Receiver implements AutoCloseable {
         if (args.length > 2) throw new IllegalArgumentException("사용법: Receiver [port=9090] [delayMillis=8000]");
         int port = args.length > 0 ? Integer.parseInt(args[0]) : 9090;
         int delay = args.length > 1 ? Integer.parseInt(args[1]) : 8000;
-        WebhookSignature signature = ReceiverDatabase.configuredSignature();
+        ReceiverKeys keys = ReceiverDatabase.configuredKeys();
         ReceiverStore store = ReceiverDatabase.configuredStore();
         try { store.migrate(); }
         catch (RuntimeException exception) { throw new IllegalStateException("수신기 DB 초기화 실패. DB 설정과 실행 상태를 확인하세요."); }
-        Receiver receiver = start(port, delay, System.out, store, signature, System.getenv().getOrDefault("RECEIVER_BIND_ADDRESS", "127.0.0.1"));
+        Receiver receiver = start(port, delay, System.out, store, keys, System.getenv().getOrDefault("RECEIVER_BIND_ADDRESS", "127.0.0.1"));
         Runtime.getRuntime().addShutdownHook(new Thread(receiver::close));
         System.out.println("Receiver started: http://127.0.0.1:" + receiver.port() + "/webhooks (delay=" + delay + "ms)");
     }
 
-    private static void receive(HttpExchange exchange, int delayMillis, PrintStream log, ReceiverStore store, WebhookSignature signature) throws IOException {
+    private static void receive(HttpExchange exchange, int delayMillis, PrintStream log, ReceiverStore store, ReceiverKeys keys) throws IOException {
         if (!exchange.getRequestURI().getPath().equals("/webhooks")) {
             respond(exchange, 404, "{\"error\":\"not_found\"}");
             return;
@@ -100,7 +104,8 @@ public final class Receiver implements AutoCloseable {
             respond(exchange, 413, "{\"error\":\"body_too_large\"}");
             return;
         }
-        if (!signature.verify(deliveryId, singleHeader(exchange, "X-FlowHook-Timestamp"),
+        var signature=keys.select(exchange.getRequestHeaders().get("X-FlowHook-Key-Id"));
+        if (signature==null || !signature.verify(deliveryId, singleHeader(exchange, "X-FlowHook-Timestamp"),
                 singleHeader(exchange, "X-FlowHook-Signature"), body)) {
             respond(exchange, 401, "{\"error\":\"invalid_signature\"}");
             return;

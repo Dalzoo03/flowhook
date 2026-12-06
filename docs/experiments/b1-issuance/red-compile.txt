@@ -1,0 +1,67 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileReceiverJava UP-TO-DATE
+> Task :processReceiverResources UP-TO-DATE
+> Task :receiverClasses UP-TO-DATE
+
+> Task :compileTestJava FAILED
+/Users/dalzoo/Desktop/flowhook/backend/src/test/java/dev/flowhook/endpoints/EndpointSigningKeyApiTest.java:113: error: cannot find symbol
+                .when(signingKeys).encrypt(anyString(),any(byte[].class),anyString());
+                                  ^
+  symbol:   method encrypt(String,byte[],String)
+  location: class DeliverySigningKeys
+/Users/dalzoo/Desktop/flowhook/backend/src/test/java/dev/flowhook/endpoints/EndpointSigningKeyApiTest.java:115: error: cannot find symbol
+        verify(signingKeys,times(2)).encrypt(anyString(),any(byte[].class),anyString());
+                                    ^
+  symbol:   method encrypt(String,byte[],String)
+  location: class DeliverySigningKeys
+/Users/dalzoo/Desktop/flowhook/backend/src/test/java/dev/flowhook/endpoints/EndpointSigningKeyApiTest.java:121: error: cannot find symbol
+                .when(signingKeys).encrypt(anyString(),any(byte[].class),anyString());
+                                  ^
+  symbol:   method encrypt(String,byte[],String)
+  location: class DeliverySigningKeys
+/Users/dalzoo/Desktop/flowhook/backend/src/test/java/dev/flowhook/endpoints/EndpointSigningKeyApiTest.java:123: error: cannot find symbol
+        verify(signingKeys,times(3)).encrypt(anyString(),any(byte[].class),anyString());
+                                    ^
+  symbol:   method encrypt(String,byte[],String)
+  location: class DeliverySigningKeys
+4 errors
+
+[Incubating] Problems report is available at: file:///Users/dalzoo/Desktop/flowhook/backend/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileTestJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /Users/dalzoo/Desktop/flowhook/backend/src/test/java/dev/flowhook/endpoints/EndpointSigningKeyApiTest.java:113: error: cannot find symbol
+                  .when(signingKeys).encrypt(anyString(),any(byte[].class),anyString());
+                                    ^
+    symbol:   method encrypt(String,byte[],String)
+    location: class DeliverySigningKeys
+  /Users/dalzoo/Desktop/flowhook/backend/src/test/java/dev/flowhook/endpoints/EndpointSigningKeyApiTest.java:115: error: cannot find symbol
+          verify(signingKeys,times(2)).encrypt(anyString(),any(byte[].class),anyString());
+                                      ^
+    symbol:   method encrypt(String,byte[],String)
+    location: class DeliverySigningKeys
+  /Users/dalzoo/Desktop/flowhook/backend/src/test/java/dev/flowhook/endpoints/EndpointSigningKeyApiTest.java:121: error: cannot find symbol
+                  .when(signingKeys).encrypt(anyString(),any(byte[].class),anyString());
+                                    ^
+    symbol:   method encrypt(String,byte[],String)
+    location: class DeliverySigningKeys
+  /Users/dalzoo/Desktop/flowhook/backend/src/test/java/dev/flowhook/endpoints/EndpointSigningKeyApiTest.java:123: error: cannot find symbol
+          verify(signingKeys,times(3)).encrypt(anyString(),any(byte[].class),anyString());
+                                      ^
+    symbol:   method encrypt(String,byte[],String)
+    location: class DeliverySigningKeys
+  4 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 3s
+5 actionable tasks: 1 executed, 4 up-to-date

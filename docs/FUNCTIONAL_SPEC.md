@@ -57,7 +57,7 @@ API 키는 이벤트 접수에만 사용할 수 있다. 키로 콘솔 조회나 
 
 URL 형식·허용 목록을 등록과 변경 때 검사한다. 공개 데모에서는 HTTPS의 소유 목적지만 허용하고 개발 환경의 로컬 receiver 예외는 분리한다. 실제 전송에도 허용 정책을 적용한다. URL 중복 등록은 별도 endpoint로 취급하므로 추가 전달이 발생함을 화면에 알린다.
 
-endpoint별 서명키를 생성해 최초 등록 시만 원문을 보여준다. 서명에 사용할 키는 보호된 복구 가능 형태로 보관하고 보호용 비밀은 DB와 분리한다. 상세 알고리즘·헤더·키 버전·비상 교체 절차는 PRD OQ-002에서 확정한다. 키 교체 UI는 후속이다.
+endpoint별 서명키를 생성해 최초 등록 시만 원문을 보여준다. 개별 키 방식의 신규 endpoint는 비활성으로 생성하며, 소유자가 수신기에 키 ID와 원문을 등록한 뒤 명시적으로 활성화한다. 원문 재조회는 제공하지 않는다. 서명에 사용할 키는 보호된 복구 가능 형태로 보관하고 보호용 비밀은 DB와 분리한다. HMAC-SHA256/AES-GCM·키 ID·단계별 이전은 [키 설계](design/ENDPOINT_SIGNING_KEYS.md)를 따른다. 기존 공통키 대상의 상태·과거 전달은 호환 이전 절차로 유지한다. 기존 대상은 [운영 절차](ENDPOINT_KEY_MIGRATION.md)의 새 키 준비→수신기 등록→기대 상태를 확인한 명시 전환 API를 사용한다. 준비 중 현재 키·활성 상태와 과거 delivery는 유지하며, 원문 분실 시 다시 준비해 낡은 후보를 대체한다. 전환 개방은 두 앱 모두 B2 준비 확인 후 별도로 수행한다. 유출 사고의 옛 작업 격리/폐기 정책과 교체 전용 UI는 후속이다.
 
 수정은 이후 신규 delivery부터 적용한다. 과거 URL·payload를 고정한 기존 delivery를 현재 URL로 암묵적으로 바꾸지 않는다. 상세 화면에 실제 전달 대상과 현재 설정이 다름을 표시한다.
 
@@ -165,6 +165,7 @@ endpoint 중지는 별도 설정이며 delivery를 일괄 삭제하거나 실패
 | 이벤트 접수 | POST /v1/events | 신규 202, 같은 내용 중복 200, 충돌 409 |
 | 이벤트 목록·상세 | GET /api/projects/{id}/events, GET /api/projects/{id}/events/{eventId} | 페이지 목록·대상 없음 정보 |
 | 전달 목록·상세 | GET /api/projects/{id}/deliveries, GET /api/projects/{id}/deliveries/{deliveryId} | 필터·시도·version |
+| 서명키 준비·전환 | POST /api/projects/{id}/endpoints/{endpointId}/signing-keys, POST .../signing-keys/activate | 원문 최초1회/no-store, 최신 후보·기대 키·URL·등록 확인, 과거 전달/활성 상태 유지 |
 | 재처리 | POST /api/projects/{id}/deliveries/{deliveryId}/replays | 202, 상태·버전·키 충돌 409 |
 
 입력 오류는 400, 인증 실패는 401, 자원 접근 불가는 404, 요청 크기 초과는 413, 프로젝트 데이터 한도는 409 RESOURCE_LIMIT, 저장 장애는 503으로 제안한다. CSRF 검증 실패는 403이다. 오류 응답은 code·message·traceId를 제공하고 내부 스택과 비밀을 포함하지 않는다.

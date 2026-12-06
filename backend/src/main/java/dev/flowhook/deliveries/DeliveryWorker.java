@@ -42,6 +42,10 @@ public class DeliveryWorker {
             try {
                 service.sendOnce(candidate.projectId(), candidate.id());
             } catch (ResponseStatusException exception) {
+                if (exception.getStatusCode().value() == 503) {
+                    LOG.warn("Delivery worker paused: signing unavailable id={}", candidate.id());
+                    return;
+                }
                 if (exception.getStatusCode().value() != 409 && exception.getStatusCode().value() != 404) {
                     LOG.warn("Delivery worker rejected id={} status={}", candidate.id(), exception.getStatusCode().value());
                 }

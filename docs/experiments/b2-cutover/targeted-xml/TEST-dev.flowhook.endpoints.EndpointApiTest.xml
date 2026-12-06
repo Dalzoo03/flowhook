@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.endpoints.EndpointApiTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:30:34.292Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="1.587">
+  <properties/>
+  <testcase name="concurrentRegistrationsNeverExceedTen()" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.053"/>
+  <testcase name="rejectsNameLongerThan80Characters()" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.008"/>
+  <testcase name="defaultModeRejectsLocalHttpAndDoesNotExposeSendApi()" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.011"/>
+  <testcase name="createsAndListsEndpoint()" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.021"/>
+  <testcase name="[1] length = 128" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.023"/>
+  <testcase name="[2] length = 129" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.017"/>
+  <testcase name="apiReadsDatabaseRowsAndPersistsNewRows()" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.015"/>
+  <testcase name="acceptsDuplicatesButRejectsEleventhEndpoint()" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.052"/>
+  <testcase name="[1] body = &quot;{}&quot;" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.012"/>
+  <testcase name="[2] body = &quot;null&quot;" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.01"/>
+  <testcase name="[3] body = &quot;{&quot;" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.008"/>
+  <testcase name="[4] body = &quot;{\&quot;name\&quot;:\&quot; \&quot;,\&quot;url\&quot;:\&quot;https://example.com\&quot;,\&quot;eventType\&quot;:\&quot;order.created\&quot;}&quot;" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.009"/>
+  <testcase name="[5] body = &quot;{\&quot;name\&quot;:\&quot;demo\&quot;,\&quot;url\&quot;:\&quot;http://example.com\&quot;,\&quot;eventType\&quot;:\&quot;order.created\&quot;}&quot;" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.009"/>
+  <testcase name="[6] body = &quot;{\&quot;name\&quot;:\&quot;demo\&quot;,\&quot;url\&quot;:\&quot;https://\&quot;,\&quot;eventType\&quot;:\&quot;order.created\&quot;}&quot;" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.008"/>
+  <testcase name="[7] body = &quot;{\&quot;name\&quot;:\&quot;demo\&quot;,\&quot;url\&quot;:\&quot;https://user:password@example.com\&quot;,\&quot;eventType\&quot;:\&quot;order.created\&quot;}&quot;" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.008"/>
+  <testcase name="[8] body = &quot;{\&quot;name\&quot;:\&quot;demo\&quot;,\&quot;url\&quot;:\&quot;https://example.com\&quot;,\&quot;eventType\&quot;:\&quot; \&quot;}&quot;" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.008"/>
+  <testcase name="onlyExposesFixedLearningProject()" classname="dev.flowhook.endpoints.EndpointApiTest" time="0.01"/>
+  <system-out><![CDATA[2026-12-05T16:30:34.293+09:00  INFO 59951 --- [flowhook] [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [dev.flowhook.endpoints.EndpointApiTest]: EndpointApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:30:34.295+09:00  INFO 59951 --- [flowhook] [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.flowhook.FlowhookApplication for test class dev.flowhook.endpoints.EndpointApiTest
+2026-12-05T16:30:34.296+09:00  INFO 59951 --- [flowhook] [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [dev.flowhook.endpoints.EndpointApiTest]: EndpointApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:30:34.296+09:00  INFO 59951 --- [flowhook] [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.flowhook.FlowhookApplication for test class dev.flowhook.endpoints.EndpointApiTest
+2026-12-05T16:30:34.297+09:00  INFO 59951 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Creating container for image: postgres:17-bookworm
+2026-12-05T16:30:34.327+09:00  INFO 59951 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm is starting: 3dcabdc04beb613324c9d3784b3ee00076f0abb3078dbb97214b1f4b0c5dec74
+2026-12-05T16:30:34.940+09:00  INFO 59951 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm started in PT0.643239S
+2026-12-05T16:30:34.941+09:00  INFO 59951 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container is started (JDBC URL: jdbc:postgresql://localhost:52078/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-05T16:30:34.954+09:00  INFO 59951 --- [flowhook] [    Test worker] dev.flowhook.endpoints.EndpointApiTest   : Starting EndpointApiTest using Java 21.0.10 with PID 59951 (started by dalzoo in /Users/dalzoo/Desktop/flowhook/backend)
+2026-12-05T16:30:34.955+09:00  INFO 59951 --- [flowhook] [    Test worker] dev.flowhook.endpoints.EndpointApiTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T16:30:35.053+09:00  INFO 59951 --- [flowhook] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T16:30:35.061+09:00  INFO 59951 --- [flowhook] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 7 ms. Found 4 JPA repository interfaces.
+2026-12-05T16:30:35.113+09:00  INFO 59951 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-05T16:30:35.127+09:00  INFO 59951 --- [flowhook] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@2ddf5e74
+2026-12-05T16:30:35.127+09:00  INFO 59951 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-05T16:30:35.128+09:00  INFO 59951 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:52078/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:30:35.137+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-05T16:30:35.138+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.003s)
+2026-12-05T16:30:35.141+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-05T16:30:35.153+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-05T16:30:35.155+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create endpoints"
+2026-12-05T16:30:35.162+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create events and deliveries"
+2026-12-05T16:30:35.172+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create delivery attempts"
+2026-12-05T16:30:35.178+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - reserve delivery retries"
+2026-12-05T16:30:35.185+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add delivery leases"
+2026-12-05T16:30:35.192+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - users projects and api keys"
+2026-12-05T16:30:35.194+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:30:35.196+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:30:35.204+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - delivery replays"
+2026-12-05T16:30:35.211+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - index deliveries by endpoint"
+2026-12-05T16:30:35.216+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - endpoint signing keys"
+2026-12-05T16:30:35.223+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - signing key failure outcome"
+2026-12-05T16:30:35.228+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - endpoint signing configuration"
+2026-12-05T16:30:35.234+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - prepared endpoint signing keys"
+2026-12-05T16:30:35.238+09:00  INFO 59951 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 12 migrations to schema "public", now at version v12 (execution time 00:00.038s)
+2026-12-05T16:30:35.244+09:00  INFO 59951 --- [flowhook] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-05T16:30:35.254+09:00  INFO 59951 --- [flowhook] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T16:30:35.257+09:00  INFO 59951 --- [flowhook] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:52078/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-05T16:30:35.278+09:00  INFO 59951 --- [flowhook] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T16:30:35.286+09:00  INFO 59951 --- [flowhook] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T16:30:35.374+09:00  INFO 59951 --- [flowhook] [    Test worker] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-12-05T16:30:35.442+09:00  INFO 59951 --- [flowhook] [    Test worker] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-05T16:30:35.491+09:00  INFO 59951 --- [flowhook] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-05T16:30:35.491+09:00  INFO 59951 --- [flowhook] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-05T16:30:35.492+09:00  INFO 59951 --- [flowhook] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-05T16:30:35.494+09:00  INFO 59951 --- [flowhook] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-05T16:30:35.505+09:00  INFO 59951 --- [flowhook] [    Test worker] dev.flowhook.endpoints.EndpointApiTest   : Started EndpointApiTest in 0.563 seconds (process running for 7.414)
+2026-12-05T16:30:35.578+09:00  WARN 59951 --- [flowhook] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-05T16:30:35.578+09:00  WARN 59951 --- [flowhook] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-05T16:30:35.881+09:00  INFO 59951 --- [flowhook] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T16:30:35.881+09:00  INFO 59951 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-12-05T16:30:35.882+09:00  INFO 59951 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

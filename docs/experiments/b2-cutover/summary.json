@@ -1,0 +1,433 @@
+{
+  "recordedAt": "2026-12-05T07:37:08.226809+00:00",
+  "baseHead": "1f1ce66315b4a10c22c57c5a3d7e63164f7f6b35",
+  "conditions": "Java21 on local macOS; isolated Testcontainers PostgreSQL17; no cloud or personal auth files; actual cutover integration uses actual Receiver+HTTP and sender service, scheduling disabled for deterministic old/new queued jobs",
+  "fullRegression": {
+    "command": "./scripts/backend.sh test receiverCheck assemble",
+    "exitCode": 0,
+    "original": "full-suite.txt",
+    "suites": [
+      {
+        "name": "FlowHookReceiverIntegrationTest",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:32:40.869Z",
+        "time": "17.161"
+      },
+      {
+        "name": "ReceiverIdempotencyTest",
+        "tests": "19",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:32:58.456Z",
+        "time": "2.554"
+      },
+      {
+        "name": "dev.flowhook.auth.AuthApiTest",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:33:01.221Z",
+        "time": "3.903"
+      },
+      {
+        "name": "dev.flowhook.deliveries.DeliveryApiTest",
+        "tests": "34",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:33:05.385Z",
+        "time": "20.849"
+      },
+      {
+        "name": "dev.flowhook.deliveries.DeliveryManagementTest",
+        "tests": "6",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:33:26.479Z",
+        "time": "1.792"
+      },
+      {
+        "name": "dev.flowhook.deliveries.DeliveryReplayMigrationTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:33:28.492Z",
+        "time": "0.888"
+      },
+      {
+        "name": "dev.flowhook.deliveries.DeliverySearchIndexTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:33:29.567Z",
+        "time": "0.973"
+      },
+      {
+        "name": "dev.flowhook.deliveries.DeliveryWorkerConfigurationTest",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:33:30.715Z",
+        "time": "0.014"
+      },
+      {
+        "name": "dev.flowhook.deliveries.DeliveryWorkerTest",
+        "tests": "8",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:33:30.729Z",
+        "time": "27.483"
+      },
+      {
+        "name": "dev.flowhook.deliveries.RetryPolicyTest",
+        "tests": "14",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:33:58.495Z",
+        "time": "0.016"
+      },
+      {
+        "name": "dev.flowhook.endpoints.EndpointApiTest",
+        "tests": "17",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:33:58.512Z",
+        "time": "1.41"
+      },
+      {
+        "name": "dev.flowhook.endpoints.EndpointSigningKeyApiTest",
+        "tests": "14",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:34:00.106Z",
+        "time": "2.498"
+      },
+      {
+        "name": "dev.flowhook.events.EventApiTest",
+        "tests": "33",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:34:02.818Z",
+        "time": "1.9"
+      },
+      {
+        "name": "dev.flowhook.migrations.FlywayMigrationTest",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:34:04.898Z",
+        "time": "3.961"
+      },
+      {
+        "name": "dev.flowhook.observability.DeliveryMetricsTest",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:34:08.859Z",
+        "time": "1.157"
+      },
+      {
+        "name": "dev.flowhook.signing.LocalWebhookKeyTest",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:34:10.211Z",
+        "time": "0.16"
+      },
+      {
+        "name": "dev.flowhook.signing.SigningKeyCipherTest",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:34:10.371Z",
+        "time": "0.002"
+      },
+      {
+        "name": "dev.flowhook.signing.SigningKeyMigrationTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:34:10.373Z",
+        "time": "0.772"
+      },
+      {
+        "name": "dev.flowhook.signing.WebhookSignatureTest",
+        "tests": "20",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:34:11.307Z",
+        "time": "0.006"
+      }
+    ],
+    "totals": {
+      "tests": 194,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "extraIntegration": {
+    "command": "./scripts/backend.sh test --tests 'SigningKeyCutoverIntegrationTest'",
+    "exitCode": 0,
+    "original": "actual-cutover-integration.txt",
+    "suites": [
+      {
+        "name": "SigningKeyCutoverIntegrationTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:34:44.199Z",
+        "time": "4.792"
+      }
+    ],
+    "totals": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "uiRegression": {
+    "command": "node --test scripts/tests/console-secrets.test.mjs",
+    "tests": 10,
+    "failures": 0,
+    "original": "ui-regression.txt"
+  },
+  "failureRuns": {
+    "red-api.txt": "Docker unavailable, not functional RED",
+    "red-update-lock.txt": "Docker unavailable, not functional RED",
+    "red-functional.txt": "missing prepare/activate routes and normal update lacking project lock",
+    "green-targeted.txt": "test restored master file with insecure default permissions; fixture fixed to600, no product relaxation"
+  },
+  "targetedGreen": "green-targeted-fixed.txt",
+  "limits": "No rotation UI or actual two VM provisioning/deployment. receiverReady is an owner acknowledgement. All prior execution originals retained. Latest finalRegression is one fresh full execution; earlier194 and separate1 were before the new default-closed rollout guard.",
+  "sourceSha256": {
+    "backend/src/main/java/dev/flowhook/endpoints/EndpointService.java": "824525df2cb6643b641493e299cdeb5d8cb6b495bdf6826936f6b2905e86a760",
+    "backend/src/main/java/dev/flowhook/deliveries/DeliverySigningKeys.java": "b282e18c1b52092cf9299e4b0eddf64361941168fcbea7853e93f30a1505f77f",
+    "backend/src/main/resources/db/migration/V12__prepared_endpoint_signing_keys.sql": "1559c6e5c017461d60267674a44cc81e07337c1089848baa6988d4df592aa048",
+    "backend/src/test/java/SigningKeyCutoverIntegrationTest.java": "64d28f341032ae9671446e2d20ea3d476e738bb8430999751187a9cef24ac3e1"
+  },
+  "updatedAt": "2026-12-05T07:42:36.889732+00:00",
+  "finalRegression": {
+    "command": "./scripts/backend.sh test receiverCheck assemble",
+    "exitCode": 0,
+    "original": "final-suite.txt",
+    "suites": [
+      {
+        "name": "FlowHookReceiverIntegrationTest",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:39:46.927Z",
+        "time": "14.426"
+      },
+      {
+        "name": "ReceiverIdempotencyTest",
+        "tests": "19",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:01.534Z",
+        "time": "1.555"
+      },
+      {
+        "name": "SigningKeyCutoverIntegrationTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:03.288Z",
+        "time": "1.258"
+      },
+      {
+        "name": "dev.flowhook.auth.AuthApiTest",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:04.743Z",
+        "time": "1.589"
+      },
+      {
+        "name": "dev.flowhook.deliveries.DeliveryApiTest",
+        "tests": "34",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:06.549Z",
+        "time": "16.725"
+      },
+      {
+        "name": "dev.flowhook.deliveries.DeliveryManagementTest",
+        "tests": "6",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:23.498Z",
+        "time": "1.202"
+      },
+      {
+        "name": "dev.flowhook.deliveries.DeliveryReplayMigrationTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:24.883Z",
+        "time": "0.753"
+      },
+      {
+        "name": "dev.flowhook.deliveries.DeliverySearchIndexTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:25.804Z",
+        "time": "0.903"
+      },
+      {
+        "name": "dev.flowhook.deliveries.DeliveryWorkerConfigurationTest",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:26.886Z",
+        "time": "0.012"
+      },
+      {
+        "name": "dev.flowhook.deliveries.DeliveryWorkerTest",
+        "tests": "8",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:26.898Z",
+        "time": "29.242"
+      },
+      {
+        "name": "dev.flowhook.deliveries.RetryPolicyTest",
+        "tests": "14",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:56.369Z",
+        "time": "0.008"
+      },
+      {
+        "name": "dev.flowhook.endpoints.EndpointApiTest",
+        "tests": "17",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:56.377Z",
+        "time": "1.28"
+      },
+      {
+        "name": "dev.flowhook.endpoints.EndpointSigningKeyApiTest",
+        "tests": "15",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:39:41.292Z",
+        "time": "5.425"
+      },
+      {
+        "name": "dev.flowhook.events.EventApiTest",
+        "tests": "33",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:57.843Z",
+        "time": "1.634"
+      },
+      {
+        "name": "dev.flowhook.migrations.FlywayMigrationTest",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:40:59.663Z",
+        "time": "3.945"
+      },
+      {
+        "name": "dev.flowhook.observability.DeliveryMetricsTest",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:41:03.609Z",
+        "time": "1.093"
+      },
+      {
+        "name": "dev.flowhook.signing.LocalWebhookKeyTest",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:41:04.913Z",
+        "time": "0.095"
+      },
+      {
+        "name": "dev.flowhook.signing.SigningKeyCipherTest",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:41:05.008Z",
+        "time": "0.002"
+      },
+      {
+        "name": "dev.flowhook.signing.SigningKeyMigrationTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:41:05.010Z",
+        "time": "0.749"
+      },
+      {
+        "name": "dev.flowhook.signing.WebhookSignatureTest",
+        "tests": "20",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-05T07:41:05.927Z",
+        "time": "0.006"
+      }
+    ],
+    "totals": {
+      "tests": 196,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "scope": "new full execution including actual old/new HTTP cutover integration and default-closed B2 rollout gate"
+  },
+  "rolloutGuard": {
+    "default": "cutover_enabled=false independent of existing B1 enabled flag",
+    "red": "red-cutover-gate.txt",
+    "redXml": "red-cutover-gate.xml",
+    "green": "final-suite.txt",
+    "operatorRequirement": "both B2 nodes and old request drain before open; close both flags and wait active shared-lock transactions before older-version rollback"
+  }
+}

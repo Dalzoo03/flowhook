@@ -19,7 +19,7 @@ class DeliveryReplayMigrationTest {
             sql.executeUpdate("INSERT INTO public.delivery_attempts(delivery_id,attempt_no,finished_at,outcome,response_body) SELECT 1,g,clock_timestamp(),'HTTP_ERROR',decode('00ff','hex') FROM generate_series(1,5) g");
         }
         var latest=Flyway.configure().dataSource(postgres.getJdbcUrl(),postgres.getUsername(),postgres.getPassword()).load();
-        assertEquals(3,latest.migrate().migrationsExecuted);
+        assertEquals(7,latest.migrate().migrationsExecuted);
         try(var connection=java.sql.DriverManager.getConnection(postgres.getJdbcUrl(),postgres.getUsername(),postgres.getPassword());var sql=connection.createStatement()) {
             try(var rows=sql.executeQuery("SELECT status,attempt_count,current_round,round_start_attempt,version,target_url,payload->>'x' AS x FROM public.deliveries")) {
                 assertTrue(rows.next()); assertEquals("DEAD",rows.getString("status")); assertEquals(5,rows.getInt("attempt_count"));

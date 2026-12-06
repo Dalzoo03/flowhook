@@ -1,0 +1,156 @@
+✔ endpointForm: none before issuance response (1.851459ms)
+✖ endpointForm: close before issuance response (0.640625ms)
+✖ endpointForm: logout before issuance response (0.306958ms)
+✖ endpointForm: other-project before issuance response (0.3135ms)
+✖ endpointForm: new-modal before issuance response (0.298625ms)
+✔ keyForm: none before issuance response (0.31075ms)
+✖ keyForm: close before issuance response (0.788459ms)
+✖ keyForm: logout before issuance response (0.262708ms)
+✖ keyForm: other-project before issuance response (0.285667ms)
+✖ keyForm: new-modal before issuance response (0.332708ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 2
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.571542
+
+✖ failing tests:
+
+test at scripts/tests/console-secrets.test.mjs:15:5
+✖ endpointForm: close before issuance response (0.640625ms)
+  AssertionError [ERR_ASSERTION]: A secret must only render in its original live modal/session/project
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/dalzoo/Desktop/flowhook/scripts/tests/console-secrets.test.mjs:37:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/tests/console-secrets.test.mjs:15:5
+✖ endpointForm: logout before issuance response (0.306958ms)
+  AssertionError [ERR_ASSERTION]: A secret must only render in its original live modal/session/project
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/dalzoo/Desktop/flowhook/scripts/tests/console-secrets.test.mjs:37:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/tests/console-secrets.test.mjs:15:5
+✖ endpointForm: other-project before issuance response (0.3135ms)
+  AssertionError [ERR_ASSERTION]: A secret must only render in its original live modal/session/project
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/dalzoo/Desktop/flowhook/scripts/tests/console-secrets.test.mjs:37:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/tests/console-secrets.test.mjs:15:5
+✖ endpointForm: new-modal before issuance response (0.298625ms)
+  AssertionError [ERR_ASSERTION]: A secret must only render in its original live modal/session/project
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/dalzoo/Desktop/flowhook/scripts/tests/console-secrets.test.mjs:37:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/tests/console-secrets.test.mjs:15:5
+✖ keyForm: close before issuance response (0.788459ms)
+  AssertionError [ERR_ASSERTION]: A secret must only render in its original live modal/session/project
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/dalzoo/Desktop/flowhook/scripts/tests/console-secrets.test.mjs:37:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/tests/console-secrets.test.mjs:15:5
+✖ keyForm: logout before issuance response (0.262708ms)
+  AssertionError [ERR_ASSERTION]: A secret must only render in its original live modal/session/project
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/dalzoo/Desktop/flowhook/scripts/tests/console-secrets.test.mjs:37:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/tests/console-secrets.test.mjs:15:5
+✖ keyForm: other-project before issuance response (0.285667ms)
+  AssertionError [ERR_ASSERTION]: A secret must only render in its original live modal/session/project
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/dalzoo/Desktop/flowhook/scripts/tests/console-secrets.test.mjs:37:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/tests/console-secrets.test.mjs:15:5
+✖ keyForm: new-modal before issuance response (0.332708ms)
+  AssertionError [ERR_ASSERTION]: A secret must only render in its original live modal/session/project
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/dalzoo/Desktop/flowhook/scripts/tests/console-secrets.test.mjs:37:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

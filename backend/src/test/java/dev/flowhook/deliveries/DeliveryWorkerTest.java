@@ -36,6 +36,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class DeliveryWorkerTest {
     static final AtomicInteger hits = new AtomicInteger();
+    static final java.util.concurrent.atomic.AtomicBoolean isolatedFailureMode = new java.util.concurrent.atomic.AtomicBoolean();
+    static final java.util.List<Received> received = new java.util.concurrent.CopyOnWriteArrayList<>();
     static final AtomicInteger failuresLeft = new AtomicInteger();
     static final AtomicReference<CountDownLatch> blockedSend = new AtomicReference<>();
     static final AtomicReference<CountDownLatch> entered = new AtomicReference<>(new CountDownLatch(1));
@@ -49,13 +51,17 @@ class DeliveryWorkerTest {
                 try {
                     exchange.getRequestBody().readAllBytes();
                     hits.incrementAndGet();
+                    String arrived=java.time.Instant.now().toString();
                     var gate = blockedSend.get();
                     if ("mode=delay".equals(exchange.getRequestURI().getRawQuery()) && gate != null) {
                         entered.get().countDown();
                         try { gate.await(15, TimeUnit.SECONDS); }
                         catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); return; }
                     }
-                    int code = failuresLeft.getAndUpdate(n -> Math.max(0, n - 1)) > 0 ? 500 : 200;
+                    boolean canFail=!isolatedFailureMode.get() || "mode=failure".equals(exchange.getRequestURI().getRawQuery());
+                    int code = canFail && failuresLeft.getAndUpdate(n -> Math.max(0, n - 1)) > 0 ? 500 : 200;
+                    received.add(new Received(exchange.getRequestHeaders().getFirst("X-FlowHook-Delivery-Id"),
+                            exchange.getRequestURI().getRawQuery(),code,arrived,java.time.Instant.now().toString()));
                     exchange.sendResponseHeaders(code, -1);
                 } finally { exchange.close(); }
             });
@@ -75,12 +81,16 @@ class DeliveryWorkerTest {
     }
 
     @Autowired JdbcClient jdbc;
+    @Autowired tools.jackson.databind.json.JsonMapper json;
+    @org.springframework.test.context.bean.override.mockito.MockitoSpyBean RetryPolicy retryPolicy;
+    private final java.util.List<PolicyObserved> policies=new java.util.concurrent.CopyOnWriteArrayList<>();
     @Autowired MockMvc mvc;
     @Autowired PlatformTransactionManager transactionManager;
 
     @BeforeEach void reset() {
         jdbc.sql("TRUNCATE public.events, public.endpoints RESTART IDENTITY CASCADE").update();
         hits.set(0);
+        received.clear();policies.clear();isolatedFailureMode.set(false);
         failuresLeft.set(0);
         blockedSend.set(null);
         entered.set(new CountDownLatch(1));
@@ -132,6 +142,132 @@ class DeliveryWorkerTest {
         jdbc.sql("UPDATE public.deliveries SET next_attempt_at=clock_timestamp()-interval '1 second' WHERE id=:id AND status='RETRY_WAIT'")
                 .param("id", id).update();
     }
+
+    private void observeRealPolicy() {
+        org.mockito.Mockito.doAnswer(invocation -> {
+            RetryPolicy.Decision decision=(RetryPolicy.Decision)invocation.callRealMethod();
+            LocalWebhookSender.SendResult result=invocation.getArgument(0);
+            if("HTTP_ERROR".equals(result.outcome())) policies.add(new PolicyObserved(invocation.getArgument(1),
+                    ((java.time.Instant)invocation.getArgument(2)).toString(),decision.status(),decision.delayMs()));
+            return decision;
+        }).when(retryPolicy).decide(org.mockito.ArgumentMatchers.any(),org.mockito.ArgumentMatchers.anyInt(),org.mockito.ArgumentMatchers.any());
+    }
+
+    private void acceptanceEvidence(String scenario,String phase) {
+        var jobs=jdbc.sql("SELECT d.id,d.endpoint_id,e.event_id,d.status,d.attempt_count,d.next_attempt_at FROM deliveries d JOIN events e ON e.id=d.event_id ORDER BY d.id")
+                .query((rs,n)->new JobObserved(rs.getLong(1),rs.getLong(2),rs.getString(3),rs.getString(4),rs.getInt(5),
+                        rs.getTimestamp(6)==null?null:rs.getTimestamp(6).toInstant().toString())).list();
+        var attempts=jdbc.sql("SELECT delivery_id,attempt_no,outcome,http_status,started_at,finished_at FROM delivery_attempts ORDER BY delivery_id,attempt_no")
+                .query((rs,n)->new AttemptObserved(rs.getLong(1),rs.getInt(2),rs.getString(3),(Integer)rs.getObject(4),
+                        rs.getTimestamp(5).toInstant().toString(),rs.getTimestamp(6)==null?null:rs.getTimestamp(6).toInstant().toString())).list();
+        var endpoints=jdbc.sql("SELECT id,active FROM endpoints ORDER BY id")
+                .query((rs,n)->java.util.Map.of("id",rs.getLong(1),"active",rs.getBoolean(2))).list();
+        System.out.println("FLOWHOOK_ACCEPTANCE "+json.writeValueAsString(java.util.Map.of("scenario",scenario,"phase",phase,
+                "observedAt",java.time.Instant.now().toString(),"endpoints",endpoints,"jobs",jobs,"attempts",attempts,"received",java.util.List.copyOf(received),"policy",java.util.List.copyOf(policies))));
+    }
+
+    private java.time.Instant due(long id) {
+        return jdbc.sql("SELECT next_attempt_at FROM deliveries WHERE id=:id").param("id",id)
+                .query((rs,n)->rs.getTimestamp(1).toInstant()).single();
+    }
+
+    private java.time.Instant started(long id,int attempt) {
+        return jdbc.sql("SELECT started_at FROM delivery_attempts WHERE delivery_id=:id AND attempt_no=:attempt")
+                .param("id",id).param("attempt",attempt).query((rs,n)->rs.getTimestamp(1).toInstant()).single();
+    }
+
+    @Test @Timeout(45)
+    void isolatesOneFailingEndpointAndRetries500500200WithRealPolicyWaits() throws Exception {
+        isolatedFailureMode.set(true);failuresLeft.set(2);observeRealPolicy();
+        for(String url:java.util.List.of(target()+"?mode=success",target()+"?mode=failure")) {
+            mvc.perform(post("/api/projects/1/endpoints").contentType(MediaType.APPLICATION_JSON)
+                    .content(json.writeValueAsString(java.util.Map.of("name","independent","url",url,"eventType","demo.worker"))))
+                    .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isCreated());
+        }
+        mvc.perform(post("/v1/events").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"eventId\":\"independent\",\"type\":\"demo.worker\",\"data\":{}}"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isAccepted())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath("$.matchedDeliveryCount").value(2));
+        long success=jdbc.sql("SELECT id FROM deliveries WHERE endpoint_id=1").query(Long.class).single();
+        long retry=jdbc.sql("SELECT id FROM deliveries WHERE endpoint_id=2").query(Long.class).single();
+        try {
+            await(()->deliveryStatus(success).equals("SUCCEEDED") && deliveryStatus(retry).equals("RETRY_WAIT"));
+            var firstDue=due(retry);acceptanceEvidence("isolated-500-500-200","first-failure");
+            assertEquals(1,attempts(success));
+            await(()->attempts(retry)==2 && deliveryStatus(retry).equals("RETRY_WAIT"),Duration.ofSeconds(20));
+            var secondDue=due(retry);acceptanceEvidence("isolated-500-500-200","second-failure");
+            assertFalse(started(retry,2).isBefore(firstDue));assertEquals(1,attempts(success));
+            await(()->deliveryStatus(retry).equals("SUCCEEDED"),Duration.ofSeconds(20));
+            assertFalse(started(retry,3).isBefore(secondDue));
+            assertEquals(java.util.List.of(500,500,200),jdbc.sql("SELECT http_status FROM delivery_attempts WHERE delivery_id=:id ORDER BY attempt_no")
+                    .param("id",retry).query(Integer.class).list());
+            assertEquals(2,policies.size());
+            assertTrue(policies.get(0).delayMs()>=4000 && policies.get(0).delayMs()<=6000);
+            assertTrue(policies.get(1).delayMs()>=8000 && policies.get(1).delayMs()<=12000);
+            assertFalse(firstDue.isBefore(java.time.Instant.parse(policies.get(0).finishedAt()).plusMillis(policies.get(0).delayMs())));
+            assertFalse(secondDue.isBefore(java.time.Instant.parse(policies.get(1).finishedAt()).plusMillis(policies.get(1).delayMs())));
+            assertEquals(1,received.stream().filter(r->r.deliveryId().equals(String.valueOf(success))).count());
+            assertEquals(3,received.stream().filter(r->r.deliveryId().equals(String.valueOf(retry))).count());
+            assertEquals(1,attempts(success));assertEquals(3,attempts(retry));
+        } finally { acceptanceEvidence("isolated-500-500-200","final"); }
+    }
+
+    @Test @Timeout(30)
+    void pausesWithInFlightPendingAndRetryThenResumesWithoutRetroactiveDelivery() throws Exception {
+        observeRealPolicy();failuresLeft.set(1);
+        String url=target()+"?mode=delay";
+        mvc.perform(post("/api/projects/1/endpoints").contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsString(java.util.Map.of("name","pause","url",url,"eventType","demo.worker"))))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isCreated());
+        postPauseEvent("retry",1);await(()->deliveryStatus(1).equals("RETRY_WAIT"));
+        var scheduled=due(1);var gate=new CountDownLatch(1);blockedSend.set(gate);
+        try {
+            postPauseEvent("in-flight",1);assertTrue(entered.get().await(5,TimeUnit.SECONDS));
+            postPauseEvent("pending",1);
+            setPauseEndpoint(false,url);
+            acceptanceEvidence("pause-resume","paused-in-flight");
+            assertEquals("PROCESSING",deliveryStatus(2));assertEquals("PENDING",deliveryStatus(3));
+            postPauseEvent("while-paused",0);
+            gate.countDown();await(()->deliveryStatus(2).equals("SUCCEEDED"));
+            long beforeDueProbe=delivery(target(),1,true);await(()->deliveryStatus(beforeDueProbe).equals("SUCCEEDED"));
+            await(()->jdbc.sql("SELECT clock_timestamp() >= CAST(:due AS timestamptz)").param("due",scheduled.toString()).query(Boolean.class).single());
+            // A completed probe after the due time proves a real sending pass still skips the paused retry.
+            long afterDueProbe=delivery(target(),1,true);await(()->deliveryStatus(afterDueProbe).equals("SUCCEEDED"));
+            assertEquals("RETRY_WAIT",deliveryStatus(1));assertEquals(scheduled,due(1));assertEquals(1,attempts(1));
+            assertEquals("PENDING",deliveryStatus(3));assertEquals(0,attempts(3));
+            assertEquals(1,received.stream().filter(r->r.deliveryId().equals("2")).count());
+            acceptanceEvidence("pause-resume","paused-after-scheduler-passes");
+            setPauseEndpoint(true,url);
+            await(()->deliveryStatus(1).equals("SUCCEEDED") && deliveryStatus(3).equals("SUCCEEDED"));
+            mvc.perform(post("/v1/events").contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"eventId\":\"while-paused\",\"type\":\"demo.worker\",\"data\":{}}"))
+                    .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk())
+                    .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath("$.matchedDeliveryCount").value(0));
+            assertEquals(0L,jdbc.sql("SELECT count(*) FROM deliveries d JOIN events e ON e.id=d.event_id WHERE e.event_id='while-paused'").query(Long.class).single());
+            assertEquals(2,attempts(1));assertEquals(1,attempts(2));assertEquals(1,attempts(3));
+            assertFalse(started(1,2).isBefore(scheduled));
+        } finally {gate.countDown();acceptanceEvidence("pause-resume","final");}
+    }
+
+    private void postPauseEvent(String id,int matches) throws Exception {
+        mvc.perform(post("/v1/events").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"eventId\":\""+id+"\",\"type\":\"demo.worker\",\"data\":{}}"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isAccepted())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath("$.matchedDeliveryCount").value(matches));
+    }
+
+    private void setPauseEndpoint(boolean active,String url) throws Exception {
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch("/api/projects/1/endpoints/1")
+                .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(java.util.Map.of(
+                        "name","pause","url",url,"eventType","demo.worker","active",active))))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath("$.active").value(active));
+    }
+
+    private record Received(String deliveryId,String query,int httpStatus,String arrivedAt,String respondedAt) { }
+    private record PolicyObserved(int attempt,String finishedAt,String state,Long delayMs) { }
+    private record JobObserved(long id,long endpointId,String eventId,String state,int attempts,String nextAttemptAt) { }
+    private record AttemptObserved(long deliveryId,int attempt,String outcome,Integer httpStatus,String startedAt,String finishedAt) { }
 
     @Test void sendsPendingWithoutManualSendApi() throws Exception {
         mvc.perform(post("/api/projects/1/endpoints").contentType(MediaType.APPLICATION_JSON)

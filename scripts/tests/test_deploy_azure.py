@@ -12,7 +12,7 @@ APP = 'example/app@sha256:' + 'a' * 64
 RECEIVER = 'example/receiver@sha256:' + 'b' * 64
 
 class DeployAzureTest(unittest.TestCase):
-    def case(self, mode, image=APP):
+    def case(self, mode, image=APP, protected=False):
         with tempfile.TemporaryDirectory() as folder:
             d=Path(folder)
             for name in ['docker','curl','sleep','flock']:
@@ -22,11 +22,28 @@ class DeployAzureTest(unittest.TestCase):
             (d/'compose.yaml').write_text('services: old\n')
             (d/'next.yaml').write_text('services: candidate\n')
             (d/'.env').write_text('previous-images\n')
+            if protected: (d/'.endpoint-signing-compatible').touch()
             env=dict(os.environ,PATH=str(d)+os.pathsep+os.environ['PATH'],DEPLOY_DIR=str(d),APP_PORT='54321',
                      TEST_STATE=str(d/'state'),TEST_TRACE=str(d/'trace'),TEST_MODE=mode)
             r=subprocess.run(['bash',str(ROOT/'scripts/deploy-azure.sh'),image,RECEIVER,str(d/'next.yaml')],env=env,text=True,capture_output=True,timeout=15)
+            r.compatibility_floor=(d/'.endpoint-signing-compatible').exists()
             events=[json.loads(x) for x in (d/'trace').read_text().splitlines()] if (d/'trace').exists() else []
             return r,events,(d/'compose.yaml').read_text(),(d/'.env').read_text()
+
+    def test_legacy_candidate_cannot_cross_compatibility_floor(self):
+        r,events,_,_=self.case('legacy-candidate',protected=True)
+        self.assertEqual(2,r.returncode)
+        self.assertFalse(any('up' in e[1] for e in events))
+
+    def test_success_persists_compatibility_floor(self):
+        r,_,_,_=self.case('success')
+        self.assertEqual(0,r.returncode,r.stderr)
+        self.assertTrue(r.compatibility_floor)
+
+    def test_incompatible_previous_image_is_not_used_for_rollback(self):
+        r,events,_,_=self.case('incompatible-rollback',protected=True)
+        self.assertEqual(2,r.returncode)
+        self.assertEqual(1,sum(e[0]=='docker' and 'up' in e[1] for e in events))
 
     def test_success_commits_manifest_and_immutable_images(self):
         r,_,manifest,images=self.case('success')

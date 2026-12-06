@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.deliveries.DeliveryApiTest" tests="34" skipped="0" failures="0" errors="0" timestamp="2026-12-05T01:12:42.226Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="16.899">
+  <properties/>
+  <testcase name="dueRetryIsClaimedOnceWhenRequestsRace()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.044"/>
+  <testcase name="refusesDisabledEndpointAndOtherProject()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.016"/>
+  <testcase name="reservesHttpFailureWithoutAutomaticWorker()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.013"/>
+  <testcase name="wrongButWellFormedProtectionKeyBlocksBeforeClaim()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.039"/>
+  <testcase name="expiredFifthAttemptEndsDeadWithoutResettingBudget()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.017"/>
+  <testcase name="recoveryRollsBackAttemptClosureIfReservationCannotBeSaved()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.012"/>
+  <testcase name="timesOutDelayedHeaders()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="5.026"/>
+  <testcase name="rejectsResultAfterLeaseExpiresWithoutChangingAttempt()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.026"/>
+  <testcase name="storageFailureAfterHttpKeepsUnknownAttemptAndProcessingJob()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.03"/>
+  <testcase name="corruptCiphertextDiesWithoutHttpButLegacyStillWorks()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.043"/>
+  <testcase name="fiveFailuresExhaustBudgetAndNeverCreateSixthAttempt()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.043"/>
+  <testcase name="refusesCallerTransactionBeforeAnyClaimOrHttp()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.006"/>
+  <testcase name="wrongTokenCannotFinishCurrentUnexpiredAttempt()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.008"/>
+  <testcase name="redirectIsNotFollowed()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.012"/>
+  <testcase name="eachEndpointUsesOnlyItsOwnKey()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.024"/>
+  <testcase name="unsafeProtectionFilesBlockWithoutClaim()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.015"/>
+  <testcase name="storesOnly4096ResponseBytesIncludingBinaryData()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.012"/>
+  <testcase name="earlierAttemptCannotOverwriteLaterInFlightAttempt()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.014"/>
+  <testcase name="reservesAbruptConnectionFailure()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.011"/>
+  <testcase name="blockedUrlsNeverReachReceiver()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.041"/>
+  <testcase name="sendsFrozenPayloadAfterClaimCommitAndRecordsSuccess()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.016"/>
+  <testcase name="reservesRetryRejectsEarlySendAndPreservesEveryAttempt()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.033"/>
+  <testcase name="listsJobsAndAcceptsLocalUrlThroughRealApi()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.033"/>
+  <testcase name="onlyOneConcurrentRecoveryClosesExpiredAttempt()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.009"/>
+  <testcase name="sendsPinnedKeyAfterEndpointChangesAndAnotherSenderCanUseIt()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.019"/>
+  <testcase name="manualReplayKeepsPinnedKey()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.029"/>
+  <testcase name="expiredPausedWorkIsReservedAndOldOwnerCannotOverwriteNewAttempt()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.016"/>
+  <testcase name="retryAfterHeaderIsReflectedInDatabaseSchedule()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.013"/>
+  <testcase name="pausedRetryKeepsScheduleAndAttemptCount()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.015"/>
+  <testcase name="claimGrantsThirtySecondLeaseAndUnexpiredWorkIsNotRecovered()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.007"/>
+  <testcase name="wholeTimeoutAlsoBoundsStalledResponseBody()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="10.025"/>
+  <testcase name="retryAfterSurvivesBrokenResponseBody()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.042"/>
+  <testcase name="missingProtectionKeyBlocksBeforeClaimAndReportsNotReady()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.039"/>
+  <testcase name="sameDeliveryConcurrentRequestsCauseOneHttpCall()" classname="dev.flowhook.deliveries.DeliveryApiTest" time="0.052"/>
+  <system-out><![CDATA[2026-12-05T10:12:42.227+09:00  INFO 37548 --- [flowhook] [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [dev.flowhook.deliveries.DeliveryApiTest]: DeliveryApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T10:12:42.236+09:00  INFO 37548 --- [flowhook] [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.flowhook.FlowhookApplication for test class dev.flowhook.deliveries.DeliveryApiTest
+2026-12-05T10:12:42.237+09:00  INFO 37548 --- [flowhook] [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [dev.flowhook.deliveries.DeliveryApiTest]: DeliveryApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T10:12:42.242+09:00  INFO 37548 --- [flowhook] [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.flowhook.FlowhookApplication for test class dev.flowhook.deliveries.DeliveryApiTest
+2026-12-05T10:12:42.253+09:00  INFO 37548 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Creating container for image: postgres:17-bookworm
+2026-12-05T10:12:42.288+09:00  INFO 37548 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm is starting: 1acdc3a5125724157c209ad283f883a4dfd1dd1424c7c9df3287a45d0e66d188
+2026-12-05T10:12:42.876+09:00  INFO 37548 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm started in PT0.623892S
+2026-12-05T10:12:42.877+09:00  INFO 37548 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container is started (JDBC URL: jdbc:postgresql://localhost:60373/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-05T10:12:42.886+09:00  INFO 37548 --- [flowhook] [    Test worker] d.flowhook.deliveries.DeliveryApiTest    : Starting DeliveryApiTest using Java 21.0.10 with PID 37548 (started by dalzoo in /Users/dalzoo/Desktop/flowhook/backend)
+2026-12-05T10:12:42.887+09:00  INFO 37548 --- [flowhook] [    Test worker] d.flowhook.deliveries.DeliveryApiTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T10:12:42.947+09:00  INFO 37548 --- [flowhook] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T10:12:42.953+09:00  INFO 37548 --- [flowhook] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 4 JPA repository interfaces.
+2026-12-05T10:12:42.982+09:00  INFO 37548 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-05T10:12:42.992+09:00  INFO 37548 --- [flowhook] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@36b8cfde
+2026-12-05T10:12:42.992+09:00  INFO 37548 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-05T10:12:42.993+09:00  INFO 37548 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:60373/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T10:12:43.001+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-05T10:12:43.001+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.001s)
+2026-12-05T10:12:43.004+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-05T10:12:43.012+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-05T10:12:43.014+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create endpoints"
+2026-12-05T10:12:43.019+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create events and deliveries"
+2026-12-05T10:12:43.024+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create delivery attempts"
+2026-12-05T10:12:43.029+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - reserve delivery retries"
+2026-12-05T10:12:43.034+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add delivery leases"
+2026-12-05T10:12:43.038+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - users projects and api keys"
+2026-12-05T10:12:43.040+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T10:12:43.042+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T10:12:43.051+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - delivery replays"
+2026-12-05T10:12:43.059+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - index deliveries by endpoint"
+2026-12-05T10:12:43.062+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - endpoint signing keys"
+2026-12-05T10:12:43.068+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - signing key failure outcome"
+2026-12-05T10:12:43.072+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "public", now at version v10 (execution time 00:00.027s)
+2026-12-05T10:12:43.077+09:00  INFO 37548 --- [flowhook] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-05T10:12:43.084+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T10:12:43.087+09:00  INFO 37548 --- [flowhook] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:60373/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-05T10:12:43.106+09:00  INFO 37548 --- [flowhook] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T10:12:43.113+09:00  INFO 37548 --- [flowhook] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T10:12:43.156+09:00  INFO 37548 --- [flowhook] [    Test worker] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-12-05T10:12:43.184+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-05T10:12:43.228+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-05T10:12:43.228+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-05T10:12:43.229+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-05T10:12:43.230+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-05T10:12:43.238+09:00  INFO 37548 --- [flowhook] [    Test worker] d.flowhook.deliveries.DeliveryApiTest    : Started DeliveryApiTest in 0.36 seconds (process running for 23.51)
+2026-12-05T10:12:43.305+09:00  WARN 37548 --- [flowhook] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-05T10:12:43.305+09:00  WARN 37548 --- [flowhook] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-05T10:12:43.446+09:00  WARN 37548 --- [flowhook] [    Test worker] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23514
+2026-12-05T10:12:43.446+09:00  WARN 37548 --- [flowhook] [    Test worker] org.hibernate.orm.jdbc.error             : ERROR: new row for relation "deliveries" violates check constraint "test_recovery_failure"
+  세부 정보: Failing row contains (1, 1, 1, http://127.0.0.1:60372/webhooks, {"data": {}, "type": "order.created", "eventId": "test"}, RETRY_WAIT, 2026-12-05 10:12:43.441003+09, 1, 2026-12-05 10:12:49.274759+09, null, null, 1, 0, 2, null).
+2026-12-05T10:12:48.524+09:00  WARN 37548 --- [flowhook] [    Test worker] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23514
+2026-12-05T10:12:48.525+09:00  WARN 37548 --- [flowhook] [    Test worker] org.hibernate.orm.jdbc.error             : ERROR: new row for relation "delivery_attempts" violates check constraint "test_reject_result"
+  세부 정보: Failing row contains (1, 1, 2026-12-05 10:12:48.517972+09, 2026-12-05 10:12:48.523483+09, SUCCESS, 200, 2, \x6f6b, f, 1, null, 1, 1).
+2026-12-05T10:12:48.526+09:00  WARN 37548 --- [flowhook] [    Test worker] d.f.deliveries.DeliveryController        : Delivery storage failed traceId=a45b41f5-3be0-47e6-b9ec-f87c9ed6583c
+2026-12-05T10:12:59.132+09:00  INFO 37548 --- [flowhook] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T10:12:59.133+09:00  INFO 37548 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-12-05T10:12:59.138+09:00  INFO 37548 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

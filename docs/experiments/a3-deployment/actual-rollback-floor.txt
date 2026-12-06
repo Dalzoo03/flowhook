@@ -1,0 +1,5 @@
+Starting isolated deployment verification flowhook-deploy-7b374828
+PASS initial digest deployment; injecting a crashing app image
+PASS incompatible downgrade rejected before changing the running app
+PASS actual rollback, readiness recovery and DB/signing-volume preservation
+Deployment report: /Users/dalzoo/Desktop/flowhook/docs/experiments/flowhook-deploy-7b374828/deployment.json

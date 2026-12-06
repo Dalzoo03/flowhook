@@ -1,0 +1,59 @@
+..FF.....F.....FF...F.
+======================================================================
+FAIL: test_incompatible_previous_image_is_not_used_for_rollback (test_deploy_azure.DeployAzureTest.test_incompatible_previous_image_is_not_used_for_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dalzoo/Desktop/flowhook/scripts/tests/test_deploy_azure.py", line 45, in test_incompatible_previous_image_is_not_used_for_rollback
+    self.assertEqual(2,r.returncode)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_legacy_candidate_cannot_cross_compatibility_floor (test_deploy_azure.DeployAzureTest.test_legacy_candidate_cannot_cross_compatibility_floor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dalzoo/Desktop/flowhook/scripts/tests/test_deploy_azure.py", line 35, in test_legacy_candidate_cannot_cross_compatibility_floor
+    self.assertEqual(2,r.returncode)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_success_persists_compatibility_floor (test_deploy_azure.DeployAzureTest.test_success_persists_compatibility_floor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dalzoo/Desktop/flowhook/scripts/tests/test_deploy_azure.py", line 41, in test_success_persists_compatibility_floor
+    self.assertTrue(r.compatibility_floor)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_incompatible_rollback_is_blocked (test_deploy_demo.DeployDemoTest.test_incompatible_rollback_is_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dalzoo/Desktop/flowhook/scripts/tests/test_deploy_demo.py", line 77, in test_incompatible_rollback_is_blocked
+    self.assertEqual(2,result.returncode)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_legacy_candidate_cannot_cross_compatibility_floor (test_deploy_demo.DeployDemoTest.test_legacy_candidate_cannot_cross_compatibility_floor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dalzoo/Desktop/flowhook/scripts/tests/test_deploy_demo.py", line 67, in test_legacy_candidate_cannot_cross_compatibility_floor
+    self.assertEqual(2,result.returncode)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_success_persists_compatibility_floor (test_deploy_demo.DeployDemoTest.test_success_persists_compatibility_floor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dalzoo/Desktop/flowhook/scripts/tests/test_deploy_demo.py", line 73, in test_success_persists_compatibility_floor
+    self.assertTrue(result.compatibility_floor)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 22 tests in 9.615s
+
+FAILED (failures=6)

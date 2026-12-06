@@ -12,6 +12,8 @@ public class EndpointEntity {
     private String url;
     private String eventType;
     private boolean active = true;
+    private java.util.UUID currentSigningKeyId;
+    private java.util.UUID preparedSigningKeyId;
 
     protected EndpointEntity() { }
 
@@ -24,5 +26,10 @@ public class EndpointEntity {
 
     public void update(String name,String url,String eventType,boolean active) {this.name=name;this.url=url;this.eventType=eventType;this.active=active;}
 
-    public Endpoint toResponse() { return new Endpoint(id, projectId, name, url, eventType, active); }
+    public void assignSigningKey(java.util.UUID id) { currentSigningKeyId=id; }
+
+    public void prepareSigningKey(java.util.UUID id) { preparedSigningKeyId=id; }
+    public void activatePreparedKey() { currentSigningKeyId=preparedSigningKeyId;preparedSigningKeyId=null; }
+
+    public Endpoint toResponse() { return new Endpoint(id, projectId, name, url, eventType, active, currentSigningKeyId, preparedSigningKeyId); }
 }

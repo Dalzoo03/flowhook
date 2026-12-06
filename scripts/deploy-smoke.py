@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Explicitly isolated local registry/Compose deployment and rollback verification."""
 import argparse
+from datetime import datetime, timezone
 import json
-import hashlib
 import os
 from pathlib import Path
 import secrets
-import shutil
 import socket
 import subprocess
 import tempfile
@@ -26,14 +25,17 @@ def main():
     if not args.allow_isolated_deployment:
         parser.error('Explicit --allow-isolated-deployment is required')
     name='flowhook-deploy-'+secrets.token_hex(4)
+    report_directory=ROOT/'docs/experiments'/name
+    report_directory.mkdir(exist_ok=False)
     registry=name+'-registry'
     address='127.0.0.1:'+port()
     env=dict(os.environ,DEMO_PROJECT=name,POSTGRES_PASSWORD=secrets.token_urlsafe(32),
-             FLOWHOOK_ADMIN_PASSWORD=secrets.token_urlsafe(32),APP_PORT=port(),POSTGRES_PORT=port())
+             FLOWHOOK_ADMIN_PASSWORD=secrets.token_urlsafe(32),APP_PORT=port(),POSTGRES_PORT=port(),
+             DEMO_STATE_DIR=str(report_directory/'deploy-state'))
     compose=['docker','compose','--env-file','/dev/null','--project-name',name,'--profile','app',
              '-f','compose.yaml','-f','infra/compose.images.yaml']
     refs=[]
-    report={'project':name,'scope':'isolated local registry and Compose; no remote deployment','assertions':'FAIL'}
+    report={'recordedAt':datetime.now(timezone.utc).isoformat(),'project':name,'scope':'isolated local registry and Compose; no remote deployment','assertions':'FAIL'}
     def run(command,check=True):
         result=subprocess.run(command,cwd=ROOT,env=env,text=True,capture_output=True,timeout=240)
         if check and result.returncode:
@@ -66,23 +68,27 @@ def main():
             except OSError:pass
             time.sleep(1)
         else:raise AssertionError('Local registry did not start')
+        base_app=name+':base-app';base_receiver=name+':base-receiver'
+        refs.extend([base_app,base_receiver])
+        run(['docker','build','--file','backend/Dockerfile','--target','app','--tag',base_app,'.'])
+        run(['docker','build','--file','backend/Dockerfile','--target','receiver','--tag',base_receiver,'.'])
+        report['baseAppImageId']=run(['docker','image','inspect',base_app,'--format','{{.Id}}']).stdout.strip()
+        report['receiverImageId']=run(['docker','image','inspect',base_receiver,'--format','{{.Id}}']).stdout.strip()
+        good=base_app
         with tempfile.TemporaryDirectory(prefix=name) as folder:
             folder=Path(folder)
-            jars=list((ROOT/'backend/build/libs').glob('flowhook-*.jar'))
-            jar=next(p for p in jars if not p.name.endswith('-plain.jar'))
-            report['sourceJarSha256']=hashlib.sha256(jar.read_bytes()).hexdigest()
-            report['baseAppImageId']=run(['docker','image','inspect','flowhook-app:lab','--format','{{.Id}}']).stdout.strip()
-            report['receiverImageId']=run(['docker','image','inspect','flowhook-receiver:lab','--format','{{.Id}}']).stdout.strip()
-            shutil.copyfile(jar,folder/'app.jar')
-            (folder/'Dockerfile').write_text('FROM flowhook-app:lab\nCOPY app.jar /app/flowhook.jar\n')
-            good=name+':good';refs.append(good)
-            run(['docker','build','--tag',good,str(folder)])
             (folder/'Dockerfile').write_text('FROM '+good+'\nENTRYPOINT ["/bin/false"]\n')
             bad=name+':bad';refs.append(bad)
             run(['docker','build','--tag',bad,str(folder)])
         good_ref=publish(good,'app-good')
         bad_ref=publish(bad,'app-bad')
-        receiver_ref=publish('flowhook-receiver:lab','receiver')
+        receiver_ref=publish(base_receiver,'receiver')
+        with tempfile.TemporaryDirectory(prefix=name+'-legacy-') as folder:
+            folder=Path(folder)
+            (folder/'Dockerfile').write_text('FROM '+good+'\nLABEL dev.flowhook.signing-keys="0"\n')
+            legacy=name+':legacy';refs.append(legacy)
+            run(['docker','build','--tag',legacy,str(folder)])
+            legacy_ref=publish(legacy,'legacy')
         env.update(FLOWHOOK_APP_IMAGE=good_ref,FLOWHOOK_RECEIVER_IMAGE=receiver_ref)
         started=time.monotonic()
         result=deploy(good_ref,receiver_ref)
@@ -111,6 +117,12 @@ def main():
         assert dc('exec','-T','postgres','psql','-U','flowhook','-d','flowhook','-Atc',
                   'SELECT value FROM public.deployment_probe')=='42'
         assert dc('exec','-T','app','stat','-c','%a','/app/.local/webhook-signing.key')=='600'
+        rejected=deploy(legacy_ref,receiver_ref)
+        assert rejected.returncode==2
+        assert dc('ps','--quiet','app')==after_id, 'Downgrade must be rejected before container replacement'
+        assert (Path(env['DEMO_STATE_DIR'])/name/'endpoint-signing-compatible').is_file()
+        report.update(legacyDowngradeBlocked=True,compatibilityFloorPreserved=True)
+        print('PASS incompatible downgrade rejected before changing the running app',flush=True)
         report.update(assertions='PASS',initialDigestDeployment=True,crashingUpdateRejected=True,
                       previousImageRestored=True,readinessRecovered=True,appRecreated=True,
                       databaseMarkerPreserved=True,signingVolumePreserved=True,signingFileMode='600')
@@ -122,7 +134,8 @@ def main():
         result=run(['docker','rm','--force','--volumes',registry],check=False)
         report['registryCleanupSucceeded']=result.returncode==0
         for ref in reversed(refs):run(['docker','image','rm',ref],check=False)
-        (ROOT/'docs/experiments/deployment-observed.json').write_text(json.dumps(report,indent=2)+'\n')
+        (report_directory/'deployment.json').write_text(json.dumps(report,indent=2)+'\n')
+    print('Deployment report:',report_directory/'deployment.json',flush=True)
     assert report['composeCleanupSucceeded'] and report['registryCleanupSucceeded']
 
 if __name__=='__main__':main()

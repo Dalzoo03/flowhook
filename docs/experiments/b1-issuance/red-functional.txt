@@ -1,0 +1,45 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :compileReceiverJava UP-TO-DATE
+> Task :processReceiverResources UP-TO-DATE
+> Task :receiverClasses UP-TO-DATE
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :test
+
+EndpointSigningKeyApiTest > issuesOnceEncryptsPerEndpointAndNeverListsRawKey() FAILED
+    java.lang.AssertionError at EndpointSigningKeyApiTest.java:68
+
+EndpointSigningKeyApiTest > nonceCollisionsRetryWithoutAbortingTransaction() FAILED
+    java.lang.AssertionError at EndpointSigningKeyApiTest.java:68
+
+EndpointSigningKeyApiTest > repeatedNonceCollisionRollsBackNewEndpoint() FAILED
+    java.lang.AssertionError at EndpointSigningKeyApiTest.java:122
+
+EndpointSigningKeyApiTest > badOrMissingProtectionRollsBackEndpointAndKey() FAILED
+    java.lang.AssertionError at EndpointSigningKeyApiTest.java:102
+
+EndpointSigningKeyApiTest > inactiveExcludesEventsUntilExplicitActivation() FAILED
+    java.lang.AssertionError at EndpointSigningKeyApiTest.java:68
+
+6 tests completed, 5 failed
+
+> Task :test FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///Users/dalzoo/Desktop/flowhook/backend/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 8s
+6 actionable tasks: 4 executed, 2 up-to-date

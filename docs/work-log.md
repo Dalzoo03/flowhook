@@ -1,0 +1,222 @@
+# FlowHook Orchestration Work Log
+
+이 문서는 Antigravity(중재자·관리자), Claude(구현·수정), Codex(독립 리뷰·검증) 간 Orca orchestration 작업 이력을 기록한다.
+
+---
+
+## 현재 기준 상태 (2026-12-05)
+
+- **작업 위치:** `/Users/dalzoo/Desktop/flowhook`
+- **브랜치 / 기준 커밋:** `dev` / `1f1ce66`
+- **미커밋 변경 범위:** V9~V12 마이그레이션, AES-GCM 서명키 보호 저장(A1), delivery 키 참조 고정·legacy 호환·보호키 검증/선점 차단(A2), receiver key ID 검증·분리 마운트·배포 하한(A3), endpoint별 키 최초 발급·비활성 생성·늦은 모달 방어(B1), 기존 대상 키 준비·명시 전환·분실 재준비(B2), worker 다중 대상 실패 격리·중지/재개·실제 재시도 인수 보완(AC-05/07/08/17).
+- **실행 중인 기존 FlowHook 에이전트:** 없음 (확인 완료).
+- **기존 검증 기록(사실 구분):**
+  - B2 최종 전체 JUnit: 196개 성공 (실패/오류/건너뜀 0)
+  - 이후 추가된 worker 인수 테스트 2건 포함 worker 10개 별도 성공 (전체 198개 통합 재실행 미실시)
+  - Node UI 10개 성공, Python 배포 테스트 28개 성공
+  - 실제 Azure 두 VM 배포·보호키 공급·원격 상태: 미실시/미확인
+
+---
+
+## Task 1: 미커밋 서명키·검증 변경 독립 리뷰 및 전체 검증 실행
+
+- **상태:** 진행 중 (Codex 전달)
+- **담당자:** Codex (읽기 전용 리뷰·테스트 실행) / Antigravity (중재·기록)
+- **목표:** 현재 `dev`(`1f1ce66` + 미커밋 변경)의 서명키·검증 변경을 요구사항과 대조해 독립 검증하고, 분리 실행된 전체 테스트(JUnit 198개 예상 + Node + Python)를 일괄 실행해 실제 결과를 확보한다.
+- **완료 조건:**
+  1. 제품 코드·테스트·문서를 수정하지 않고 변경 범위와 요구사항을 대조한 리뷰 결과 보고.
+  2. 격리 로컬 환경에서 `./gradlew --no-daemon test receiverCheck assemble`, `node --test scripts/tests/console-secrets.test.mjs`, `python3 scripts/tests/test_deploy_azure.py`, `python3 scripts/tests/test_deploy_demo.py` 실행 및 실제 통과/실패 수치 보고.
+  3. Antigravity 1차 리뷰에서 식별된 Low 3건(`DeliverySigningKeys.requireReady()`의 `prepared_signing_key_id` 누락, `DeliveryWorker.runOnce()` 503 루프, `console.js` 모달 닫기 후 `render()` 생략)에 대한 독립 의견 포함.
+- **판단 및 대안:**
+  - **선택:** Claude 수정이나 다음 작업(AC-03/31) 착수 전에 Codex가 현재 미커밋 상태를 읽기 전용으로 먼저 독립 검증·전체 테스트 실행.
+  - **근거:** 리뷰 중 다른 에이전트의 수정을 막아 기준 상태를 보존하고, 196개+10개로 나뉜 검증 공백을 먼저 닫기 위함.
+  - **포기한 대안:** 즉시 Claude에게 Low 수정 또는 AC-03/31 구현을 맡기는 안 — 미검증 변경 위에 새 변경이 섞여 회귀 원인 분리가 어려워짐.
+- **리뷰 중 충돌 방지:** Codex 검증 완료 전까지 다른 에이전트(Claude 등)의 파일 수정을 보류함.
+- **다음 예정 작업 (Task 1 통과/정리 후):**
+  - 필요 시 Codex 지적 사항 및 합의된 Low 보완을 Claude가 수정 후 Codex 재검증.
+  - 이후 `docs/STATUS.md`의 다음 우선순위인 **AC-03/31(로그 비밀 비노출·한 전달 추적 근거 확인)** 착수.
+
+### Task 1 결과 (Codex 보고 — 2026-12-05)
+- **결과:** 완료 (읽기 전용 리뷰·테스트 실행, 코드 변경 없음)
+- **확인된 결함 (3건, 추가 결함 없음):**
+  1. **P2** `DeliverySigningKeys.java:35-38`: `requireReady()`가 `endpoints.prepared_signing_key_id`의 보호키를 검사하지 않음.
+  2. **P3** `DeliveryWorker.java:44-47`: `503` 보호키 오류 시 루프를 중단하지 않고 최대 10건 후보마다 전역 readiness 검사·경고를 반복.
+  3. **P3** `console.js:184, 200`: 모달 닫기 후 늦게 도착한 생성 응답에서 비밀 모달 차단과 함께 `render()`도 생략돼 목록이 갱신되지 않음.
+- **실제 실행 결과:**
+  - `node --test scripts/tests/console-secrets.test.mjs`: exit 0 (10 passed, 0 failed, 0 skipped)
+  - `python3 scripts/tests/test_deploy_azure.py`: exit 0 (11 passed, 0 failed, 0 skipped)
+  - `python3 scripts/tests/test_deploy_demo.py`: exit 0 (11 passed, 0 failed, 0 skipped)
+  - `./gradlew --no-daemon receiverCheck assemble`: exit 0 (BUILD SUCCESSFUL in 4s, loopback Receiver checks passed)
+  - `./gradlew --no-daemon test receiverCheck assemble`: `:test`에서 13분 이상 정체(Testcontainers Ryuk 대기 스택 관찰, 원인 미확정)로 중단(exit 143, JUnit 수치 미확정).
+
+---
+
+## Task 2: 서명키 리뷰 지적 3건 최소 수정 및 회귀 테스트 보완
+
+- **상태:** 진행 중 (Claude 전달)
+- **담당자:** Claude (구현·테스트) / Antigravity (중재·기록)
+- **목표:** Codex와 Antigravity가 공통 확인한 3건(P2 1건, P3 2건)을 최소 변경으로 수정하고 각각 회귀 테스트를 추가한다.
+- **범위:**
+  1. `DeliverySigningKeys.requireReady()`에 `prepared_signing_key_id` 조건 추가 및 회귀 테스트.
+  2. `DeliveryWorker.runOnce()`에서 `503` 수신 시 해당 주기 즉시 중단(`return`).
+  3. `console.js`에서 `!current()`일 때 비밀 모달은 열지 않되, 같은 로그인 사용자·같은 프로젝트라면 `await render()`로 목록만 갱신하도록 수정 및 `scripts/tests/console-secrets.test.mjs` 회귀 검증 추가.
+- **완료 조건:**
+  - 위 3건 최소 수정 완료, 기존 변경 보존, 커밋/푸시/배포 없음.
+  - `node --test scripts/tests/console-secrets.test.mjs` 및 `./gradlew --no-daemon receiverCheck assemble` 통과.
+  - 관련 JUnit 테스트 실행 시도(3분 이상 정체 시 원인 관찰 후 중단·보고).
+- **판단 및 대안:**
+  - **선택:** AC-03/31로 넘어가기 전에 현재 서명키 변경에서 확인된 3건을 먼저 정리해 서명키 작업을 깔끔히 마감.
+  - **포기한 대안:** 3건을 미루고 AC-03/31을 바로 시작 — 미커밋 변경에 알려진 P2 readiness 빈틈을 남긴 채 새 범위를 얹게 됨.
+
+### Task 2 결과 (Claude 보고 — 2026-12-05)
+- **결과:** 수정 완료 (커밋 없음)
+- **변경 파일:**
+  - `backend/src/main/java/dev/flowhook/deliveries/DeliverySigningKeys.java`: `requireReady()`에 `OR EXISTS (SELECT 1 FROM public.endpoints ep WHERE ep.prepared_signing_key_id=k.id)` 추가.
+  - `backend/src/main/java/dev/flowhook/deliveries/DeliveryWorker.java`: `503` 수신 시 경고 로그 1회 후 `return`.
+  - `backend/src/main/resources/static/console.js`: `endpointForm`/`keyForm`에서 `!current()`일 때 비밀 모달은 열지 않고 같은 user/project면 `await render()`만 실행.
+  - `scripts/tests/console-secrets.test.mjs`: `close`/`new-modal` 시 `rendered=1`, `logout`/`other-project` 시 `rendered=0` 검증 추가.
+  - `backend/src/test/java/dev/flowhook/endpoints/EndpointSigningKeyApiTest.java`: `preparedKeyWithMissingProtectionKeyBlocksReadiness` 회귀 테스트 추가.
+- **실제 실행 결과:**
+  - `node --test scripts/tests/console-secrets.test.mjs`: 10 pass, 0 fail
+  - `./gradlew --no-daemon receiverCheck assemble`: EXIT=0 (Receiver checks passed)
+  - `./gradlew --no-daemon test --tests dev.flowhook.endpoints.EndpointSigningKeyApiTest`: Docker 미실행(`DockerClientProviderStrategy.java:274`)으로 4초 만에 `initializationError` (신규 JUnit 테스트는 컴파일만 확인, 미실행).
+
+---
+
+## Task 2 재검증 (Codex 전달)
+- **상태:** 진행 중 (Codex 재검증)
+- **목표:** Claude가 수정한 5개 파일을 읽기 전용으로 독립 리뷰하고, Docker 없이 실행 가능한 검증(`node --test`, `receiverCheck assemble`)을 재확인한다.
+
+### Task 2 재검증 결과 (Codex 보고 — 2026-12-05)
+- **결과:** 통과 (추가 결함 없음)
+- **검증 근거:** 5개 파일 읽기 전용 리뷰 완료. `node --test scripts/tests/console-secrets.test.mjs` exit 0 (10 pass, 0 fail), `./gradlew --no-daemon receiverCheck assemble` exit 0 (4s, loopback Receiver checks passed).
+- **미실행 한계:** 로컬 Docker 미실행으로 Testcontainers JUnit(`preparedKeyWithMissingProtectionKeyBlocksReadiness` 포함)은 미실행 상태.
+
+---
+
+## Task 3: AC-03/31 로그 비밀 비노출 및 한 전달 추적 근거 확인·보완
+
+- **상태:** 진행 중 (Claude 전달)
+- **담당자:** Claude (조사·최소 보완·테스트) / Antigravity (중재·기록)
+- **선정 근거:** `docs/STATUS.md`의 다음 1순위 작업("AC-03/31의 로그 비밀 비노출·한 전달 추적 근거 확인").
+- **목표:**
+  1. 현재 코드에서 로그를 통한 비밀(API 키, endpoint 서명키, 보호키, 비밀번호, 세션/CSRF) 노출 가능성과 한 전달의 끝까지 추적 가능성(`traceId`/`deliveryId`/`eventId`)을 점검한다.
+  2. 실제 공백이 있으면 최소 변경으로 보완하고, Logback `ListAppender` 또는 `OutputCaptureExtension` 기반의 자동화 테스트로 로그 비밀 비노출과 한 전달 추적을 검증한다.
+- **완료 조건:**
+  - 기존 미커밋 변경 보존, 커밋/푸시/배포 없음.
+  - 수정·추가한 테스트가 컴파일 및 가능한 범위(비-Docker 테스트 포함)에서 통과.
+  - Docker 필요 테스트는 컴파일 확인 후 미실행 사유를 명시.
+
+### Task 3 결과 (Claude 보고 — 2026-12-05)
+- **점검 결과:** 기존 로그·오류 응답(`ApiErrors`, `EventController`, `DeliveryController`, `DeliveryWorker`, 서명키 예외 등)에 비밀 원문 노출은 없었으나, 이벤트 접수 및 delivery 선점/완료 시점 로그가 없어 한 전달을 로그로 추적할 수 없었음.
+- **변경 파일:**
+  - `backend/src/main/java/dev/flowhook/deliveries/DeliveryService.java`: `Delivery claimed`(traceId, projectId, deliveryId, attemptId, attempt, endpointId) 및 `Delivery finished`(동일 traceId, deliveryId, attemptId, status, outcome, httpStatus, durationMs, nextAttemptAt) INFO 로그 추가.
+  - `backend/src/main/java/dev/flowhook/events/EventService.java`: `Event accepted`(projectId, eventRowId, eventId, deliveries) INFO 로그 추가.
+  - `backend/src/test/java/dev/flowhook/deliveries/DeliveryServiceLogTest.java`: 비-Docker 단위 테스트(Mockito + Logback `ListAppender`) 추가.
+- **실제 실행 결과:**
+  - `./gradlew --no-daemon compileTestJava receiverCheck assemble`: EXIT=0 (Receiver checks passed)
+  - `./gradlew --no-daemon test --tests dev.flowhook.deliveries.DeliveryServiceLogTest`: BUILD SUCCESSFUL (1 test, 0 failures, 0 errors)
+- **남은 한계:** `traceId`는 각 송신 시도 단위이며, 이벤트→delivery 연결은 DB `deliveries.event_id` 기준. API 키/인증/CSRF 비노출은 코드 점검 기준(통합 테스트 미실행).
+
+---
+
+## Task 3 독립 검증 (Codex 전달)
+- **상태:** 진행 중 (Codex 검증)
+- **목표:** Claude가 수정·추가한 3개 파일을 읽기 전용으로 리뷰하고 `DeliveryServiceLogTest` 및 `receiverCheck assemble`을 직접 실행해 검증한다.
+
+### Task 3 독립 검증 결과 (Codex 보고 — 2026-12-05)
+- **결과:** **수정 필요 (P2 1건 발견)**
+- **결함:** `EventService.java:45`에서 사용자 입력 `request.eventId()`를 원문 그대로 INFO 로그에 출력함. `EventJsonValidation`이 개행(`\n`/`\r`)·ANSI 제어문자를 막지 않아 log injection 및 민감 문자열 로그 유입 가능.
+- **검증 실행:** `./gradlew --no-daemon test --tests dev.flowhook.deliveries.DeliveryServiceLogTest --rerun-tasks` exit 0 (5s), `./gradlew --no-daemon receiverCheck assemble` exit 0 (4s).
+- **조치:** Claude에게 `EventService.accept` 로그에서 원문 `request.eventId()`를 제거하고 내부 `eventRowId`만 기록하도록 수정 및 비-Docker 회귀 테스트 추가를 지시.
+
+### Task 3 수정 1차 결과 (Claude 보고 — 2026-12-05)
+- **변경 파일:**
+  - `backend/src/main/java/dev/flowhook/events/EventService.java`: `Event accepted` 로그에서 `request.eventId()` 제거, `projectId`, `eventRowId`, `deliveries`만 기록.
+  - `backend/src/test/java/dev/flowhook/events/EventServiceLogTest.java`: 개행·`SENTINEL` 포함 `eventId` 접수 시 `eventRowId=5`, `deliveries=2`만 기록되고 `SENTINEL`/`\n`/`\r`이 로그에 없음을 검증하는 비-Docker 테스트 추가.
+- **실제 실행 결과:**
+  - `./gradlew --no-daemon test --tests dev.flowhook.deliveries.DeliveryServiceLogTest --tests dev.flowhook.events.EventServiceLogTest --rerun-tasks`: BUILD SUCCESSFUL (2 tests, 0 failures, 0 errors)
+  - `./gradlew --no-daemon receiverCheck assemble`: EXIT=0 (Receiver checks passed)
+
+---
+
+## Task 3 재검증 (Codex 전달)
+- **상태:** 진행 중 (Codex 재검증)
+
+### Task 3 재검증 결과 (Codex 보고 — 2026-12-05)
+- **결과:** **통과 (추가 결함 없음)**
+- **실제 검증 결과:**
+  - `./gradlew --no-daemon test --tests dev.flowhook.deliveries.DeliveryServiceLogTest --tests dev.flowhook.events.EventServiceLogTest --rerun-tasks`: exit 0 (6s, XML 기준 각 1 test, 0 failures, 0 errors, 0 skipped)
+  - `./gradlew --no-daemon receiverCheck assemble`: exit 0 (4s, loopback Receiver checks passed)
+- **남은 한계:** 로컬 Docker 미실행으로 Testcontainers 기반 전체 JUnit 재실행은 미실시 상태. 커밋·푸시·배포·`docs/STATUS.md` 갱신은 사용자 확인 후 진행.
+
+---
+
+## Task 4: DeliveryWorker 503 조기 중단 단위 테스트 추가 및 상태/인수 문서 갱신
+
+- **상태:** 진행 중 (Claude 전달)
+- **담당자:** Claude (단위 테스트·문서 갱신) / Antigravity (중재·기록)
+- **선정 근거:** 로컬 Docker 미실행 상태이므로 Testcontainers가 필요 없는 두 가지 남은 공백을 먼저 마무리한다.
+  1. Task 2 Codex 리뷰에서 지적된 `DeliveryWorker.runOnce()` 503 조기 중단 회귀 테스트 부재를 비-Docker 단위 테스트로 보완.
+  2. Task 1~3 결과를 `docs/STATUS.md`와 `docs/ACCEPTANCE_MATRIX.md`에 사실 그대로(실행 완료 vs Docker 미실행으로 미실행 구분) 반영.
+- **완료 조건:**
+  - `DeliveryWorkerUnitTest`(Mockito, 비-Docker)에서 후보 2건 이상일 때 첫 건이 `503`을 던지면 두 번째 후보를 호출하지 않고 즉시 중단함을 검증 및 통과.
+  - `docs/STATUS.md`와 `docs/ACCEPTANCE_MATRIX.md` 갱신(과거 `docs/progress/046~056` 원문 보존, 미실행 테스트를 통과로 표기 금지).
+  - 커밋·푸시·배포 없음.
+
+### Task 4 결과 (Claude 보고 — 2026-12-06)
+- **변경 파일:**
+  - `backend/src/test/java/dev/flowhook/deliveries/DeliveryWorkerUnitTest.java`: 비-Docker 단위 테스트 2건 추가(`503` 시 두 번째 후보 미호출, `409` 시 두 번째 후보 계속 시도).
+  - `docs/STATUS.md`: 2026-12-06 후속 섹션 추가(Task 1~3 결과, 비-Docker 실제 수치, Testcontainers 미실행 한계, `work-log.md` 링크).
+  - `docs/ACCEPTANCE_MATRIX.md`: AC-03/AC-31에 2026-12-06 보완 메모 추가(`부분` 판정 유지).
+- **실제 실행 결과:**
+  - `./gradlew --no-daemon test --tests dev.flowhook.deliveries.DeliveryWorkerUnitTest --tests dev.flowhook.deliveries.DeliveryServiceLogTest --tests dev.flowhook.events.EventServiceLogTest --rerun-tasks`: BUILD SUCCESSFUL (4 tests, 0 failures/errors/skipped)
+  - `./gradlew --no-daemon receiverCheck assemble`: EXIT=0 (Receiver checks passed)
+  - `node --test scripts/tests/console-secrets.test.mjs`: 10 pass, 0 fail
+
+---
+
+## Task 4 독립 검증 (Codex 전달)
+- **상태:** 진행 중 (Codex 검증)
+
+### Task 4 독립 검증 결과 (Codex 보고 — 2026-12-06)
+- **결과:** **테스트 통과**, `docs/STATUS.md` 잔존 모순(64행 AC-03/31 미착수 표현, 49행 구 총량, 상단/말미 시점 구분) 지적 → Antigravity가 즉시 반영 완료.
+- **실제 검증 결과:**
+  - `./gradlew --no-daemon test --tests dev.flowhook.deliveries.DeliveryWorkerUnitTest --tests dev.flowhook.deliveries.DeliveryServiceLogTest --tests dev.flowhook.events.EventServiceLogTest --rerun-tasks`: exit 0 (8s, XML worker 2 + deliveryLog 1 + eventLog 1 = 4 passed, 0 failures/errors/skipped)
+  - `./gradlew --no-daemon receiverCheck assemble`: exit 0 (6s, loopback Receiver checks passed)
+  - `node --test scripts/tests/console-secrets.test.mjs`: exit 0 (10 passed, 0 failed, 0 skipped)
+- **남은 한계:** 로컬 Docker 미실행으로 전체 Testcontainers JUnit 일괄 실행 보류 중. 커밋·푸시·배포 미실시.
+
+---
+
+## Task 5: 로컬 Docker 기반 전체 테스트 일괄 검증 (Codex 전달)
+
+- **상태:** 진행 중 (Codex 실행)
+- **담당자:** Codex (읽기 전용 전체 테스트 실행) / Antigravity (중재·기록)
+- **배경:** 로컬 Docker Desktop(`29.1.3`, `desktop-linux`) 가동 확인. 그동안 보류됐던 Testcontainers 기반 전체 JUnit(기존 196 + worker 2 + readiness 1 + 비-Docker 단위 4 = 203개 예상)과 Node/Python 테스트를 일괄 실행해 통합 기준을 확정한다.
+- **완료 조건:**
+  - 제품 코드·테스트·문서 수정 없음, 커밋·푸시·배포 없음.
+  - `./gradlew --no-daemon test receiverCheck assemble`, `node --test scripts/tests/console-secrets.test.mjs`, `python3 scripts/tests/test_deploy_azure.py`, `python3 scripts/tests/test_deploy_demo.py`의 실제 종료 코드와 JUnit XML 합산 수치 보고.
+
+### Task 5 1차 실행 결과 (Codex 보고 — 2026-12-06)
+- **결과:** **실패 (원인: `backend/build/` 내 중복 복사본 `* 2.*` 파일)**
+- **상세:**
+  - `cd backend && ./gradlew --no-daemon test receiverCheck assemble`: 28초 만에 exit 1 BUILD FAILED.
+  - 원인: `backend/build/resources/main/db/migration/V1__create_endpoints 2.sql` 및 `WebhookSignatureTest 2.class` 등 빌드 출력 디렉터리에 macOS/iCloud 충돌 복사본(`* 2.*`)이 남아 Flyway 중복 버전 오류 및 클래스 로딩 실패 발생.
+  - XML 23개 합산: 185 tests, 137 failures, 0 errors, 0 skipped (48 passed — `DeliveryWorkerUnitTest` 2, `DeliveryServiceLogTest` 1, `EventServiceLogTest` 1 통과, `EndpointSigningKeyApiTest` 16건은 Flyway 중복 오류로 컨텍스트 초기화 실패).
+  - `node --test scripts/tests/console-secrets.test.mjs`: exit 0 (10 passed, 0 failed)
+  - `python3 scripts/tests/test_deploy_azure.py`: exit 0 (11 passed, 0 failed)
+  - `python3 scripts/tests/test_deploy_demo.py`: exit 0 (11 passed, 0 failed)
+- **조치:** `backend/src`에 `* 2*` 파일이 없는지 확인 후, Codex에게 `./gradlew --no-daemon clean test receiverCheck assemble`로 깨끗한 빌드 출력 기준 전체 재실행을 지시.
+
+### Task 5 최종 결과 (Codex 보고 — 2026-12-06)
+- **결과:** **전체 통과 (203/203 JUnit + Node 10/10 + Python 22/22)**
+- **실제 실행 결과:**
+  - `cd backend && ./gradlew --no-daemon clean test receiverCheck assemble`: exit 0 (`BUILD SUCCESSFUL in 1m 57s`, XML 23개 합산 **tests 203, failures 0, errors 0, skipped 0**).
+    - `EndpointSigningKeyApiTest` 16개(신규 `preparedKeyWithMissingProtectionKeyBlocksReadiness` 포함) 통과
+    - `DeliveryWorkerUnitTest` 2개, `DeliveryServiceLogTest` 1개, `EventServiceLogTest` 1개 통과
+    - `receiverCheck` loopback 및 `assemble` 통과
+  - `node --test scripts/tests/console-secrets.test.mjs`: exit 0 (10 passed, 0 failed, 0 skipped)
+  - `python3 scripts/tests/test_deploy_azure.py`: exit 0 (11 passed, 0 failed, 0 skipped)
+  - `python3 scripts/tests/test_deploy_demo.py`: exit 0 (11 passed, 0 failed, 0 skipped)
+- **문서 갱신:** `docs/STATUS.md`에 전체 203개 통합 검증 결과 반영 완료. 커밋·푸시·배포 미실시.

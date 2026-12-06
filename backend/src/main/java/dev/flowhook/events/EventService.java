@@ -1,6 +1,8 @@
 package dev.flowhook.events;
 
 import dev.flowhook.endpoints.EndpointRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import tools.jackson.databind.json.JsonMapper;
 import org.springframework.stereotype.Service;
@@ -9,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class EventService {
+    private static final Logger LOG = LoggerFactory.getLogger(EventService.class);
     private final EventRepository events;
     private final EndpointRepository endpoints;
     private final JsonMapper json;
@@ -39,6 +42,7 @@ public class EventService {
         long id = event.getId();
         int count = events.createDeliveries(id, projectId, request.eventId(), request.type(), data);
         event.setMatchedDeliveryCount(count);
+        LOG.info("Event accepted projectId={} eventRowId={} deliveries={}", projectId, id, count);
         return new EventReceipt(id, request.eventId(), count, false);
     }
 }

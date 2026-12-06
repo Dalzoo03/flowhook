@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.migrations.FlywayMigrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:34:04.898Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="3.961">
+  <properties/>
+  <testcase name="existingTableRequiresExplicitBaselineAndKeepsData()" classname="dev.flowhook.migrations.FlywayMigrationTest" time="1.032"/>
+  <testcase name="createsEmptyDatabaseOnceAndValidatesHistory()" classname="dev.flowhook.migrations.FlywayMigrationTest" time="0.965"/>
+  <testcase name="upgradesV4WithGraceLeaseAndPreservesCountsAndUnknownHistory()" classname="dev.flowhook.migrations.FlywayMigrationTest" time="0.972"/>
+  <testcase name="upgradesV3PreservingTerminalAndUnknownHistory()" classname="dev.flowhook.migrations.FlywayMigrationTest" time="0.99"/>
+  <system-out><![CDATA[2026-12-05T16:34:04.899+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Creating container for image: postgres:17-bookworm
+2026-12-05T16:34:04.934+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm is starting: 5c5b832762704fdc275115c20efcc574cc1aa42a0a13c29a689a1eca078f2a1b
+2026-12-05T16:34:05.546+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm started in PT0.64636S
+2026-12-05T16:34:05.546+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container is started (JDBC URL: jdbc:postgresql://localhost:53247/test?loggerLevel=OFF)
+2026-12-05T16:34:05.582+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53247/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:05.591+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-05T16:34:05.592+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.003s)
+2026-12-05T16:34:05.601+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53247/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:05.609+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" with baseline ...
+2026-12-05T16:34:05.613+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbBaseline     : Successfully baselined schema with version: 1
+2026-12-05T16:34:05.624+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53247/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:05.630+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 13 migrations (execution time 00:00.002s)
+2026-12-05T16:34:05.637+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 1
+2026-12-05T16:34:05.638+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create events and deliveries"
+2026-12-05T16:34:05.644+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create delivery attempts"
+2026-12-05T16:34:05.649+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - reserve delivery retries"
+2026-12-05T16:34:05.655+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add delivery leases"
+2026-12-05T16:34:05.660+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - users projects and api keys"
+2026-12-05T16:34:05.661+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:34:05.663+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:34:05.671+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - delivery replays"
+2026-12-05T16:34:05.676+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - index deliveries by endpoint"
+2026-12-05T16:34:05.680+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - endpoint signing keys"
+2026-12-05T16:34:05.685+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - signing key failure outcome"
+2026-12-05T16:34:05.690+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - endpoint signing configuration"
+2026-12-05T16:34:05.694+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - prepared endpoint signing keys"
+2026-12-05T16:34:05.697+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "public", now at version v12 (execution time 00:00.026s)
+2026-12-05T16:34:05.702+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53247/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:05.718+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53247/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:05.737+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53247/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:05.743+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 13 migrations (execution time 00:00.002s)
+2026-12-05T16:34:05.932+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Creating container for image: postgres:17-bookworm
+2026-12-05T16:34:05.966+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm is starting: bb88e13190bde2e2e44623f8435dbb1585b0583cc099a160178cf25fadb3efbe
+2026-12-05T16:34:06.551+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm started in PT0.618717S
+2026-12-05T16:34:06.551+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container is started (JDBC URL: jdbc:postgresql://localhost:53262/test?loggerLevel=OFF)
+2026-12-05T16:34:06.578+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53262/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:06.600+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-05T16:34:06.600+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.002s)
+2026-12-05T16:34:06.603+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-05T16:34:06.612+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-05T16:34:06.613+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create endpoints"
+2026-12-05T16:34:06.618+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create events and deliveries"
+2026-12-05T16:34:06.624+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create delivery attempts"
+2026-12-05T16:34:06.628+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - reserve delivery retries"
+2026-12-05T16:34:06.634+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add delivery leases"
+2026-12-05T16:34:06.638+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - users projects and api keys"
+2026-12-05T16:34:06.640+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:34:06.641+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:34:06.648+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - delivery replays"
+2026-12-05T16:34:06.654+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - index deliveries by endpoint"
+2026-12-05T16:34:06.657+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - endpoint signing keys"
+2026-12-05T16:34:06.662+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - signing key failure outcome"
+2026-12-05T16:34:06.666+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - endpoint signing configuration"
+2026-12-05T16:34:06.669+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - prepared endpoint signing keys"
+2026-12-05T16:34:06.672+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 12 migrations to schema "public", now at version v12 (execution time 00:00.025s)
+2026-12-05T16:34:06.677+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53262/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:06.690+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53262/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:06.708+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53262/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:06.714+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.002s)
+2026-12-05T16:34:06.720+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 12
+2026-12-05T16:34:06.720+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-05T16:34:06.725+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53262/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:06.730+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.002s)
+2026-12-05T16:34:06.897+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Creating container for image: postgres:17-bookworm
+2026-12-05T16:34:06.930+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm is starting: c03597e3eae0369e172b067624de95d34d56a339d61cf6174b43f7a875db5e99
+2026-12-05T16:34:07.536+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm started in PT0.638152S
+2026-12-05T16:34:07.536+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container is started (JDBC URL: jdbc:postgresql://localhost:53276/test?loggerLevel=OFF)
+2026-12-05T16:34:07.558+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53276/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:07.571+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-05T16:34:07.572+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.004s)
+2026-12-05T16:34:07.576+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-05T16:34:07.588+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-05T16:34:07.590+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create endpoints"
+2026-12-05T16:34:07.597+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create events and deliveries"
+2026-12-05T16:34:07.604+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create delivery attempts"
+2026-12-05T16:34:07.609+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - reserve delivery retries"
+2026-12-05T16:34:07.615+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 4 migrations to schema "public", now at version v4 (execution time 00:00.012s)
+2026-12-05T16:34:07.629+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53276/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:07.635+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.002s)
+2026-12-05T16:34:07.642+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 4
+2026-12-05T16:34:07.643+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add delivery leases"
+2026-12-05T16:34:07.649+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - users projects and api keys"
+2026-12-05T16:34:07.650+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:34:07.652+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:34:07.659+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - delivery replays"
+2026-12-05T16:34:07.665+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - index deliveries by endpoint"
+2026-12-05T16:34:07.668+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - endpoint signing keys"
+2026-12-05T16:34:07.673+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - signing key failure outcome"
+2026-12-05T16:34:07.677+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - endpoint signing configuration"
+2026-12-05T16:34:07.681+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - prepared endpoint signing keys"
+2026-12-05T16:34:07.684+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "public", now at version v12 (execution time 00:00.017s)
+2026-12-05T16:34:07.870+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Creating container for image: postgres:17-bookworm
+2026-12-05T16:34:07.901+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm is starting: afd95429979eea2a6acbf10f82f5511f27f6e6a8c7a14e0e81e471c4a01746a3
+2026-12-05T16:34:08.545+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm started in PT0.674709S
+2026-12-05T16:34:08.545+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container is started (JDBC URL: jdbc:postgresql://localhost:53283/test?loggerLevel=OFF)
+2026-12-05T16:34:08.566+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53283/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:08.577+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-05T16:34:08.577+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.004s)
+2026-12-05T16:34:08.580+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-05T16:34:08.590+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-05T16:34:08.591+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create endpoints"
+2026-12-05T16:34:08.597+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create events and deliveries"
+2026-12-05T16:34:08.603+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create delivery attempts"
+2026-12-05T16:34:08.607+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.006s)
+2026-12-05T16:34:08.624+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53283/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:34:08.630+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.002s)
+2026-12-05T16:34:08.636+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 3
+2026-12-05T16:34:08.637+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - reserve delivery retries"
+2026-12-05T16:34:08.644+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add delivery leases"
+2026-12-05T16:34:08.649+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - users projects and api keys"
+2026-12-05T16:34:08.651+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:34:08.652+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:34:08.659+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - delivery replays"
+2026-12-05T16:34:08.664+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - index deliveries by endpoint"
+2026-12-05T16:34:08.667+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - endpoint signing keys"
+2026-12-05T16:34:08.671+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - signing key failure outcome"
+2026-12-05T16:34:08.675+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - endpoint signing configuration"
+2026-12-05T16:34:08.678+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - prepared endpoint signing keys"
+2026-12-05T16:34:08.681+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema "public", now at version v12 (execution time 00:00.019s)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

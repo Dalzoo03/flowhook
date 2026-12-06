@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.deliveries.DeliveryWorkerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:51:06.733Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="29.218">
+  <properties/>
+  <testcase name="pausesWithInFlightPendingAndRetryThenResumesWithoutRetroactiveDelivery()" classname="dev.flowhook.deliveries.DeliveryWorkerTest" time="5.108"/>
+  <testcase name="isolatesOneFailingEndpointAndRetries500500200WithRealPolicyWaits()" classname="dev.flowhook.deliveries.DeliveryWorkerTest" time="17.145"/>
+  <system-out><![CDATA[16:51:06.820 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.flowhook.deliveries.DeliveryWorkerTest]: DeliveryWorkerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:51:06.924 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.flowhook.FlowhookApplication for test class dev.flowhook.deliveries.DeliveryWorkerTest
+16:51:06.963 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.flowhook.deliveries.DeliveryWorkerTest]: DeliveryWorkerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:51:06.965 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.flowhook.FlowhookApplication for test class dev.flowhook.deliveries.DeliveryWorkerTest
+16:51:06.997 [Test worker] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+16:51:06.998 [Test worker] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+16:51:07.003 [Test worker] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+16:51:07.122 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+16:51:08.985 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+16:51:08.986 [Test worker] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+16:51:08.994 [Test worker] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Docker Desktop
+  Total Memory: 7836 MB
+  Labels: 
+    com.docker.desktop.address=unix:///Users/dalzoo/Library/Containers/com.docker.docker/Data/docker-cli.sock
+16:51:09.084 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+16:51:09.234 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: 3888a2115999d3d62fbdcbb09547700982ee5179257a290d8f64442a1c85de28
+16:51:09.432 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.348069S
+16:51:09.435 [Test worker] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+16:51:09.435 [Test worker] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+16:51:09.435 [Test worker] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+16:51:09.435 [Test worker] INFO tc.postgres:17-bookworm -- Creating container for image: postgres:17-bookworm
+16:51:09.482 [Test worker] INFO tc.postgres:17-bookworm -- Container postgres:17-bookworm is starting: 4acd826cfad694390217666bf1fff6192f664a614ff34d0721370eb751d593f6
+16:51:10.276 [Test worker] INFO tc.postgres:17-bookworm -- Container postgres:17-bookworm started in PT0.840246S
+16:51:10.276 [Test worker] INFO tc.postgres:17-bookworm -- Container is started (JDBC URL: jdbc:postgresql://localhost:57080/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-05T16:51:10.420+09:00  INFO 78940 --- [flowhook] [    Test worker] d.f.deliveries.DeliveryWorkerTest        : Starting DeliveryWorkerTest using Java 21.0.10 with PID 78940 (started by dalzoo in /Users/dalzoo/Desktop/flowhook/backend)
+2026-12-05T16:51:10.421+09:00  INFO 78940 --- [flowhook] [    Test worker] d.f.deliveries.DeliveryWorkerTest        : The following 1 profile is active: "local"
+2026-12-05T16:51:10.795+09:00  INFO 78940 --- [flowhook] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T16:51:10.818+09:00  INFO 78940 --- [flowhook] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 19 ms. Found 4 JPA repository interfaces.
+2026-12-05T16:51:11.049+09:00  INFO 78940 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T16:51:11.128+09:00  INFO 78940 --- [flowhook] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@506e382b
+2026-12-05T16:51:11.129+09:00  INFO 78940 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T16:51:11.139+09:00  INFO 78940 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:57080/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:51:11.172+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-05T16:51:11.174+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.012s)
+2026-12-05T16:51:11.185+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-05T16:51:11.222+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-05T16:51:11.225+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create endpoints"
+2026-12-05T16:51:11.241+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create events and deliveries"
+2026-12-05T16:51:11.251+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create delivery attempts"
+2026-12-05T16:51:11.260+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - reserve delivery retries"
+2026-12-05T16:51:11.268+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add delivery leases"
+2026-12-05T16:51:11.275+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - users projects and api keys"
+2026-12-05T16:51:11.279+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:51:11.281+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:51:11.291+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - delivery replays"
+2026-12-05T16:51:11.299+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - index deliveries by endpoint"
+2026-12-05T16:51:11.304+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - endpoint signing keys"
+2026-12-05T16:51:11.313+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - signing key failure outcome"
+2026-12-05T16:51:11.318+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - endpoint signing configuration"
+2026-12-05T16:51:11.325+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - prepared endpoint signing keys"
+2026-12-05T16:51:11.332+09:00  INFO 78940 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 12 migrations to schema "public", now at version v12 (execution time 00:00.046s)
+2026-12-05T16:51:11.379+09:00  INFO 78940 --- [flowhook] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-05T16:51:11.408+09:00  INFO 78940 --- [flowhook] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-05T16:51:11.586+09:00  INFO 78940 --- [flowhook] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T16:51:11.629+09:00  INFO 78940 --- [flowhook] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:57080/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-05T16:51:12.008+09:00  INFO 78940 --- [flowhook] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T16:51:12.035+09:00  INFO 78940 --- [flowhook] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T16:51:12.072+09:00  INFO 78940 --- [flowhook] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-05T16:51:13.061+09:00  INFO 78940 --- [flowhook] [    Test worker] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-12-05T16:51:13.222+09:00  INFO 78940 --- [flowhook] [    Test worker] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-05T16:51:13.484+09:00  INFO 78940 --- [flowhook] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-05T16:51:13.484+09:00  INFO 78940 --- [flowhook] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-05T16:51:13.489+09:00  INFO 78940 --- [flowhook] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-05T16:51:13.494+09:00  INFO 78940 --- [flowhook] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 10 ms
+2026-12-05T16:51:13.562+09:00  INFO 78940 --- [flowhook] [    Test worker] d.f.deliveries.DeliveryWorkerTest        : Started DeliveryWorkerTest in 3.269 seconds (process running for 7.195)
+2026-12-05T16:51:13.689+09:00  WARN 78940 --- [flowhook] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-05T16:51:13.689+09:00  WARN 78940 --- [flowhook] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+FLOWHOOK_ACCEPTANCE {"policy":[{"attempt":1,"finishedAt":"2026-12-05T07:51:14.583596Z","state":"RETRY_WAIT","delayMs":4120}],"phase":"paused-in-flight","jobs":[{"id":1,"endpointId":1,"eventId":"retry","state":"RETRY_WAIT","attempts":1,"nextAttemptAt":"2026-12-05T07:51:18.709479Z"},{"id":2,"endpointId":1,"eventId":"in-flight","state":"PROCESSING","attempts":1,"nextAttemptAt":null},{"id":3,"endpointId":1,"eventId":"pending","state":"PENDING","attempts":0,"nextAttemptAt":null}],"observedAt":"2026-12-05T07:51:15.688682Z","scenario":"pause-resume","attempts":[{"deliveryId":1,"attempt":1,"outcome":"HTTP_ERROR","httpStatus":500,"startedAt":"2026-12-05T07:51:14.547054Z","finishedAt":"2026-12-05T07:51:14.583596Z"},{"deliveryId":2,"attempt":1,"outcome":"UNKNOWN","httpStatus":null,"startedAt":"2026-12-05T07:51:15.616793Z","finishedAt":null}],"received":[{"deliveryId":"1","query":"mode=delay","httpStatus":500,"arrivedAt":"2026-12-05T07:51:14.602458Z","respondedAt":"2026-12-05T07:51:14.602554Z"}]}
+FLOWHOOK_ACCEPTANCE {"policy":[{"attempt":1,"finishedAt":"2026-12-05T07:51:14.583596Z","state":"RETRY_WAIT","delayMs":4120}],"phase":"paused-after-scheduler-passes","jobs":[{"id":1,"endpointId":1,"eventId":"retry","state":"RETRY_WAIT","attempts":1,"nextAttemptAt":"2026-12-05T07:51:18.709479Z"},{"id":2,"endpointId":1,"eventId":"in-flight","state":"SUCCEEDED","attempts":1,"nextAttemptAt":null},{"id":3,"endpointId":1,"eventId":"pending","state":"PENDING","attempts":0,"nextAttemptAt":null},{"id":4,"endpointId":2,"eventId":"event-2","state":"SUCCEEDED","attempts":1,"nextAttemptAt":null},{"id":5,"endpointId":3,"eventId":"event-3","state":"SUCCEEDED","attempts":1,"nextAttemptAt":null}],"observedAt":"2026-12-05T07:51:17.749846Z","scenario":"pause-resume","attempts":[{"deliveryId":1,"attempt":1,"outcome":"HTTP_ERROR","httpStatus":500,"startedAt":"2026-12-05T07:51:14.547054Z","finishedAt":"2026-12-05T07:51:14.583596Z"},{"deliveryId":2,"attempt":1,"outcome":"SUCCESS","httpStatus":200,"startedAt":"2026-12-05T07:51:15.616793Z","finishedAt":"2026-12-05T07:51:15.674240Z"},{"deliveryId":4,"attempt":1,"outcome":"SUCCESS","httpStatus":200,"startedAt":"2026-12-05T07:51:16.683956Z","finishedAt":"2026-12-05T07:51:16.688502Z"},{"deliveryId":5,"attempt":1,"outcome":"SUCCESS","httpStatus":200,"startedAt":"2026-12-05T07:51:17.703251Z","finishedAt":"2026-12-05T07:51:17.707042Z"}],"received":[{"deliveryId":"1","query":"mode=delay","httpStatus":500,"arrivedAt":"2026-12-05T07:51:14.602458Z","respondedAt":"2026-12-05T07:51:14.602554Z"},{"deliveryId":"2","query":"mode=delay","httpStatus":200,"arrivedAt":"2026-12-05T07:51:15.652367Z","respondedAt":"2026-12-05T07:51:15.704427Z"},{"deliveryId":"4","query":null,"httpStatus":200,"arrivedAt":"2026-12-05T07:51:16.719132Z","respondedAt":"2026-12-05T07:51:16.719154Z"},{"deliveryId":"5","query":null,"httpStatus":200,"arrivedAt":"2026-12-05T07:51:17.738032Z","respondedAt":"2026-12-05T07:51:17.738053Z"}]}
+FLOWHOOK_ACCEPTANCE {"policy":[{"attempt":1,"finishedAt":"2026-12-05T07:51:14.583596Z","state":"RETRY_WAIT","delayMs":4120}],"phase":"final","jobs":[{"id":1,"endpointId":1,"eventId":"retry","state":"SUCCEEDED","attempts":2,"nextAttemptAt":null},{"id":2,"endpointId":1,"eventId":"in-flight","state":"SUCCEEDED","attempts":1,"nextAttemptAt":null},{"id":3,"endpointId":1,"eventId":"pending","state":"SUCCEEDED","attempts":1,"nextAttemptAt":null},{"id":4,"endpointId":2,"eventId":"event-2","state":"SUCCEEDED","attempts":1,"nextAttemptAt":null},{"id":5,"endpointId":3,"eventId":"event-3","state":"SUCCEEDED","attempts":1,"nextAttemptAt":null}],"observedAt":"2026-12-05T07:51:18.798910Z","scenario":"pause-resume","attempts":[{"deliveryId":1,"attempt":1,"outcome":"HTTP_ERROR","httpStatus":500,"startedAt":"2026-12-05T07:51:14.547054Z","finishedAt":"2026-12-05T07:51:14.583596Z"},{"deliveryId":1,"attempt":2,"outcome":"SUCCESS","httpStatus":200,"startedAt":"2026-12-05T07:51:18.731110Z","finishedAt":"2026-12-05T07:51:18.734539Z"},{"deliveryId":2,"attempt":1,"outcome":"SUCCESS","httpStatus":200,"startedAt":"2026-12-05T07:51:15.616793Z","finishedAt":"2026-12-05T07:51:15.674240Z"},{"deliveryId":3,"attempt":1,"outcome":"SUCCESS","httpStatus":200,"startedAt":"2026-12-05T07:51:18.722488Z","finishedAt":"2026-12-05T07:51:18.726349Z"},{"deliveryId":4,"attempt":1,"outcome":"SUCCESS","httpStatus":200,"startedAt":"2026-12-05T07:51:16.683956Z","finishedAt":"2026-12-05T07:51:16.688502Z"},{"deliveryId":5,"attempt":1,"outcome":"SUCCESS","httpStatus":200,"startedAt":"2026-12-05T07:51:17.703251Z","finishedAt":"2026-12-05T07:51:17.707042Z"}],"received":[{"deliveryId":"1","query":"mode=delay","httpStatus":500,"arrivedAt":"2026-12-05T07:51:14.602458Z","respondedAt":"2026-12-05T07:51:14.602554Z"},{"deliveryId":"2","query":"mode=delay","httpStatus":200,"arrivedAt":"2026-12-05T07:51:15.652367Z","respondedAt":"2026-12-05T07:51:15.704427Z"},{"deliveryId":"4","query":null,"httpStatus":200,"arrivedAt":"2026-12-05T07:51:16.719132Z","respondedAt":"2026-12-05T07:51:16.719154Z"},{"deliveryId":"5","query":null,"httpStatus":200,"arrivedAt":"2026-12-05T07:51:17.738032Z","respondedAt":"2026-12-05T07:51:17.738053Z"},{"deliveryId":"3","query":"mode=delay","httpStatus":200,"arrivedAt":"2026-12-05T07:51:18.757334Z","respondedAt":"2026-12-05T07:51:18.757366Z"},{"deliveryId":"1","query":"mode=delay","httpStatus":200,"arrivedAt":"2026-12-05T07:51:18.765872Z","respondedAt":"2026-12-05T07:51:18.765894Z"}]}
+FLOWHOOK_ACCEPTANCE {"policy":[{"attempt":1,"finishedAt":"2026-12-05T07:51:19.763297Z","state":"RETRY_WAIT","delayMs":4050}],"phase":"first-failure","jobs":[{"id":1,"endpointId":1,"eventId":"independent","state":"SUCCEEDED","attempts":1,"nextAttemptAt":null},{"id":2,"endpointId":2,"eventId":"independent","state":"RETRY_WAIT","attempts":1,"nextAttemptAt":"2026-12-05T07:51:23.814489Z"}],"observedAt":"2026-12-05T07:51:19.808538Z","scenario":"isolated-500-500-200","attempts":[{"deliveryId":1,"attempt":1,"outcome":"SUCCESS","httpStatus":200,"startedAt":"2026-12-05T07:51:19.749520Z","finishedAt":"2026-12-05T07:51:19.754066Z"},{"deliveryId":2,"attempt":1,"outcome":"HTTP_ERROR","httpStatus":500,"startedAt":"2026-12-05T07:51:19.759214Z","finishedAt":"2026-12-05T07:51:19.763297Z"}],"received":[{"deliveryId":"1","query":"mode=success","httpStatus":200,"arrivedAt":"2026-12-05T07:51:19.784482Z","respondedAt":"2026-12-05T07:51:19.784522Z"},{"deliveryId":"2","query":"mode=failure","httpStatus":500,"arrivedAt":"2026-12-05T07:51:19.793847Z","respondedAt":"2026-12-05T07:51:19.793871Z"}]}
+FLOWHOOK_ACCEPTANCE {"policy":[{"attempt":1,"finishedAt":"2026-12-05T07:51:19.763297Z","state":"RETRY_WAIT","delayMs":4050},{"attempt":2,"finishedAt":"2026-12-05T07:51:24.808472Z","state":"RETRY_WAIT","delayMs":10548}],"phase":"second-failure","jobs":[{"id":1,"endpointId":1,"eventId":"independent","state":"SUCCEEDED","attempts":1,"nextAttemptAt":null},{"id":2,"endpointId":2,"eventId":"independent","state":"RETRY_WAIT","attempts":2,"nextAttemptAt":"2026-12-05T07:51:35.357566Z"}],"observedAt":"2026-12-05T07:51:24.863931Z","scenario":"isolated-500-500-200","attempts":[{"deliveryId":1,"attempt":1,"outcome":"SUCCESS","httpStatus":200,"startedAt":"2026-12-05T07:51:19.749520Z","finishedAt":"2026-12-05T07:51:19.754066Z"},{"deliveryId":2,"attempt":1,"outcome":"HTTP_ERROR","httpStatus":500,"startedAt":"2026-12-05T07:51:19.759214Z","finishedAt":"2026-12-05T07:51:19.763297Z"},{"deliveryId":2,"attempt":2,"outcome":"HTTP_ERROR","httpStatus":500,"startedAt":"2026-12-05T07:51:24.804284Z","finishedAt":"2026-12-05T07:51:24.808472Z"}],"received":[{"deliveryId":"1","query":"mode=success","httpStatus":200,"arrivedAt":"2026-12-05T07:51:19.784482Z","respondedAt":"2026-12-05T07:51:19.784522Z"},{"deliveryId":"2","query":"mode=failure","httpStatus":500,"arrivedAt":"2026-12-05T07:51:19.793847Z","respondedAt":"2026-12-05T07:51:19.793871Z"},{"deliveryId":"2","query":"mode=failure","httpStatus":500,"arrivedAt":"2026-12-05T07:51:24.839482Z","respondedAt":"2026-12-05T07:51:24.839501Z"}]}
+FLOWHOOK_ACCEPTANCE {"policy":[{"attempt":1,"finishedAt":"2026-12-05T07:51:19.763297Z","state":"RETRY_WAIT","delayMs":4050},{"attempt":2,"finishedAt":"2026-12-05T07:51:24.808472Z","state":"RETRY_WAIT","delayMs":10548}],"phase":"final","jobs":[{"id":1,"endpointId":1,"eventId":"independent","state":"SUCCEEDED","attempts":1,"nextAttemptAt":null},{"id":2,"endpointId":2,"eventId":"independent","state":"SUCCEEDED","attempts":3,"nextAttemptAt":null}],"observedAt":"2026-12-05T07:51:35.950470Z","scenario":"isolated-500-500-200","attempts":[{"deliveryId":1,"attempt":1,"outcome":"SUCCESS","httpStatus":200,"startedAt":"2026-12-05T07:51:19.749520Z","finishedAt":"2026-12-05T07:51:19.754066Z"},{"deliveryId":2,"attempt":1,"outcome":"HTTP_ERROR","httpStatus":500,"startedAt":"2026-12-05T07:51:19.759214Z","finishedAt":"2026-12-05T07:51:19.763297Z"},{"deliveryId":2,"attempt":2,"outcome":"HTTP_ERROR","httpStatus":500,"startedAt":"2026-12-05T07:51:24.804284Z","finishedAt":"2026-12-05T07:51:24.808472Z"},{"deliveryId":2,"attempt":3,"outcome":"SUCCESS","httpStatus":200,"startedAt":"2026-12-05T07:51:35.898368Z","finishedAt":"2026-12-05T07:51:35.902376Z"}],"received":[{"deliveryId":"1","query":"mode=success","httpStatus":200,"arrivedAt":"2026-12-05T07:51:19.784482Z","respondedAt":"2026-12-05T07:51:19.784522Z"},{"deliveryId":"2","query":"mode=failure","httpStatus":500,"arrivedAt":"2026-12-05T07:51:19.793847Z","respondedAt":"2026-12-05T07:51:19.793871Z"},{"deliveryId":"2","query":"mode=failure","httpStatus":500,"arrivedAt":"2026-12-05T07:51:24.839482Z","respondedAt":"2026-12-05T07:51:24.839501Z"},{"deliveryId":"2","query":"mode=failure","httpStatus":200,"arrivedAt":"2026-12-05T07:51:35.932964Z","respondedAt":"2026-12-05T07:51:35.932984Z"}]}
+2026-12-05T16:51:35.962+09:00  INFO 78940 --- [flowhook] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T16:51:35.964+09:00  INFO 78940 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-05T16:51:35.965+09:00  INFO 78940 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/dalzoo/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.18.11/82212e5b3633e7a65fca8bec525762cfb6c9bae4/byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

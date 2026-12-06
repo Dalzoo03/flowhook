@@ -25,6 +25,17 @@ if [[ -n "$app_id" && -n "$receiver_id" ]]; then
   previous_app="$(docker inspect --format '{{.Config.Image}}' "$app_id")"
   previous_receiver="$(docker inspect --format '{{.Config.Image}}' "$receiver_id")"
 fi
+compatible_pair() {
+    [[ -n "$1" && -n "$2" ]] || return 1
+    [[ "$(docker inspect --format '{{ index .Config.Labels "dev.flowhook.signing-keys" }}' "$1")" == 1 \
+       && "$(docker inspect --format '{{ index .Config.Labels "dev.flowhook.signing-keys" }}' "$2")" == 1 ]]
+}
+compatibility_marker="$DEPLOY_DIR/.endpoint-signing-compatible"
+require_compatible=false
+if [[ -f "$compatibility_marker" ]] || compatible_pair "$previous_app" "$previous_receiver"; then
+    require_compatible=true
+fi
+
 ready() {
   local app receiver body binding
   app="$(compose ps --all --quiet app)" || return 1
@@ -44,7 +55,18 @@ ready() {
 }
 # A failed pull never changes the active manifest or running services.
 compose pull app receiver
+candidate_compatible=false
+if compatible_pair "$FLOWHOOK_APP_IMAGE" "$FLOWHOOK_RECEIVER_IMAGE"; then candidate_compatible=true; fi
+if [[ "$require_compatible" == true && "$candidate_compatible" != true ]]; then
+    echo 'Refusing an image pair below the endpoint signing compatibility floor.' >&2
+    exit 2
+fi
 if compose up --detach --no-build app receiver && ready; then
+    if [[ "$candidate_compatible" == true ]]; then
+        mkdir -p "$(dirname "$compatibility_marker")"
+        touch "$compatibility_marker"
+        chmod 600 "$compatibility_marker"
+    fi
   cp "$work/candidate.yaml" "$DEPLOY_DIR/.compose.next"
   printf 'FLOWHOOK_APP_IMAGE=%s\nFLOWHOOK_RECEIVER_IMAGE=%s\n' "$FLOWHOOK_APP_IMAGE" "$FLOWHOOK_RECEIVER_IMAGE" > "$DEPLOY_DIR/.images.next"
   chmod 600 "$DEPLOY_DIR/.compose.next" "$DEPLOY_DIR/.images.next"
@@ -54,6 +76,10 @@ if compose up --detach --no-build app receiver && ready; then
   exit 0
 fi
 if [[ -n "$previous_app" && -n "$previous_receiver" ]]; then
+    if [[ "$require_compatible" == true ]] && ! compatible_pair "$previous_app" "$previous_receiver"; then
+        echo 'Refusing incompatible rollback; preserve data and inspect this deployment.' >&2
+        exit 2
+    fi
   export FLOWHOOK_APP_IMAGE="$previous_app" FLOWHOOK_RECEIVER_IMAGE="$previous_receiver"
   manifest="$work/previous.yaml"
   if compose up --detach --no-build --pull never app receiver && ready; then

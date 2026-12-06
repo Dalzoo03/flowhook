@@ -29,7 +29,7 @@ public class DeliveryTransactions {
                 WHERE d.event_id = e.id AND d.endpoint_id = ep.id AND ep.project_id=e.project_id AND e.project_id = :project
                   AND d.id = :id AND ep.active = true AND d.attempt_count - d.round_start_attempt < :maxAttempts
                   AND (d.status = 'PENDING' OR (d.status = 'RETRY_WAIT' AND d.next_attempt_at <= clock_timestamp()))
-                RETURNING d.id, d.target_url, d.payload::text AS payload, d.attempt_count, d.current_round, d.attempt_count-d.round_start_attempt AS round_attempt_count
+                RETURNING d.id, d.endpoint_id, d.signing_key_id, d.target_url, d.payload::text AS payload, d.attempt_count, d.current_round, d.attempt_count-d.round_start_attempt AS round_attempt_count
                 """, Reserved.class).setParameter("project", projectId).setParameter("id", id).setParameter("maxAttempts", RetryPolicy.MAX_ATTEMPTS).setParameter("token", token).getResultStream().findFirst();
         if (reserved.isEmpty()) {
             boolean exists = entityManager.unwrap(Session.class).createNativeQuery("SELECT EXISTS(SELECT 1 FROM public.deliveries d JOIN public.events e ON d.event_id=e.id WHERE d.id=:id AND e.project_id=:project)", Boolean.class)
@@ -40,7 +40,7 @@ public class DeliveryTransactions {
         var value = reserved.get();
         long attemptId = entityManager.unwrap(Session.class).createNativeQuery("INSERT INTO public.delivery_attempts (delivery_id, attempt_no, round_no, round_attempt_no) VALUES (:id, :number, :round, :roundAttempt) RETURNING id", Long.class)
                 .setParameter("id", id).setParameter("number", value.attemptCount()).setParameter("round", value.currentRound()).setParameter("roundAttempt", value.roundAttemptCount()).getSingleResult();
-        return new Claim(id, attemptId, value.targetUrl(), value.payload(), value.attemptCount(), token);
+        return new Claim(id, attemptId, value.targetUrl(), value.payload(), value.attemptCount(), token, value.endpointId(), value.signingKeyId());
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW, timeout = 5)
@@ -125,10 +125,10 @@ public class DeliveryTransactions {
                 .setParameterList("targets", targets).getResultList();
     }
 
-    record Reserved(long id, String targetUrl, String payload, int attemptCount, int currentRound, int roundAttemptCount) { }
+    record Reserved(long id, long endpointId, UUID signingKeyId, String targetUrl, String payload, int attemptCount, int currentRound, int roundAttemptCount) { }
     record Expired(long id, int attemptCount, UUID leaseToken, int roundAttemptCount) { }
     record Completion(String status, int attemptCount, Instant nextAttemptAt) { }
-    public record Claim(long id, long attemptId, String targetUrl, String payload, int attemptCount, UUID leaseToken) { }
+    public record Claim(long id, long attemptId, String targetUrl, String payload, int attemptCount, UUID leaseToken, long endpointId, UUID signingKeyId) { }
     public record DeliveryResult(long deliveryId, long attemptId, String status, String outcome, Integer httpStatus, long durationMs, int attemptCount, Instant nextAttemptAt) { }
     public record Ready(long projectId, long id) { }
 }

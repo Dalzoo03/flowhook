@@ -1,0 +1,27 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :resolveMainClassName
+> Task :bootJar
+> Task :jar
+> Task :compileReceiverJava UP-TO-DATE
+> Task :processReceiverResources UP-TO-DATE
+> Task :receiverClasses UP-TO-DATE
+> Task :compileTestJava UP-TO-DATE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :test
+
+> Task :receiverCheck
+received mode=success bytes=2 Content-Type=application/json X-FlowHook-Delivery-Id=339629e1-d3a5-485d-a567-e514a21cc874 body={}
+received mode=success bytes=2 Content-Type=application/json X-FlowHook-Delivery-Id=dae52f4b-87f1-4fe5-9d8d-f807d8ea3f7a body={}
+Receiver checks passed (real loopback HTTP, no external services or DB).
+
+> Task :assemble
+
+BUILD SUCCESSFUL in 1m 36s
+10 actionable tasks: 5 executed, 5 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html

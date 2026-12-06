@@ -19,9 +19,9 @@ public interface EventRepository extends JpaRepository<EventEntity, Long> {
 
     @Modifying
     @Query(value = """
-            INSERT INTO public.deliveries (event_id, endpoint_id, target_url, payload)
+            INSERT INTO public.deliveries (event_id, endpoint_id, target_url, payload, signing_key_id)
             SELECT :id, id, url,
-                   jsonb_build_object('eventId', CAST(:eventId AS text), 'type', CAST(:type AS text), 'data', CAST(:data AS jsonb))
+                   jsonb_build_object('eventId', CAST(:eventId AS text), 'type', CAST(:type AS text), 'data', CAST(:data AS jsonb)), current_signing_key_id
             FROM public.endpoints WHERE project_id = :projectId AND active = true AND event_type = :type
             """, nativeQuery = true)
     int createDeliveries(@Param("id") long id, @Param("projectId") long projectId, @Param("eventId") String eventId,

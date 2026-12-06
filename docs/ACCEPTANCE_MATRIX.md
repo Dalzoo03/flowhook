@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | AC-01 | 근거 있음 | 로그인·프로젝트·로그아웃 | [AuthApiTest.java](../backend/src/test/java/dev/flowhook/auth/AuthApiTest.java) — `realLoginRotatesSessionAndLogoutInvalidatesIt / projectsCanBeCreatedAndRenamedOnlyByOwner` | 두 테스트로 구성요소 확인; 단일 사용자 시연은 별도 |
 | AC-02 | 근거 있음 | 소유권·CSRF | [AuthApiTest.java](../backend/src/test/java/dev/flowhook/auth/AuthApiTest.java) — `ownerScopeAndApiKeyPermissionsAreSeparate / stateChangesRequireCsrf` | DeliveryManagementTest도 조회/재처리404·403 확인 |
-| AC-03 | 부분 | API 키 최초 노출·해시 | [AuthApiTest.java](../backend/src/test/java/dev/flowhook/auth/AuthApiTest.java) — `ownerScopeAndApiKeyPermissionsAreSeparate` | 목록 원문 부재·DB 해시 확인; 일반 로그 전체 비밀 비노출 검증은 별도 |
+| AC-03 | 부분 | API 키 최초 노출·해시 | [AuthApiTest.java](../backend/src/test/java/dev/flowhook/auth/AuthApiTest.java) — `ownerScopeAndApiKeyPermissionsAreSeparate` | 목록 원문 부재·DB 해시 확인; 일반 로그 전체 비밀 비노출 검증은 별도. 2026-12-06: 로그·오류 응답 원문 부재 코드 점검, 접수 로그에서 사용자 eventId 제외(`EventServiceLogTest` 통과); 인증/CSRF 경로 통합 로그 검사·Docker 재실행 미실시로 판정 유지 |
 | AC-04 | 부분 | 키 권한·폐기 | [AuthApiTest.java](../backend/src/test/java/dev/flowhook/auth/AuthApiTest.java) — `ownerScopeAndApiKeyPermissionsAreSeparate` | 폐기키 거절/관리API 거절 확인; 기존 대기 delivery 지속의 직접 결합 검사 부족 |
 | AC-05 | 부분 | 다중 endpoint 독립 전달 | [EventApiTest.java](../backend/src/test/java/dev/flowhook/events/EventApiTest.java) — `createsEventAndOnlyMatchingActiveProjectDeliveries` | 대상별 생성 확인; 한 대상만 실패할 때 다른 성공대상 재시도0을 묶은 근거 부족 |
 | AC-06 | 근거 있음 | 기존 URL·payload 고정 | [EventApiTest.java](../backend/src/test/java/dev/flowhook/events/EventApiTest.java) — `duplicateKeepsOriginalDestinationsAndFrozenUrl` | DeliveryApiTest와DeliveryManagementTest에 고정 송신·현재URL 대비 표시 근거 |
@@ -41,7 +41,7 @@
 | AC-28 | 부분 | 수신 후 crash·재수신 | [FlowHookReceiverIntegrationTest.java](../backend/src/test/java/dev/flowhook/../../FlowHookReceiverIntegrationTest.java) — `timeoutThenAutomaticRetryReceivesTwiceButAppliesBusinessOnce` | 014 수신기 재시작,041 SIGKILL 수신21/업무20. 매시도 실제crash5회 종료는 미실험 |
 | AC-29 | 근거 있음 | worker 경쟁·늦은 결과 방어 | [DeliveryApiTest.java](../backend/src/test/java/dev/flowhook/deliveries/DeliveryApiTest.java) — `sameDeliveryConcurrentRequestsCauseOneHttpCall / expiredPausedWorkIsReservedAndOldOwnerCannotOverwriteNewAttempt` | wrongToken.../onlyOneConcurrentRecovery... 및 두VM실험 |
 | AC-30 | 부분 | 허용URL·redirect 제한 | [DeliveryApiTest.java](../backend/src/test/java/dev/flowhook/deliveries/DeliveryApiTest.java) — `blockedUrlsNeverReachReceiver / redirectIsNotFollowed` | 현재 내부HTTP데모. 공개 소유HTTPS 허용목적지 검증은 미구현 |
-| AC-31 | 부분 | 추적·비밀 비노출 | [DeliveryMetricsTest.java](../backend/src/test/java/dev/flowhook/observability/DeliveryMetricsTest.java) — `지표/관리접근 검사 및 api 오류 처리 구현` | 운영 로그에서한전달traceId를끝까지추적하고비밀부재를검증한 통합 기록 부족 |
+| AC-31 | 부분 | 추적·비밀 비노출 | [DeliveryMetricsTest.java](../backend/src/test/java/dev/flowhook/observability/DeliveryMetricsTest.java) — `지표/관리접근 검사 및 api 오류 처리 구현` | 운영 로그에서한전달traceId를끝까지추적하고비밀부재를검증한 통합 기록 부족. 2026-12-06: `DeliveryService` 선점/완료 로그가 시도별 traceId·deliveryId·attemptId 공유, URL/payload/본문 부재(`DeliveryServiceLogTest` 비-Docker 통과); 실제 운영·통합 로그 추적과 Docker 재실행 미실시로 판정 유지 |
 | AC-32 | 근거 있음 | 입출력 크기·미정의 필드 | [EventApiTest.java](../backend/src/test/java/dev/flowhook/events/EventApiTest.java) — `enforcesIdentifierAndUtf8BodyLimits / rejectsInvalidRequestsWithoutSaving` | DeliveryApiTest storesOnly4096ResponseBytesIncludingBinaryData 포함 |
 | AC-33 | 부분 | 자원 한도와 기존 작업 유지 | [EventApiTest.java](../backend/src/test/java/dev/flowhook/events/EventApiTest.java) — `duplicateWorksAtCapacityButNewEventIsRejected` | EndpointApiTest 11번째·동시한도 확인; 한도상태에서조회/재처리까지결합한근거 부족 |
 
@@ -63,3 +63,24 @@ F-03 endpoint별서명키의생성·최초노출·복구가능한보호저장은
 ## 다음 작은 작업
 
 첫기능작업은endpoint별서명키저장설계다. 먼저키생성/보호키보관/기존공유키데이터이전/두앱동일키접근/노출범위/손상시실패/회전책임을정하고최소단위로구현한다. 인수부분항목은기존검사를더읽어근거를확정한뒤필요한조합검사만추가한다. 모든부분항목에무조건새테스트를만들지않는다.
+
+## 2026-12-05 서명키 구현 보완 (초기 근거표 이후)
+
+초기 표의 당시 판정은 보존한다. [048](progress/048-signing-key-a1.md)~[052](progress/052-endpoint-key-issuance.md)에서 보호 저장·고정 참조 송신·receiver key ID 검증·배포 호환 기반과 신규 키 최초 발급/비활성 생성을 로컬로 구현·검증했다. F-03 전체 미구현이라는 초기 기술은 당시 상태이며, 현재는 기존 endpoint 명시 전환·키 분실/비상 절차·실제 두 VM 이전이 남아 있다. 실제 운영 키 공급/전환과 원래 부분 AC의 전체 완료를 주장하지 않는다. 전체 인수 판정은 계속 미완료다.
+
+## 2026-12-05 B2 정상 키 이전 보완
+
+[053](progress/053-endpoint-key-cutover.md)·[운영 절차](ENDPOINT_KEY_MIGRATION.md): 기존 대상 준비·명시 전환/분실 재준비 API와 기본 닫힘 cutover gate를 구현했다. 실제 HTTP 통합에서 전환 전 대기 legacy와 전환 후 개별 키 전달이 함께 성공했다. 과거 전달 키는 유지한다. 실제 두 VM rollout/receiver 공급/운영 전환·유출 사고의 옛 작업 폐기 정책은 남아 있고 전체 인수 완료 판정은 하지 않는다. 다음 근거 보완은 여러 대상 일부 실패·중지/재개·정확한 재시도 조합이다.
+
+## 2026-12-05 다중 대상·중지·실제 재시도 근거 보완
+
+초기 표의 당시 판정은 유지하며 아래는 [054](progress/054-delivery-acceptance.md)의 새 로컬 실행 근거다. 운영 전체 인수/사용자 이해 확인을 대신하지 않는다.
+
+| AC | 최신 로컬 근거 | 실제 확인 범위 |
+|---|---|---|
+| AC-05 | `DeliveryWorkerTest.isolatesOneFailingEndpointAndRetries500500200WithRealPolicyWaits` | 한 이벤트/두 활성 대상, 성공 대상1시도·재시도0, 실패 대상만500→500→200/3시도 후 성공 |
+| AC-07 | `DeliveryWorkerTest.pausesWithInFlightPendingAndRetryThenResumesWithoutRetroactiveDelivery` | 진행 호출 중 중지, 호출 종료 허용, due 이후 pass에서도 retry/pending 보류·필드 유지, 재개 후 처리 |
+| AC-08 | 같은 pause/resume 검사 | 중지 중 접수한 이벤트 delivery0, 재개 후 중복 요청에도 소급 생성 없음 |
+| AC-17 | 같은 isolated retry 검사 | 실제 선택 jitter 범위, 저장 due, 다음 DB started_at≥due, 정확히3시도·최종 성공; 시각 강제 변경 없음 |
+
+[실행 조건·원본·집계](experiments/acceptance-delivery/summary.json). 최종 worker10개 새 실행이며 전체 앱 suite·원격 다중 서버·공개HTTPS 확인은 아니다. 다음 공백은 로그 비밀 비노출/추적 등이며 전체 AC 완료 판정은 계속 보류한다.

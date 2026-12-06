@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.signing.SigningKeyCipherTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:34:10.371Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="0.002">
+  <properties/>
+  <testcase name="roundTripUsesFreshNonceAndDefensiveCopies()" classname="dev.flowhook.signing.SigningKeyCipherTest" time="0.001"/>
+  <testcase name="rejectsInvalidInput()" classname="dev.flowhook.signing.SigningKeyCipherTest" time="0.0"/>
+  <testcase name="rejectsTamperingWrongKeyAndWrongAad()" classname="dev.flowhook.signing.SigningKeyCipherTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

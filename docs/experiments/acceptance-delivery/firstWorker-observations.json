@@ -1,0 +1,652 @@
+[
+  {
+    "phase": "paused-in-flight",
+    "observedAt": "2026-12-05T07:53:51.980551Z",
+    "endpoints": [
+      {
+        "id": 1,
+        "active": false
+      }
+    ],
+    "scenario": "pause-resume",
+    "received": [
+      {
+        "deliveryId": "1",
+        "query": "mode=delay",
+        "httpStatus": 500,
+        "arrivedAt": "2026-12-05T07:53:50.945435Z",
+        "respondedAt": "2026-12-05T07:53:50.945457Z"
+      }
+    ],
+    "policy": [
+      {
+        "attempt": 1,
+        "finishedAt": "2026-12-05T07:53:50.946028Z",
+        "state": "RETRY_WAIT",
+        "delayMs": 4907
+      }
+    ],
+    "jobs": [
+      {
+        "id": 1,
+        "endpointId": 1,
+        "eventId": "retry",
+        "state": "RETRY_WAIT",
+        "attempts": 1,
+        "nextAttemptAt": "2026-12-05T07:53:55.855457Z"
+      },
+      {
+        "id": 2,
+        "endpointId": 1,
+        "eventId": "in-flight",
+        "state": "PROCESSING",
+        "attempts": 1,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 3,
+        "endpointId": 1,
+        "eventId": "pending",
+        "state": "PENDING",
+        "attempts": 0,
+        "nextAttemptAt": null
+      }
+    ],
+    "attempts": [
+      {
+        "deliveryId": 1,
+        "attempt": 1,
+        "outcome": "HTTP_ERROR",
+        "httpStatus": 500,
+        "startedAt": "2026-12-05T07:53:50.942900Z",
+        "finishedAt": "2026-12-05T07:53:50.946028Z"
+      },
+      {
+        "deliveryId": 2,
+        "attempt": 1,
+        "outcome": "UNKNOWN",
+        "httpStatus": null,
+        "startedAt": "2026-12-05T07:53:51.954525Z",
+        "finishedAt": null
+      }
+    ]
+  },
+  {
+    "phase": "paused-after-scheduler-passes",
+    "observedAt": "2026-12-05T07:53:54.046351Z",
+    "endpoints": [
+      {
+        "id": 1,
+        "active": false
+      },
+      {
+        "id": 2,
+        "active": true
+      },
+      {
+        "id": 3,
+        "active": true
+      }
+    ],
+    "scenario": "pause-resume",
+    "received": [
+      {
+        "deliveryId": "1",
+        "query": "mode=delay",
+        "httpStatus": 500,
+        "arrivedAt": "2026-12-05T07:53:50.945435Z",
+        "respondedAt": "2026-12-05T07:53:50.945457Z"
+      },
+      {
+        "deliveryId": "2",
+        "query": "mode=delay",
+        "httpStatus": 200,
+        "arrivedAt": "2026-12-05T07:53:51.956818Z",
+        "respondedAt": "2026-12-05T07:53:51.995600Z"
+      },
+      {
+        "deliveryId": "4",
+        "query": null,
+        "httpStatus": 200,
+        "arrivedAt": "2026-12-05T07:53:53.012243Z",
+        "respondedAt": "2026-12-05T07:53:53.012272Z"
+      },
+      {
+        "deliveryId": "5",
+        "query": null,
+        "httpStatus": 200,
+        "arrivedAt": "2026-12-05T07:53:54.028447Z",
+        "respondedAt": "2026-12-05T07:53:54.028469Z"
+      }
+    ],
+    "policy": [
+      {
+        "attempt": 1,
+        "finishedAt": "2026-12-05T07:53:50.946028Z",
+        "state": "RETRY_WAIT",
+        "delayMs": 4907
+      }
+    ],
+    "jobs": [
+      {
+        "id": 1,
+        "endpointId": 1,
+        "eventId": "retry",
+        "state": "RETRY_WAIT",
+        "attempts": 1,
+        "nextAttemptAt": "2026-12-05T07:53:55.855457Z"
+      },
+      {
+        "id": 2,
+        "endpointId": 1,
+        "eventId": "in-flight",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 3,
+        "endpointId": 1,
+        "eventId": "pending",
+        "state": "PENDING",
+        "attempts": 0,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 4,
+        "endpointId": 2,
+        "eventId": "event-2",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 5,
+        "endpointId": 3,
+        "eventId": "event-3",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      }
+    ],
+    "attempts": [
+      {
+        "deliveryId": 1,
+        "attempt": 1,
+        "outcome": "HTTP_ERROR",
+        "httpStatus": 500,
+        "startedAt": "2026-12-05T07:53:50.942900Z",
+        "finishedAt": "2026-12-05T07:53:50.946028Z"
+      },
+      {
+        "deliveryId": 2,
+        "attempt": 1,
+        "outcome": "SUCCESS",
+        "httpStatus": 200,
+        "startedAt": "2026-12-05T07:53:51.954525Z",
+        "finishedAt": "2026-12-05T07:53:51.996625Z"
+      },
+      {
+        "deliveryId": 4,
+        "attempt": 1,
+        "outcome": "SUCCESS",
+        "httpStatus": 200,
+        "startedAt": "2026-12-05T07:53:53.009447Z",
+        "finishedAt": "2026-12-05T07:53:53.013156Z"
+      },
+      {
+        "deliveryId": 5,
+        "attempt": 1,
+        "outcome": "SUCCESS",
+        "httpStatus": 200,
+        "startedAt": "2026-12-05T07:53:54.025981Z",
+        "finishedAt": "2026-12-05T07:53:54.029363Z"
+      }
+    ]
+  },
+  {
+    "phase": "final",
+    "observedAt": "2026-12-05T07:53:56.080694Z",
+    "endpoints": [
+      {
+        "id": 1,
+        "active": true
+      },
+      {
+        "id": 2,
+        "active": true
+      },
+      {
+        "id": 3,
+        "active": true
+      }
+    ],
+    "scenario": "pause-resume",
+    "received": [
+      {
+        "deliveryId": "1",
+        "query": "mode=delay",
+        "httpStatus": 500,
+        "arrivedAt": "2026-12-05T07:53:50.945435Z",
+        "respondedAt": "2026-12-05T07:53:50.945457Z"
+      },
+      {
+        "deliveryId": "2",
+        "query": "mode=delay",
+        "httpStatus": 200,
+        "arrivedAt": "2026-12-05T07:53:51.956818Z",
+        "respondedAt": "2026-12-05T07:53:51.995600Z"
+      },
+      {
+        "deliveryId": "4",
+        "query": null,
+        "httpStatus": 200,
+        "arrivedAt": "2026-12-05T07:53:53.012243Z",
+        "respondedAt": "2026-12-05T07:53:53.012272Z"
+      },
+      {
+        "deliveryId": "5",
+        "query": null,
+        "httpStatus": 200,
+        "arrivedAt": "2026-12-05T07:53:54.028447Z",
+        "respondedAt": "2026-12-05T07:53:54.028469Z"
+      },
+      {
+        "deliveryId": "3",
+        "query": "mode=delay",
+        "httpStatus": 200,
+        "arrivedAt": "2026-12-05T07:53:55.041645Z",
+        "respondedAt": "2026-12-05T07:53:55.041667Z"
+      },
+      {
+        "deliveryId": "1",
+        "query": "mode=delay",
+        "httpStatus": 200,
+        "arrivedAt": "2026-12-05T07:53:56.054484Z",
+        "respondedAt": "2026-12-05T07:53:56.054504Z"
+      }
+    ],
+    "policy": [
+      {
+        "attempt": 1,
+        "finishedAt": "2026-12-05T07:53:50.946028Z",
+        "state": "RETRY_WAIT",
+        "delayMs": 4907
+      }
+    ],
+    "jobs": [
+      {
+        "id": 1,
+        "endpointId": 1,
+        "eventId": "retry",
+        "state": "SUCCEEDED",
+        "attempts": 2,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 2,
+        "endpointId": 1,
+        "eventId": "in-flight",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 3,
+        "endpointId": 1,
+        "eventId": "pending",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 4,
+        "endpointId": 2,
+        "eventId": "event-2",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 5,
+        "endpointId": 3,
+        "eventId": "event-3",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      }
+    ],
+    "attempts": [
+      {
+        "deliveryId": 1,
+        "attempt": 1,
+        "outcome": "HTTP_ERROR",
+        "httpStatus": 500,
+        "startedAt": "2026-12-05T07:53:50.942900Z",
+        "finishedAt": "2026-12-05T07:53:50.946028Z"
+      },
+      {
+        "deliveryId": 1,
+        "attempt": 2,
+        "outcome": "SUCCESS",
+        "httpStatus": 200,
+        "startedAt": "2026-12-05T07:53:56.052472Z",
+        "finishedAt": "2026-12-05T07:53:56.055829Z"
+      },
+      {
+        "deliveryId": 2,
+        "attempt": 1,
+        "outcome": "SUCCESS",
+        "httpStatus": 200,
+        "startedAt": "2026-12-05T07:53:51.954525Z",
+        "finishedAt": "2026-12-05T07:53:51.996625Z"
+      },
+      {
+        "deliveryId": 3,
+        "attempt": 1,
+        "outcome": "SUCCESS",
+        "httpStatus": 200,
+        "startedAt": "2026-12-05T07:53:55.039339Z",
+        "finishedAt": "2026-12-05T07:53:55.042212Z"
+      },
+      {
+        "deliveryId": 4,
+        "attempt": 1,
+        "outcome": "SUCCESS",
+        "httpStatus": 200,
+        "startedAt": "2026-12-05T07:53:53.009447Z",
+        "finishedAt": "2026-12-05T07:53:53.013156Z"
+      },
+      {
+        "deliveryId": 5,
+        "attempt": 1,
+        "outcome": "SUCCESS",
+        "httpStatus": 200,
+        "startedAt": "2026-12-05T07:53:54.025981Z",
+        "finishedAt": "2026-12-05T07:53:54.029363Z"
+      }
+    ]
+  },
+  {
+    "phase": "first-failure",
+    "observedAt": "2026-12-05T07:54:06.957432Z",
+    "endpoints": [
+      {
+        "id": 1,
+        "active": true
+      },
+      {
+        "id": 2,
+        "active": true
+      }
+    ],
+    "scenario": "isolated-500-500-200",
+    "received": [
+      {
+        "deliveryId": "1",
+        "query": "mode=success",
+        "httpStatus": 200,
+        "arrivedAt": "2026-12-05T07:54:06.919092Z",
+        "respondedAt": "2026-12-05T07:54:06.919112Z"
+      },
+      {
+        "deliveryId": "2",
+        "query": "mode=failure",
+        "httpStatus": 500,
+        "arrivedAt": "2026-12-05T07:54:06.925495Z",
+        "respondedAt": "2026-12-05T07:54:06.925513Z"
+      }
+    ],
+    "policy": [
+      {
+        "attempt": 1,
+        "finishedAt": "2026-12-05T07:54:06.925968Z",
+        "state": "RETRY_WAIT",
+        "delayMs": 4105
+      }
+    ],
+    "jobs": [
+      {
+        "id": 1,
+        "endpointId": 1,
+        "eventId": "independent",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 2,
+        "endpointId": 2,
+        "eventId": "independent",
+        "state": "RETRY_WAIT",
+        "attempts": 1,
+        "nextAttemptAt": "2026-12-05T07:54:11.031632Z"
+      }
+    ],
+    "attempts": [
+      {
+        "deliveryId": 1,
+        "attempt": 1,
+        "outcome": "SUCCESS",
+        "httpStatus": 200,
+        "startedAt": "2026-12-05T07:54:06.916931Z",
+        "finishedAt": "2026-12-05T07:54:06.920597Z"
+      },
+      {
+        "deliveryId": 2,
+        "attempt": 1,
+        "outcome": "HTTP_ERROR",
+        "httpStatus": 500,
+        "startedAt": "2026-12-05T07:54:06.923482Z",
+        "finishedAt": "2026-12-05T07:54:06.925968Z"
+      }
+    ]
+  },
+  {
+    "phase": "second-failure",
+    "observedAt": "2026-12-05T07:54:11.999768Z",
+    "endpoints": [
+      {
+        "id": 1,
+        "active": true
+      },
+      {
+        "id": 2,
+        "active": true
+      }
+    ],
+    "scenario": "isolated-500-500-200",
+    "received": [
+      {
+        "deliveryId": "1",
+        "query": "mode=success",
+        "httpStatus": 200,
+        "arrivedAt": "2026-12-05T07:54:06.919092Z",
+        "respondedAt": "2026-12-05T07:54:06.919112Z"
+      },
+      {
+        "deliveryId": "2",
+        "query": "mode=failure",
+        "httpStatus": 500,
+        "arrivedAt": "2026-12-05T07:54:06.925495Z",
+        "respondedAt": "2026-12-05T07:54:06.925513Z"
+      },
+      {
+        "deliveryId": "2",
+        "query": "mode=failure",
+        "httpStatus": 500,
+        "arrivedAt": "2026-12-05T07:54:11.962703Z",
+        "respondedAt": "2026-12-05T07:54:11.962731Z"
+      }
+    ],
+    "policy": [
+      {
+        "attempt": 1,
+        "finishedAt": "2026-12-05T07:54:06.925968Z",
+        "state": "RETRY_WAIT",
+        "delayMs": 4105
+      },
+      {
+        "attempt": 2,
+        "finishedAt": "2026-12-05T07:54:11.964162Z",
+        "state": "RETRY_WAIT",
+        "delayMs": 10135
+      }
+    ],
+    "jobs": [
+      {
+        "id": 1,
+        "endpointId": 1,
+        "eventId": "independent",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 2,
+        "endpointId": 2,
+        "eventId": "independent",
+        "state": "RETRY_WAIT",
+        "attempts": 2,
+        "nextAttemptAt": "2026-12-05T07:54:22.100464Z"
+      }
+    ],
+    "attempts": [
+      {
+        "deliveryId": 1,
+        "attempt": 1,
+        "outcome": "SUCCESS",
+        "httpStatus": 200,
+        "startedAt": "2026-12-05T07:54:06.916931Z",
+        "finishedAt": "2026-12-05T07:54:06.920597Z"
+      },
+      {
+        "deliveryId": 2,
+        "attempt": 1,
+        "outcome": "HTTP_ERROR",
+        "httpStatus": 500,
+        "startedAt": "2026-12-05T07:54:06.923482Z",
+        "finishedAt": "2026-12-05T07:54:06.925968Z"
+      },
+      {
+        "deliveryId": 2,
+        "attempt": 2,
+        "outcome": "HTTP_ERROR",
+        "httpStatus": 500,
+        "startedAt": "2026-12-05T07:54:11.959740Z",
+        "finishedAt": "2026-12-05T07:54:11.964162Z"
+      }
+    ]
+  },
+  {
+    "phase": "final",
+    "observedAt": "2026-12-05T07:54:23.062527Z",
+    "endpoints": [
+      {
+        "id": 1,
+        "active": true
+      },
+      {
+        "id": 2,
+        "active": true
+      }
+    ],
+    "scenario": "isolated-500-500-200",
+    "received": [
+      {
+        "deliveryId": "1",
+        "query": "mode=success",
+        "httpStatus": 200,
+        "arrivedAt": "2026-12-05T07:54:06.919092Z",
+        "respondedAt": "2026-12-05T07:54:06.919112Z"
+      },
+      {
+        "deliveryId": "2",
+        "query": "mode=failure",
+        "httpStatus": 500,
+        "arrivedAt": "2026-12-05T07:54:06.925495Z",
+        "respondedAt": "2026-12-05T07:54:06.925513Z"
+      },
+      {
+        "deliveryId": "2",
+        "query": "mode=failure",
+        "httpStatus": 500,
+        "arrivedAt": "2026-12-05T07:54:11.962703Z",
+        "respondedAt": "2026-12-05T07:54:11.962731Z"
+      },
+      {
+        "deliveryId": "2",
+        "query": "mode=failure",
+        "httpStatus": 200,
+        "arrivedAt": "2026-12-05T07:54:23.051008Z",
+        "respondedAt": "2026-12-05T07:54:23.051028Z"
+      }
+    ],
+    "policy": [
+      {
+        "attempt": 1,
+        "finishedAt": "2026-12-05T07:54:06.925968Z",
+        "state": "RETRY_WAIT",
+        "delayMs": 4105
+      },
+      {
+        "attempt": 2,
+        "finishedAt": "2026-12-05T07:54:11.964162Z",
+        "state": "RETRY_WAIT",
+        "delayMs": 10135
+      }
+    ],
+    "jobs": [
+      {
+        "id": 1,
+        "endpointId": 1,
+        "eventId": "independent",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 2,
+        "endpointId": 2,
+        "eventId": "independent",
+        "state": "SUCCEEDED",
+        "attempts": 3,
+        "nextAttemptAt": null
+      }
+    ],
+    "attempts": [
+      {
+        "deliveryId": 1,
+        "attempt": 1,
+        "outcome": "SUCCESS",
+        "httpStatus": 200,
+        "startedAt": "2026-12-05T07:54:06.916931Z",
+        "finishedAt": "2026-12-05T07:54:06.920597Z"
+      },
+      {
+        "deliveryId": 2,
+        "attempt": 1,
+        "outcome": "HTTP_ERROR",
+        "httpStatus": 500,
+        "startedAt": "2026-12-05T07:54:06.923482Z",
+        "finishedAt": "2026-12-05T07:54:06.925968Z"
+      },
+      {
+        "deliveryId": 2,
+        "attempt": 2,
+        "outcome": "HTTP_ERROR",
+        "httpStatus": 500,
+        "startedAt": "2026-12-05T07:54:11.959740Z",
+        "finishedAt": "2026-12-05T07:54:11.964162Z"
+      },
+      {
+        "deliveryId": 2,
+        "attempt": 3,
+        "outcome": "SUCCESS",
+        "httpStatus": 200,
+        "startedAt": "2026-12-05T07:54:23.048836Z",
+        "finishedAt": "2026-12-05T07:54:23.052522Z"
+      }
+    ]
+  }
+]

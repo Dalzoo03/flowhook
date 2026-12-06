@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.deliveries.DeliverySearchIndexTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:33:29.567Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="0.973">
+  <properties/>
+  <testcase name="indexesSparseEndpointSearchWithoutChangingResults()" classname="dev.flowhook.deliveries.DeliverySearchIndexTest" time="0.3"/>
+  <system-out><![CDATA[2026-12-05T16:33:29.567+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Creating container for image: postgres:17-bookworm
+2026-12-05T16:33:29.609+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm is starting: 56abf63f329fddf72eaaed659bb8608b15b879d17a6d63c553708b954dc50166
+2026-12-05T16:33:30.238+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container postgres:17-bookworm started in PT0.671055S
+2026-12-05T16:33:30.239+09:00  INFO 61979 --- [flowhook] [    Test worker] tc.postgres:17-bookworm                  : Container is started (JDBC URL: jdbc:postgresql://localhost:53098/test?loggerLevel=OFF)
+2026-12-05T16:33:30.254+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53098/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:33:30.281+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-05T16:33:30.282+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.002s)
+2026-12-05T16:33:30.285+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-05T16:33:30.305+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-05T16:33:30.307+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create endpoints"
+2026-12-05T16:33:30.314+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create events and deliveries"
+2026-12-05T16:33:30.321+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create delivery attempts"
+2026-12-05T16:33:30.327+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - reserve delivery retries"
+2026-12-05T16:33:30.333+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add delivery leases"
+2026-12-05T16:33:30.338+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - users projects and api keys"
+2026-12-05T16:33:30.340+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:33:30.342+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:33:30.349+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - delivery replays"
+2026-12-05T16:33:30.354+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema "public", now at version v7 (execution time 00:00.024s)
+2026-12-05T16:33:30.489+09:00  INFO 61979 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53098/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:33:30.496+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.002s)
+2026-12-05T16:33:30.504+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 7
+2026-12-05T16:33:30.505+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - index deliveries by endpoint"
+2026-12-05T16:33:30.514+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - endpoint signing keys"
+2026-12-05T16:33:30.522+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - signing key failure outcome"
+2026-12-05T16:33:30.527+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - endpoint signing configuration"
+2026-12-05T16:33:30.533+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - prepared endpoint signing keys"
+2026-12-05T16:33:30.536+09:00  INFO 61979 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v12 (execution time 00:00.013s)
+Endpoint search BEFORE:
+Limit  (cost=0.72..316.74 rows=21 width=214) (actual time=0.012..0.161 rows=21 loops=1)
+  Buffers: shared hit=153
+  ->  Nested Loop Left Join  (cost=0.72..1505.57 rows=100 width=214) (actual time=0.011..0.160 rows=21 loops=1)
+        Buffers: shared hit=153
+        ->  Nested Loop  (cost=0.57..887.07 rows=100 width=138) (actual time=0.010..0.151 rows=21 loops=1)
+              Buffers: shared hit=111
+              ->  Nested Loop  (cost=0.57..884.79 rows=100 width=125) (actual time=0.006..0.143 rows=21 loops=1)
+                    Buffers: shared hit=110
+                    ->  Index Scan Backward using deliveries_pkey on deliveries d  (cost=0.29..462.29 rows=100 width=117) (actual time=0.004..0.113 rows=21 loops=1)
+                          Filter: (endpoint_id = 2)
+                          Rows Removed by Filter: 1980
+                          Buffers: shared hit=47
+                    ->  Index Scan using events_pkey on events e  (cost=0.29..4.23 rows=1 width=16) (actual time=0.001..0.001 rows=1 loops=21)
+                          Index Cond: (id = d.event_id)
+                          Filter: (project_id = 1)
+                          Buffers: shared hit=63
+              ->  Materialize  (cost=0.00..1.03 rows=1 width=37) (actual time=0.000..0.000 rows=1 loops=21)
+                    Buffers: shared hit=1
+                    ->  Seq Scan on endpoints ep  (cost=0.00..1.03 rows=1 width=37) (actual time=0.003..0.003 rows=1 loops=1)
+                          Filter: ((id = 2) AND (project_id = 1))
+                          Rows Removed by Filter: 1
+                          Buffers: shared hit=1
+        ->  Limit  (cost=0.15..6.17 rows=1 width=80) (actual time=0.000..0.000 rows=0 loops=21)
+              Buffers: shared hit=42
+              ->  Index Scan Backward using delivery_attempts_delivery_number_unique on delivery_attempts  (cost=0.15..12.18 rows=2 width=80) (actual time=0.000..0.000 rows=0 loops=21)
+                    Index Cond: (delivery_id = d.id)
+                    Buffers: shared hit=42
+Planning:
+  Buffers: shared hit=266 read=1
+Planning Time: 0.289 ms
+Execution Time: 0.178 ms
+AFTER:
+Limit  (cost=0.72..251.19 rows=21 width=230) (actual time=0.032..0.093 rows=21 loops=1)
+  Buffers: shared hit=130 read=3
+  ->  Nested Loop Left Join  (cost=0.72..1193.46 rows=100 width=230) (actual time=0.032..0.092 rows=21 loops=1)
+        Buffers: shared hit=130 read=3
+        ->  Nested Loop  (cost=0.57..574.96 rows=100 width=154) (actual time=0.030..0.083 rows=21 loops=1)
+              Buffers: shared hit=88 read=3
+              ->  Nested Loop  (cost=0.57..572.68 rows=100 width=141) (actual time=0.026..0.074 rows=21 loops=1)
+                    Buffers: shared hit=87 read=3
+                    ->  Index Scan using idx_deliveries_endpoint_id on deliveries d  (cost=0.29..150.18 rows=100 width=133) (actual time=0.024..0.042 rows=21 loops=1)
+                          Index Cond: (endpoint_id = 2)
+                          Buffers: shared hit=24 read=3
+                    ->  Index Scan using events_pkey on events e  (cost=0.29..4.23 rows=1 width=16) (actual time=0.001..0.001 rows=1 loops=21)
+                          Index Cond: (id = d.event_id)
+                          Filter: (project_id = 1)
+                          Buffers: shared hit=63
+              ->  Materialize  (cost=0.00..1.03 rows=1 width=37) (actual time=0.000..0.000 rows=1 loops=21)
+                    Buffers: shared hit=1
+                    ->  Seq Scan on endpoints ep  (cost=0.00..1.03 rows=1 width=37) (actual time=0.002..0.002 rows=1 loops=1)
+                          Filter: ((id = 2) AND (project_id = 1))
+                          Rows Removed by Filter: 1
+                          Buffers: shared hit=1
+        ->  Limit  (cost=0.15..6.17 rows=1 width=80) (actual time=0.000..0.000 rows=0 loops=21)
+              Buffers: shared hit=42
+              ->  Index Scan Backward using delivery_attempts_delivery_number_unique on delivery_attempts  (cost=0.15..12.18 rows=2 width=80) (actual time=0.000..0.000 rows=0 loops=21)
+                    Index Cond: (delivery_id = d.id)
+                    Buffers: shared hit=42
+Planning:
+  Buffers: shared hit=63
+Planning Time: 0.199 ms
+Execution Time: 0.108 ms
+
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -30,6 +30,7 @@ services:
       SPRING_PROFILES_ACTIVE: demo
       FLOWHOOK_ADMIN_PASSWORD: ${FLOWHOOK_ADMIN_PASSWORD:-}
       FLOWHOOK_ADMIN_PASSWORD_FILE: /app/.local/admin-password
+      FLOWHOOK_PROTECTION_KEY_DIRECTORY: /app/protection
       FLOWHOOK_SIGNING_KEY_FILE: /app/.local/webhook-signing.key
       SERVER_ADDRESS: 0.0.0.0
       SERVER_PORT: 8080
@@ -38,6 +39,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     volumes:
       - signing-data:/app/.local
+      - protection-data:/app/protection:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -55,9 +57,11 @@ services:
       RECEIVER_DB_URL: jdbc:postgresql://postgres:5432/flowhook
       RECEIVER_DB_USER: flowhook
       RECEIVER_DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      RECEIVER_SIGNING_KEY_DIRECTORY: /app/receiver-keys
       FLOWHOOK_SIGNING_KEY_FILE: /app/.local/webhook-signing.key
     volumes:
       - signing-data:/app/.local
+      - receiver-key-data:/app/receiver-keys:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -65,3 +69,5 @@ services:
 volumes:
   signing-data:
   postgres-data:
+  protection-data:
+  receiver-key-data:

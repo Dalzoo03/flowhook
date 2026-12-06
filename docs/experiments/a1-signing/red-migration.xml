@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.signing.SigningKeyMigrationTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-03T06:46:11.385Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="3.422">
+  <properties/>
+  <testcase name="preservesLegacyDataAndEnforcesKeyOwnershipAndStorage()" classname="dev.flowhook.signing.SigningKeyMigrationTest" time="0.4">
+    <failure message="org.postgresql.util.PSQLException: ERROR: column ep.current_signing_key_id does not exist&#10;  위치: 18" type="org.postgresql.util.PSQLException">org.postgresql.util.PSQLException: ERROR: column ep.current_signing_key_id does not exist
+  위치: 18
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.executeQuery(PgStatement.java:282)
+	at dev.flowhook.signing.SigningKeyMigrationTest.preservesLegacyDataAndEnforcesKeyOwnershipAndStorage(SigningKeyMigrationTest.java:25)
+</failure>
+  </testcase>
+  <system-out><![CDATA[15:46:11.414 [Test worker] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+15:46:11.416 [Test worker] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+15:46:11.420 [Test worker] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+15:46:11.516 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+15:46:13.196 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+15:46:13.197 [Test worker] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+15:46:13.205 [Test worker] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Docker Desktop
+  Total Memory: 7836 MB
+  Labels: 
+    com.docker.desktop.address=unix:///Users/dalzoo/Library/Containers/com.docker.docker/Data/docker-cli.sock
+15:46:13.294 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+15:46:13.457 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: b300b8168c79fd66cc311b2e7d6bc01fd2d950bec1fcac7ca46d7969f4ffbf87
+15:46:13.630 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.336415S
+15:46:13.633 [Test worker] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+15:46:13.633 [Test worker] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+15:46:13.633 [Test worker] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+15:46:13.633 [Test worker] INFO tc.postgres:17-bookworm -- Creating container for image: postgres:17-bookworm
+15:46:13.677 [Test worker] INFO tc.postgres:17-bookworm -- Container postgres:17-bookworm is starting: 32621f7e60a535484b6f2fc2b35ac841311ac86417480f0089966b92c4158f5e
+15:46:14.401 [Test worker] INFO tc.postgres:17-bookworm -- Container postgres:17-bookworm started in PT0.76786S
+15:46:14.402 [Test worker] INFO tc.postgres:17-bookworm -- Container is started (JDBC URL: jdbc:postgresql://localhost:56898/test?loggerLevel=OFF)
+15:46:14.611 [Test worker] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://localhost:56898/test?loggerLevel=OFF (PostgreSQL 17.12)
+15:46:14.647 [Test worker] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+15:46:14.649 [Test worker] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 8 migrations (execution time 00:00.014s)
+15:46:14.659 [Test worker] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+15:46:14.689 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+15:46:14.693 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - create endpoints"
+15:46:14.705 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - create events and deliveries"
+15:46:14.714 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - create delivery attempts"
+15:46:14.722 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "4 - reserve delivery retries"
+15:46:14.731 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "5 - add delivery leases"
+15:46:14.738 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "6 - users projects and api keys"
+15:46:14.741 [Test worker] INFO org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor -- +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+15:46:14.743 [Test worker] INFO org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor -- +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+15:46:14.752 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "7 - delivery replays"
+15:46:14.759 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "8 - index deliveries by endpoint"
+15:46:14.764 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 8 migrations to schema "public", now at version v8 (execution time 00:00.029s)
+15:46:14.783 [Test worker] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://localhost:56898/test?loggerLevel=OFF (PostgreSQL 17.12)
+15:46:14.791 [Test worker] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 8 migrations (execution time 00:00.003s)
+15:46:14.799 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 8
+15:46:14.799 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Schema "public" is up to date. No migration necessary.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,229 @@
+{
+  "recordedAt": "2026-12-05T01:38:04.455950+00:00",
+  "command": "./scripts/backend.sh test receiverCheck assemble",
+  "suites": [
+    {
+      "name": "dev.flowhook.signing.WebhookSignatureTest",
+      "tests": "20",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:45:16.186Z",
+      "time": "0.016"
+    },
+    {
+      "name": "dev.flowhook.deliveries.DeliveryWorkerTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:44:38.047Z",
+      "time": "28.351"
+    },
+    {
+      "name": "dev.flowhook.endpoints.EndpointSigningKeyApiTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:43:54.186Z",
+      "time": "4.786"
+    },
+    {
+      "name": "dev.flowhook.deliveries.DeliveryWorkerConfigurationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:44:38.025Z",
+      "time": "0.022"
+    },
+    {
+      "name": "dev.flowhook.events.EventApiTest",
+      "tests": "33",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:45:08.072Z",
+      "time": "1.612"
+    },
+    {
+      "name": "dev.flowhook.migrations.FlywayMigrationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:45:09.893Z",
+      "time": "3.962"
+    },
+    {
+      "name": "dev.flowhook.deliveries.DeliveryReplayMigrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:44:35.972Z",
+      "time": "0.795"
+    },
+    {
+      "name": "dev.flowhook.observability.DeliveryMetricsTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:45:13.855Z",
+      "time": "1.093"
+    },
+    {
+      "name": "dev.flowhook.deliveries.DeliveryManagementTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:44:34.609Z",
+      "time": "1.167"
+    },
+    {
+      "name": "dev.flowhook.signing.LocalWebhookKeyTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:45:15.157Z",
+      "time": "0.096"
+    },
+    {
+      "name": "dev.flowhook.endpoints.EndpointApiTest",
+      "tests": "17",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:45:06.625Z",
+      "time": "1.245"
+    },
+    {
+      "name": "dev.flowhook.deliveries.RetryPolicyTest",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:45:06.611Z",
+      "time": "0.013"
+    },
+    {
+      "name": "dev.flowhook.deliveries.DeliverySearchIndexTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:44:36.952Z",
+      "time": "0.878"
+    },
+    {
+      "name": "ReceiverIdempotencyTest",
+      "tests": "19",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:44:13.952Z",
+      "time": "1.601"
+    },
+    {
+      "name": "dev.flowhook.signing.SigningKeyCipherTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:45:15.253Z",
+      "time": "0.002"
+    },
+    {
+      "name": "FlowHookReceiverIntegrationTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:43:59.200Z",
+      "time": "14.523"
+    },
+    {
+      "name": "dev.flowhook.deliveries.DeliveryApiTest",
+      "tests": "34",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:44:17.499Z",
+      "time": "16.873"
+    },
+    {
+      "name": "dev.flowhook.signing.SigningKeyMigrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:45:15.255Z",
+      "time": "0.743"
+    },
+    {
+      "name": "dev.flowhook.auth.AuthApiTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-05T01:44:15.760Z",
+      "time": "1.55"
+    }
+  ],
+  "totals": {
+    "tests": 188,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scope": "fresh full JUnit, actual loopback receiverCheck, rebuilt assemble; includes final B1 schema/UI and alias constraint",
+  "beforeAliasConstraint": {
+    "totals": {
+      "tests": 187,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "original": "full-suite.txt",
+    "xml": "full-xml/"
+  },
+  "updatedAt": "2026-12-05T01:47:27.769040+00:00",
+  "finalOriginal": "final-suite.txt",
+  "uiRegression": {
+    "command": "node --test scripts/tests/console-secrets.test.mjs",
+    "tests": 10,
+    "failures": 0,
+    "redFailures": 8,
+    "original": "green-ui-race-final.txt",
+    "red": "red-ui-race.txt",
+    "scope": "real console function sources executed in isolated VM with delayed issuance Promise; no full browser DOM"
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:64186",
+    "conditions": "new temporary app and Docker PostgreSQL with synthetic credentials/protection key; no user secrets read; browser fetch response delay used",
+    "original": "browser-result.txt",
+    "dbObservation": "browser-db-observed.txt",
+    "artifactWrittenAt": "2026-12-05T01:44:15.462822+00:00",
+    "checks": [
+      "initial inactive and first-only key/id display",
+      "closing clears secret DOM, edit only ID",
+      "explicit activation persists after reload",
+      "late create response after closing does not reopen secret modal"
+    ],
+    "limits": "UI performed before alias-only schema addition; Node regression independently covers logout/project change/new modal"
+  },
+  "cleanup": {
+    "syntheticContainerAbsent": true,
+    "temporaryAppFilesRemoved": true,
+    "browserTestTabClosed": true
+  },
+  "staticChecks": [
+    "actionlint",
+    "node --check",
+    "git diff --check"
+  ]
+}

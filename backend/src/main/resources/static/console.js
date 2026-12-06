@@ -79,6 +79,10 @@ function openModal(title) {
   return modalContent;
 }
 modal.addEventListener("close", () => { modalVersion++; modalContent.replaceChildren(); });
+function modalScope() {
+  const version = modalVersion, project = state.project, user = state.user;
+  return () => modal.open && version === modalVersion && String(project) === String(state.project) && user === state.user;
+}
 function editForm(title, fields, submitLabel, save) {
   const root = openModal(title), form = el("form", null, "stack");
   fields(form);
@@ -167,6 +171,7 @@ function endpointForm(endpoint) {
     field(form, "url", "수신 URL", endpoint?.url, "url");
     field(form, "eventType", "이벤트 유형", endpoint?.eventType).placeholder = "order.created";
     if (endpoint) {
+      if (endpoint.signingKeyId) form.append(el("p", `서명키 ID: ${endpoint.signingKeyId}. 수신 서버에 등록을 마친 뒤 활성화하세요.`, "help"));
       const label = el("label", "전달 상태"), select = el("select"); select.name = "active";
       for (const [value, name] of [["true","활성"],["false","비활성"]]) { const option = el("option", name); option.value = value; select.append(option); }
       select.value = String(endpoint.active); label.append(select); form.append(label);
@@ -174,14 +179,25 @@ function endpointForm(endpoint) {
     }
   }, endpoint ? "변경 저장" : "대상 등록", async values => {
     if (endpoint) values.active = values.active === "true";
-    await api(endpoint ? `${path}/${endpoint.id}` : path, {method:endpoint ? "PATCH" : "POST", body:values});
-    modal.close(); await render(); notify("전달 대상을 저장했습니다.");
+    const current = modalScope(), user = state.user, project = state.project;
+    const result = await api(endpoint ? `${path}/${endpoint.id}` : path, {method:endpoint ? "PATCH" : "POST", body:values});
+    if (!current()) { if (user === state.user && String(project) === String(state.project)) await render(); return; }
+    if (result.signingKey) {
+      const root = openModal("전달 대상 서명키가 발급되었습니다");
+      root.append(el("p", "키 원문은 지금 한 번만 표시됩니다. 수신 서버에 키 ID와 키를 등록한 뒤 대상 수정에서 활성화하세요. 닫은 뒤에는 원문을 다시 조회할 수 없습니다.", "warning"));
+      details(root, [["서명키 ID", result.signingKeyId],["대상 상태", "비활성 · 수신 서버 등록 후 활성화"]]);
+      root.append(el("pre", result.signingKey, "key"));
+      root.append(button("서명키 복사", async () => { await navigator.clipboard.writeText(result.signingKey); notify("서명키를 복사했습니다. 안전한 곳에 보관하세요."); }), button("보관했습니다 · 닫기", () => modal.close(), "primary"));
+      await render();
+    } else { modal.close(); await render(); notify("전달 대상을 저장했습니다."); }
   });
 }
 function keyForm() {
   const path = projectPath("/api-keys");
   editForm("API 키 발급", form => { field(form, "name", "키 이름").placeholder = "주문 서비스"; }, "키 발급", async values => {
+    const current = modalScope(), user = state.user, project = state.project;
     const result = await api(path, {method:"POST", body:values});
+    if (!current()) { if (user === state.user && String(project) === String(state.project)) await render(); return; }
     const root = openModal("API 키가 발급되었습니다");
     root.append(el("p", "이 키는 지금 한 번만 표시됩니다. 안전한 곳에 보관한 뒤 닫으세요.", "warning"));
     root.append(el("pre", result.key, "key"));

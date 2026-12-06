@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="FlowHookReceiverIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T01:12:20.534Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="17.767">
+  <properties/>
+  <testcase name="timeoutThenAutomaticRetryReceivesTwiceButAppliesBusinessOnce()" classname="FlowHookReceiverIntegrationTest" time="12.019"/>
+  <system-out><![CDATA[10:12:20.727 [Test worker] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+10:12:20.730 [Test worker] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+10:12:20.735 [Test worker] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+10:12:20.896 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+10:12:21.166 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+10:12:21.167 [Test worker] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+10:12:21.185 [Test worker] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Docker Desktop
+  Total Memory: 7836 MB
+  Labels: 
+    com.docker.desktop.address=unix:///Users/dalzoo/Library/Containers/com.docker.docker/Data/docker-cli.sock
+10:12:21.314 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+10:12:21.521 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: df27f8c4ec19b003dec22fdfd31e0f08364c480dac9c20e4de57e74d1e8b737b
+10:12:21.979 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.665461S
+10:12:21.985 [Test worker] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+10:12:21.985 [Test worker] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+10:12:21.985 [Test worker] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+10:12:21.985 [Test worker] INFO tc.postgres:17-bookworm -- Creating container for image: postgres:17-bookworm
+10:12:22.021 [Test worker] INFO tc.postgres:17-bookworm -- Container postgres:17-bookworm is starting: 9ef8877738f98fd35c1e3b1e23d0b0e2f9c8ca54d526b48abde6dfab838abc1c
+10:12:22.918 [Test worker] INFO tc.postgres:17-bookworm -- Container postgres:17-bookworm started in PT0.932209S
+10:12:22.918 [Test worker] INFO tc.postgres:17-bookworm -- Container is started (JDBC URL: jdbc:postgresql://localhost:60168/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-05T10:12:23.374+09:00  INFO 37548 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:60168/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T10:12:23.409+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.database.base.Schema   : Creating schema "demo_receiver" ...
+2026-12-05T10:12:23.416+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "demo_receiver"."flyway_schema_history" ...
+2026-12-05T10:12:23.466+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "demo_receiver": null
+2026-12-05T10:12:23.470+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "demo_receiver" to version "1 - receiver inbox and business effects"
+2026-12-05T10:12:23.479+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "demo_receiver", now at version v1 (execution time 00:00.004s)
+2026-12-05T10:12:23.489+09:00  INFO 37548 --- [flowhook] [    Test worker] FlowHookReceiverIntegrationTest          : Starting FlowHookReceiverIntegrationTest using Java 21.0.10 with PID 37548 (started by dalzoo in /Users/dalzoo/Desktop/flowhook/backend)
+2026-12-05T10:12:23.489+09:00  INFO 37548 --- [flowhook] [    Test worker] FlowHookReceiverIntegrationTest          : The following 1 profile is active: "local"
+2026-12-05T10:12:23.911+09:00  INFO 37548 --- [flowhook] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T10:12:23.948+09:00  INFO 37548 --- [flowhook] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 34 ms. Found 4 JPA repository interfaces.
+2026-12-05T10:12:24.129+09:00  INFO 37548 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T10:12:24.145+09:00  INFO 37548 --- [flowhook] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@30cb489a
+2026-12-05T10:12:24.145+09:00  INFO 37548 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T10:12:24.153+09:00  INFO 37548 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:60168/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T10:12:24.169+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-05T10:12:24.170+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.008s)
+2026-12-05T10:12:24.179+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-05T10:12:24.192+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-05T10:12:24.194+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create endpoints"
+2026-12-05T10:12:24.203+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create events and deliveries"
+2026-12-05T10:12:24.213+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create delivery attempts"
+2026-12-05T10:12:24.223+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - reserve delivery retries"
+2026-12-05T10:12:24.239+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add delivery leases"
+2026-12-05T10:12:24.254+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - users projects and api keys"
+2026-12-05T10:12:24.260+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T10:12:24.264+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T10:12:24.280+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - delivery replays"
+2026-12-05T10:12:24.293+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - index deliveries by endpoint"
+2026-12-05T10:12:24.301+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - endpoint signing keys"
+2026-12-05T10:12:24.314+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - signing key failure outcome"
+2026-12-05T10:12:24.325+09:00  INFO 37548 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "public", now at version v10 (execution time 00:00.062s)
+2026-12-05T10:12:24.371+09:00  INFO 37548 --- [flowhook] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-05T10:12:24.395+09:00  INFO 37548 --- [flowhook] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-05T10:12:24.606+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T10:12:24.660+09:00  INFO 37548 --- [flowhook] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:60168/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-05T10:12:25.012+09:00  INFO 37548 --- [flowhook] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T10:12:25.045+09:00  INFO 37548 --- [flowhook] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T10:12:25.084+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-05T10:12:25.729+09:00  INFO 37548 --- [flowhook] [    Test worker] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-12-05T10:12:25.862+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-05T10:12:26.083+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-05T10:12:26.083+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-05T10:12:26.088+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-05T10:12:26.091+09:00  INFO 37548 --- [flowhook] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 8 ms
+2026-12-05T10:12:26.154+09:00  INFO 37548 --- [flowhook] [    Test worker] FlowHookReceiverIntegrationTest          : Started FlowHookReceiverIntegrationTest in 3.216 seconds (process running for 6.425)
+2026-12-05T10:12:26.278+09:00  WARN 37548 --- [flowhook] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-05T10:12:26.278+09:00  WARN 37548 --- [flowhook] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-05T10:12:38.307+09:00  INFO 37548 --- [flowhook] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T10:12:38.309+09:00  INFO 37548 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-05T10:12:38.309+09:00  INFO 37548 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/dalzoo/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.18.11/82212e5b3633e7a65fca8bec525762cfb6c9bae4/byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

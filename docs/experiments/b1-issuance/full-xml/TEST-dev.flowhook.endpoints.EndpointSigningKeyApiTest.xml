@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.endpoints.EndpointSigningKeyApiTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T01:35:33.516Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="4.477">
+  <properties/>
+  <testcase name="ownershipAndCsrfStillGuardIssuance()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.077"/>
+  <testcase name="issuesOnceEncryptsPerEndpointAndNeverListsRawKey()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.169"/>
+  <testcase name="nonceCollisionsRetryWithoutAbortingTransaction()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.025"/>
+  <testcase name="repeatedNonceCollisionRollsBackNewEndpoint()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.016"/>
+  <testcase name="badOrMissingProtectionRollsBackEndpointAndKey()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.038"/>
+  <testcase name="missingTransitionStateNeverFallsBackToLegacy()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.017"/>
+  <testcase name="inactiveExcludesEventsUntilExplicitActivation()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.06"/>
+  <system-out><![CDATA[10:35:33.563 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.flowhook.endpoints.EndpointSigningKeyApiTest]: EndpointSigningKeyApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:35:33.612 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.flowhook.FlowhookApplication for test class dev.flowhook.endpoints.EndpointSigningKeyApiTest
+10:35:33.634 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.flowhook.endpoints.EndpointSigningKeyApiTest]: EndpointSigningKeyApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:35:33.636 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.flowhook.FlowhookApplication for test class dev.flowhook.endpoints.EndpointSigningKeyApiTest
+10:35:33.650 [Test worker] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+10:35:33.651 [Test worker] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+10:35:33.654 [Test worker] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+10:35:33.731 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+10:35:33.866 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+10:35:33.866 [Test worker] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+10:35:33.879 [Test worker] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Docker Desktop
+  Total Memory: 7836 MB
+  Labels: 
+    com.docker.desktop.address=unix:///Users/dalzoo/Library/Containers/com.docker.docker/Data/docker-cli.sock
+10:35:33.959 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+10:35:34.044 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: e1fee465a6e486c80467bba2f1837b867506e4fb61f05daec0118d0c7559cf30
+10:35:34.183 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.223468S
+10:35:34.185 [Test worker] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+10:35:34.185 [Test worker] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+10:35:34.185 [Test worker] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+10:35:34.185 [Test worker] INFO tc.postgres:17-bookworm -- Creating container for image: postgres:17-bookworm
+10:35:34.208 [Test worker] INFO tc.postgres:17-bookworm -- Container postgres:17-bookworm is starting: 5a156c36056f5b8beb69f859d280f20ae84d608f5d9e394dfa8539905dc185fa
+10:35:34.804 [Test worker] INFO tc.postgres:17-bookworm -- Container postgres:17-bookworm started in PT0.618128S
+10:35:34.805 [Test worker] INFO tc.postgres:17-bookworm -- Container is started (JDBC URL: jdbc:postgresql://localhost:63590/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-05T10:35:34.948+09:00  INFO 46981 --- [flowhook] [    Test worker] d.f.endpoints.EndpointSigningKeyApiTest  : Starting EndpointSigningKeyApiTest using Java 21.0.10 with PID 46981 (started by dalzoo in /Users/dalzoo/Desktop/flowhook/backend)
+2026-12-05T10:35:34.948+09:00  INFO 46981 --- [flowhook] [    Test worker] d.f.endpoints.EndpointSigningKeyApiTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T10:35:35.206+09:00  INFO 46981 --- [flowhook] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T10:35:35.225+09:00  INFO 46981 --- [flowhook] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 15 ms. Found 4 JPA repository interfaces.
+2026-12-05T10:35:35.398+09:00  INFO 46981 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T10:35:35.457+09:00  INFO 46981 --- [flowhook] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5d24703e
+2026-12-05T10:35:35.458+09:00  INFO 46981 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T10:35:35.465+09:00  INFO 46981 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:63590/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T10:35:35.485+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-05T10:35:35.487+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.007s)
+2026-12-05T10:35:35.494+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-05T10:35:35.524+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-05T10:35:35.529+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create endpoints"
+2026-12-05T10:35:35.541+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create events and deliveries"
+2026-12-05T10:35:35.550+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create delivery attempts"
+2026-12-05T10:35:35.557+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - reserve delivery retries"
+2026-12-05T10:35:35.564+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add delivery leases"
+2026-12-05T10:35:35.572+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - users projects and api keys"
+2026-12-05T10:35:35.574+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T10:35:35.576+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T10:35:35.585+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - delivery replays"
+2026-12-05T10:35:35.591+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - index deliveries by endpoint"
+2026-12-05T10:35:35.596+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - endpoint signing keys"
+2026-12-05T10:35:35.603+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - signing key failure outcome"
+2026-12-05T10:35:35.608+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - endpoint signing configuration"
+2026-12-05T10:35:35.614+09:00  INFO 46981 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "public", now at version v11 (execution time 00:00.038s)
+2026-12-05T10:35:35.646+09:00  INFO 46981 --- [flowhook] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-05T10:35:35.664+09:00  INFO 46981 --- [flowhook] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-05T10:35:35.788+09:00  INFO 46981 --- [flowhook] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T10:35:35.819+09:00  INFO 46981 --- [flowhook] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:63590/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-05T10:35:36.108+09:00  INFO 46981 --- [flowhook] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T10:35:36.132+09:00  INFO 46981 --- [flowhook] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T10:35:36.161+09:00  INFO 46981 --- [flowhook] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-05T10:35:37.061+09:00  INFO 46981 --- [flowhook] [    Test worker] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-12-05T10:35:37.199+09:00  INFO 46981 --- [flowhook] [    Test worker] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-05T10:35:37.404+09:00  INFO 46981 --- [flowhook] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-05T10:35:37.404+09:00  INFO 46981 --- [flowhook] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-05T10:35:37.409+09:00  INFO 46981 --- [flowhook] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-05T10:35:37.412+09:00  INFO 46981 --- [flowhook] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 8 ms
+2026-12-05T10:35:37.465+09:00  INFO 46981 --- [flowhook] [    Test worker] d.f.endpoints.EndpointSigningKeyApiTest  : Started EndpointSigningKeyApiTest in 2.626 seconds (process running for 4.266)
+2026-12-05T10:35:37.582+09:00  WARN 46981 --- [flowhook] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-05T10:35:37.582+09:00  WARN 46981 --- [flowhook] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-05T10:35:37.999+09:00  INFO 46981 --- [flowhook] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T10:35:38.001+09:00  INFO 46981 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-05T10:35:38.002+09:00  INFO 46981 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/dalzoo/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.18.11/82212e5b3633e7a65fca8bec525762cfb6c9bae4/byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

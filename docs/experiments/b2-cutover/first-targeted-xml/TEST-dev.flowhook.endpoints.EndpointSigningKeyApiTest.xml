@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.endpoints.EndpointSigningKeyApiTest" tests="13" skipped="0" failures="1" errors="0" timestamp="2026-12-05T07:29:14.197Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="5.449">
+  <properties/>
+  <testcase name="ownershipAndCsrfStillGuardIssuance()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.09"/>
+  <testcase name="issuesOnceEncryptsPerEndpointAndNeverListsRawKey()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.202"/>
+  <testcase name="nonceCollisionsRetryWithoutAbortingTransaction()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.036"/>
+  <testcase name="repeatedNonceCollisionRollsBackNewEndpoint()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.023"/>
+  <testcase name="sameProtectionKeyCannotBeRegisteredUnderAnotherId()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.014"/>
+  <testcase name="legacyPreparationAndCutoverKeepOldDeliveriesAndActiveState()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.107"/>
+  <testcase name="settingsUpdateWaitsForCutoverAndCannotRestoreOldKey()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.054"/>
+  <testcase name="badOrMissingProtectionRollsBackEndpointAndKey()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.037"/>
+  <testcase name="changedUrlOrInvalidCandidateNeverSwitchesCurrentKey()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.046">
+    <failure message="java.lang.AssertionError: Status expected:&lt;409&gt; but was:&lt;503&gt;" type="java.lang.AssertionError">java.lang.AssertionError: Status expected:&lt;409&gt; but was:&lt;503&gt;
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at dev.flowhook.endpoints.EndpointSigningKeyApiTest.changedUrlOrInvalidCandidateNeverSwitchesCurrentKey(EndpointSigningKeyApiTest.java:206)
+</failure>
+  </testcase>
+  <testcase name="lostKeyCanBeRepreparedButStaleCandidateCannotActivate()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.055"/>
+  <testcase name="missingTransitionStateNeverFallsBackToLegacy()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.02"/>
+  <testcase name="inactiveExcludesEventsUntilExplicitActivation()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.042"/>
+  <testcase name="preparationAndActivationKeepOwnerCsrfAndModeGuards()" classname="dev.flowhook.endpoints.EndpointSigningKeyApiTest" time="0.059"/>
+  <system-out><![CDATA[16:29:14.255 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.flowhook.endpoints.EndpointSigningKeyApiTest]: EndpointSigningKeyApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:29:14.312 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.flowhook.FlowhookApplication for test class dev.flowhook.endpoints.EndpointSigningKeyApiTest
+16:29:14.339 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.flowhook.endpoints.EndpointSigningKeyApiTest]: EndpointSigningKeyApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:29:14.341 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.flowhook.FlowhookApplication for test class dev.flowhook.endpoints.EndpointSigningKeyApiTest
+16:29:14.358 [Test worker] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+16:29:14.359 [Test worker] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+16:29:14.363 [Test worker] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+16:29:14.453 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+16:29:14.619 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+16:29:14.619 [Test worker] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+16:29:14.631 [Test worker] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Docker Desktop
+  Total Memory: 7836 MB
+  Labels: 
+    com.docker.desktop.address=unix:///Users/dalzoo/Library/Containers/com.docker.docker/Data/docker-cli.sock
+16:29:14.717 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+16:29:14.841 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: 95e294968dc3392feec118aae1580dba132bd2017728559de0d3eb152ecb04a7
+16:29:14.981 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.26431S
+16:29:14.984 [Test worker] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+16:29:14.984 [Test worker] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+16:29:14.984 [Test worker] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+16:29:14.985 [Test worker] INFO tc.postgres:17-bookworm -- Creating container for image: postgres:17-bookworm
+16:29:15.015 [Test worker] INFO tc.postgres:17-bookworm -- Container postgres:17-bookworm is starting: cacb03607b3bdb2cad0a7af3a98fbd9a70399a3f39ca3b548300ed8dc238c713
+16:29:15.604 [Test worker] INFO tc.postgres:17-bookworm -- Container postgres:17-bookworm started in PT0.619975S
+16:29:15.606 [Test worker] INFO tc.postgres:17-bookworm -- Container is started (JDBC URL: jdbc:postgresql://localhost:51706/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-05T16:29:15.771+09:00  INFO 58623 --- [flowhook] [    Test worker] d.f.endpoints.EndpointSigningKeyApiTest  : Starting EndpointSigningKeyApiTest using Java 21.0.10 with PID 58623 (started by dalzoo in /Users/dalzoo/Desktop/flowhook/backend)
+2026-12-05T16:29:15.771+09:00  INFO 58623 --- [flowhook] [    Test worker] d.f.endpoints.EndpointSigningKeyApiTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T16:29:16.112+09:00  INFO 58623 --- [flowhook] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T16:29:16.136+09:00  INFO 58623 --- [flowhook] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 20 ms. Found 4 JPA repository interfaces.
+2026-12-05T16:29:16.344+09:00  INFO 58623 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T16:29:16.407+09:00  INFO 58623 --- [flowhook] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2f98fe6f
+2026-12-05T16:29:16.407+09:00  INFO 58623 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T16:29:16.416+09:00  INFO 58623 --- [flowhook] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:51706/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-05T16:29:16.443+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-05T16:29:16.445+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.009s)
+2026-12-05T16:29:16.454+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-05T16:29:16.488+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-05T16:29:16.492+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create endpoints"
+2026-12-05T16:29:16.505+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create events and deliveries"
+2026-12-05T16:29:16.514+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create delivery attempts"
+2026-12-05T16:29:16.521+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - reserve delivery retries"
+2026-12-05T16:29:16.528+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add delivery leases"
+2026-12-05T16:29:16.535+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - users projects and api keys"
+2026-12-05T16:29:16.537+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:29:16.539+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+2026-12-05T16:29:16.548+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - delivery replays"
+2026-12-05T16:29:16.555+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - index deliveries by endpoint"
+2026-12-05T16:29:16.560+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - endpoint signing keys"
+2026-12-05T16:29:16.567+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - signing key failure outcome"
+2026-12-05T16:29:16.573+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - endpoint signing configuration"
+2026-12-05T16:29:16.578+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - prepared endpoint signing keys"
+2026-12-05T16:29:16.584+09:00  INFO 58623 --- [flowhook] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 12 migrations to schema "public", now at version v12 (execution time 00:00.038s)
+2026-12-05T16:29:16.623+09:00  INFO 58623 --- [flowhook] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-05T16:29:16.657+09:00  INFO 58623 --- [flowhook] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-05T16:29:16.811+09:00  INFO 58623 --- [flowhook] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T16:29:16.865+09:00  INFO 58623 --- [flowhook] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:51706/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-05T16:29:17.249+09:00  INFO 58623 --- [flowhook] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T16:29:17.274+09:00  INFO 58623 --- [flowhook] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T16:29:17.307+09:00  INFO 58623 --- [flowhook] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-05T16:29:18.279+09:00  INFO 58623 --- [flowhook] [    Test worker] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-12-05T16:29:18.422+09:00  INFO 58623 --- [flowhook] [    Test worker] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-05T16:29:18.658+09:00  INFO 58623 --- [flowhook] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-05T16:29:18.658+09:00  INFO 58623 --- [flowhook] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-05T16:29:18.662+09:00  INFO 58623 --- [flowhook] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-05T16:29:18.666+09:00  INFO 58623 --- [flowhook] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 8 ms
+2026-12-05T16:29:18.723+09:00  INFO 58623 --- [flowhook] [    Test worker] d.f.endpoints.EndpointSigningKeyApiTest  : Started EndpointSigningKeyApiTest in 3.078 seconds (process running for 4.842)
+2026-12-05T16:29:18.845+09:00  WARN 58623 --- [flowhook] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-05T16:29:18.846+09:00  WARN 58623 --- [flowhook] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/projects/1/endpoints
+       Parameters = {_csrf=[8-FQlbRQhVzS71uBR0H6TWvackOzP4xxstPVqlDix3VrSdjJldY0pII0sj__2D62dmzOfw7qX3uBBu5ci7GwnWGA90JTfLuv]}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer fhk_TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", Content-Length:"81"]
+             Body = {"name":"secure","url":"https://partner.example.com/webhooks","eventType":"demo"}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=admin, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]}
+
+Handler:
+             Type = dev.flowhook.endpoints.EndpointController
+           Method = dev.flowhook.endpoints.EndpointController#create(long, CreateEndpointRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Location:"/api/projects/1/endpoints/1", Cache-Control:"no-store", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":1,"projectId":1,"name":"secure","url":"https://partner.example.com/webhooks","eventType":"demo","active":false,"signingKeyId":"a14c14f7-a8fe-4ca3-98f3-11e3ea28661c","signingKey":"751auQQsqjhC3JxxARuRNm44O1iuWCAm591cHz6042A="}
+    Forwarded URL = null
+   Redirected URL = /api/projects/1/endpoints/1
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/projects/1/endpoints/1/signing-keys
+       Parameters = {_csrf=[_mOuK4jpLVueXEMdTJB6rPhxiu7txfHFfS-RFs_3uFtdEO7XyFDLT-zYTGKzaiYpf71OmZkTp4-MoMHoRB2pcquT2Wk5KNbh]}
+          Headers = [Authorization:"Bearer fhk_TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=admin, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]}
+
+Handler:
+             Type = dev.flowhook.endpoints.EndpointController
+           Method = dev.flowhook.endpoints.EndpointController#prepareSigningKey(long, long)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Cache-Control:"no-store", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"signingKeyId":"80222c38-8464-4688-987e-2be849cdcd87","expectedCurrentKeyId":"a14c14f7-a8fe-4ca3-98f3-11e3ea28661c","expectedUrl":"https://partner.example.com/webhooks","signingKey":"/br0TeRX33x+iwYyljuAIt3bST2fxPM94SkMldOQU0s="}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/projects/1/endpoints/1/signing-keys/activate
+       Parameters = {_csrf=[amUgiLW8wDQICBn1KVALuNfeiSTZmGBki4ZRrn_-syRqY0NzCAQT6daF-VElMHqUGn0_iLO9pBzgqVFJs7c0lk-Y1hAPVHtC]}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer fhk_TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", Content-Length:"191"]
+             Body = {"signingKeyId":"80222c38-8464-4688-987e-2be849cdcd87","expectedCurrentKeyId":"a14c14f7-a8fe-4ca3-98f3-11e3ea28661c","expectedUrl":"https://partner.example.com/webhooks","receiverReady":true}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=admin, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]}
+
+Handler:
+             Type = dev.flowhook.endpoints.EndpointController
+           Method = dev.flowhook.endpoints.EndpointController#activateSigningKey(long, long, ActivateSigningKeyRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = dev.flowhook.api.ApiProblem
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 409
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"traceId":"a5913dcc-55ad-4f54-bbf2-77bb04dfb831","code":"SIGNING_KEY_CONFLICT","message":"현재 키·준비 키 또는 URL이 변경됐습니다. 새 상태를 확인하세요."}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/projects/1/endpoints/1/signing-keys/activate
+       Parameters = {_csrf=[bR7AhTWefAh1vf_a_fO4QCcOXfdU34rdOHQS1R6HQfclYoSrCS_3tAymSDlYiJy8mN6MdBFocM5l5ujwD012syyweJJBU-Wd]}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer fhk_TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", Content-Length:"191"]
+             Body = {"signingKeyId":"80222c38-8464-4688-987e-2be849cdcd87","expectedCurrentKeyId":"a14c14f7-a8fe-4ca3-98f3-11e3ea28661c","expectedUrl":"https://partner.example.com/webhooks","receiverReady":true}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=admin, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]}
+
+Handler:
+             Type = dev.flowhook.endpoints.EndpointController
+           Method = dev.flowhook.endpoints.EndpointController#activateSigningKey(long, long, ActivateSigningKeyRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.server.ResponseStatusException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 503
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"traceId":"bf114281-9a50-4b6f-96f2-415edd42c85c","code":"REQUEST_REJECTED","message":"서명키 보호 설정을 확인하세요."}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/projects/1/endpoints/1/signing-keys/activate
+       Parameters = {_csrf=[x8izsIE1s751-XueAF0g_TAmcSCiDlj1IdERsrGIlECl1p-3_vuF07MB0YlYzk2tNXAUzVNDXBiaOW_YFrVygYLu8HCd76mP]}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer fhk_TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", Content-Length:"191"]
+             Body = {"signingKeyId":"80222c38-8464-4688-987e-2be849cdcd87","expectedCurrentKeyId":"a14c14f7-a8fe-4ca3-98f3-11e3ea28661c","expectedUrl":"https://partner.example.com/webhooks","receiverReady":true}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=admin, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]}
+
+Handler:
+             Type = dev.flowhook.endpoints.EndpointController
+           Method = dev.flowhook.endpoints.EndpointController#activateSigningKey(long, long, ActivateSigningKeyRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.server.ResponseStatusException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 503
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"traceId":"716d2215-9b44-4fac-8a30-0e6e3755a070","code":"REQUEST_REJECTED","message":"서명키 보호 설정을 확인하세요."}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-12-05T16:29:19.653+09:00  INFO 58623 --- [flowhook] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T16:29:19.656+09:00  INFO 58623 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-05T16:29:19.657+09:00  INFO 58623 --- [flowhook] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/dalzoo/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.18.11/82212e5b3633e7a65fca8bec525762cfb6c9bae4/byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

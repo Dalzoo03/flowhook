@@ -1,0 +1,4 @@
+Starting isolated deployment verification flowhook-deploy-dc876971
+PASS initial digest deployment; injecting a crashing app image
+PASS actual rollback, readiness recovery and DB/signing-volume preservation
+Deployment report: /Users/dalzoo/Desktop/flowhook/docs/experiments/flowhook-deploy-dc876971/deployment.json

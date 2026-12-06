@@ -21,7 +21,7 @@ public class DeliveryMetrics {
     public DeliveryMetrics(MeterRegistry registry, DataSource dataSource) {
         jdbc = new JdbcTemplate(dataSource);
         jdbc.setQueryTimeout(2);
-        for (String outcome : new String[]{"SUCCESS", "HTTP_ERROR", "TIMEOUT", "NETWORK_ERROR", "URL_BLOCKED", "UNKNOWN"}) {
+        for (String outcome : new String[]{"SUCCESS", "HTTP_ERROR", "TIMEOUT", "NETWORK_ERROR", "URL_BLOCKED", "KEY_UNAVAILABLE", "UNKNOWN"}) {
             attempts.put(outcome, Counter.builder("flowhook.delivery.attempts")
                     .description("Observed send results before durable completion")
                     .tag("outcome", outcome).register(registry));

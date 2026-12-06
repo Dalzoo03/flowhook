@@ -29,26 +29,38 @@ import java.time.Clock;
 public class LocalWebhookSender {
     private final LocalReceiverPolicy policy;
     private final WebhookSignature signature;
+    private final DeliverySigningKeys keys;
     private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2))
             .followRedirects(HttpClient.Redirect.NEVER).proxy(HttpClient.Builder.NO_PROXY).build();
 
     public LocalWebhookSender(LocalReceiverPolicy policy,
-                              @Value("${flowhook.delivery.signing-key:${FLOWHOOK_SIGNING_KEY:}}") String key) throws IOException {
+                              @Value("${flowhook.delivery.signing-key:${FLOWHOOK_SIGNING_KEY:}}") String key, DeliverySigningKeys keys) throws IOException {
+        this.keys = keys;
         this.policy = policy;
         this.signature = policy.enabled() ? new WebhookSignature(LocalWebhookKey.load(key), Clock.systemUTC()) : null;
     }
 
-    SendResult send(long deliveryId, String url, String payload) {
+    SendResult send(DeliveryTransactions.Claim claim) {
+        long deliveryId = claim.id();
+        String url = claim.targetUrl();
+        String payload = claim.payload();
         long started = System.nanoTime();
         if (!policy.allows(url)) return result("URL_BLOCKED", null, new Body(new byte[0], false), started, null);
         byte[] body = payload.getBytes(StandardCharsets.UTF_8);
-        var signed = signature.sign(String.valueOf(deliveryId), body);
-        var request = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(5))
+        WebhookSignature.SignedHeaders signed;
+        try {
+            signed = claim.signingKeyId() == null ? signature.sign(String.valueOf(deliveryId),body) : keys.sign(claim,body);
+        } catch (DeliverySigningKeys.KeyUnavailable invalid) {
+            return result("KEY_UNAVAILABLE",null,new Body(new byte[0],false),started,null);
+        }
+        var builder = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(5))
                 .header("Content-Type", "application/json")
                 .header("X-FlowHook-Delivery-Id", String.valueOf(deliveryId))
                 .header("X-FlowHook-Timestamp", signed.timestamp())
                 .header("X-FlowHook-Signature", signed.signature())
-                .POST(HttpRequest.BodyPublishers.ofByteArray(body)).build();
+                .POST(HttpRequest.BodyPublishers.ofByteArray(body));
+        if (claim.signingKeyId() != null) builder.header("X-FlowHook-Key-Id",claim.signingKeyId().toString());
+        var request = builder.build();
         var responseInfo = new AtomicReference<HttpResponse.ResponseInfo>();
         var pending = client.sendAsync(request, info -> {
             responseInfo.set(info);

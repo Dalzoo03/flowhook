@@ -1,0 +1,28 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileReceiverJava
+> Task :processReceiverResources UP-TO-DATE
+> Task :receiverClasses
+
+> Task :receiverCheck FAILED
+Exception in thread "main" java.lang.AssertionError: unknown key ID must not fall back to legacy key
+	at ReceiverTest.check(ReceiverTest.java:89)
+	at ReceiverTest.main(ReceiverTest.java:24)
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':receiverCheck' (registered in build file 'build.gradle').
+> Process 'command '/Users/dalzoo/Library/Java/JavaVirtualMachines/corretto-21.0.10/Contents/Home/bin/java'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 4s
+5 actionable tasks: 2 executed, 3 up-to-date

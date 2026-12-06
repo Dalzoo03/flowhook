@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.signing.LocalWebhookKeyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:34:10.211Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="0.16">
+  <properties/>
+  <testcase name="createsPrivatePersistentKeyAndConcurrentReadersAgree()" classname="dev.flowhook.signing.LocalWebhookKeyTest" time="0.042"/>
+  <testcase name="rejectsMalformedExplicitKeyRatherThanPrintingIt()" classname="dev.flowhook.signing.LocalWebhookKeyTest" time="0.0"/>
+  <testcase name="refusesSymlinkInsteadOfReadingTarget()" classname="dev.flowhook.signing.LocalWebhookKeyTest" time="0.001"/>
+  <testcase name="twoIndependentJvmsAgreeDuringFirstKeyCreation()" classname="dev.flowhook.signing.LocalWebhookKeyTest" time="0.115"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

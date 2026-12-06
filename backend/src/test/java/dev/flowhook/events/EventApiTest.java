@@ -62,6 +62,18 @@ class EventApiTest {
         return jdbc.sql("SELECT count(*) FROM public." + table).query(Long.class).single();
     }
 
+    @Test void pinsEndpointKeyAtReceiptAndKeepsItOnDuplicate() throws Exception {
+        endpoint("order.created",true,1);
+        var id=java.util.UUID.randomUUID();
+        jdbc.sql("INSERT INTO endpoint_signing_keys(id,endpoint_id,protection_key_id,nonce,ciphertext) VALUES(:id,1,'master',decode(repeat('00',12),'hex'),decode(repeat('00',48),'hex'))").param("id",id).update();
+        jdbc.sql("UPDATE endpoints SET current_signing_key_id=:id").param("id",id).update();
+        mvc.perform(post("/v1/events").contentType(MediaType.APPLICATION_JSON).content(BODY)).andExpect(status().isAccepted());
+        assertEquals(id,jdbc.sql("SELECT signing_key_id FROM deliveries").query(java.util.UUID.class).single());
+        jdbc.sql("UPDATE endpoints SET current_signing_key_id=NULL").update();
+        mvc.perform(post("/v1/events").contentType(MediaType.APPLICATION_JSON).content(BODY)).andExpect(status().isOk());
+        assertEquals(id,jdbc.sql("SELECT signing_key_id FROM deliveries").query(java.util.UUID.class).single());
+    }
+
     @Test
     void createsEventAndOnlyMatchingActiveProjectDeliveries() throws Exception {
         endpoint("order.created", true, 1);

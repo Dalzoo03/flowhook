@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.deliveries.RetryPolicyTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-05T01:13:45.224Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="0.004">
+  <properties/>
+  <testcase name="exponentialBackoffIsWithinTwentyPercentJitter()" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.0"/>
+  <testcase name="classifiesNetworkTimeoutBlockedUnknownAndSuccess()" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.0"/>
+  <testcase name="[1] code = 301" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.0"/>
+  <testcase name="[2] code = 302" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.001"/>
+  <testcase name="[3] code = 400" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.0"/>
+  <testcase name="[4] code = 401" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.0"/>
+  <testcase name="[5] code = 404" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.0"/>
+  <testcase name="[6] code = 422" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.0"/>
+  <testcase name="retryAfterSecondsAndDateAreCappedAndDoNotShortenBackoff()" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.001"/>
+  <testcase name="[1] code = 408" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.0"/>
+  <testcase name="[2] code = 429" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.0"/>
+  <testcase name="[3] code = 500" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.0"/>
+  <testcase name="[4] code = 503" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.0"/>
+  <testcase name="[5] code = 599" classname="dev.flowhook.deliveries.RetryPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

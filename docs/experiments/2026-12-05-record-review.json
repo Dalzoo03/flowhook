@@ -1,0 +1,99 @@
+{
+  "recordedAt": "2026-12-05T08:04:38.135086+00:00",
+  "kind": "documentation consolidation and existing evidence inspection; no fresh tests/remote checks",
+  "branch": "dev",
+  "baseCommit": "1f1ce66315b4a10c22c57c5a3d7e63164f7f6b35",
+  "hasUncommittedChanges": true,
+  "progressRecords": [
+    "docs/progress/046-endpoint-signing-key-design.md",
+    "docs/progress/047-signing-key-compatibility-plan.md",
+    "docs/progress/048-signing-key-a1.md",
+    "docs/progress/049-signing-key-a2.md",
+    "docs/progress/050-receiver-signing-keys.md",
+    "docs/progress/051-signing-deployment-compatibility.md",
+    "docs/progress/052-endpoint-key-issuance.md",
+    "docs/progress/053-endpoint-key-cutover.md",
+    "docs/progress/054-delivery-acceptance.md"
+  ],
+  "evidenceSummaries": {
+    "docs/experiments/a1-signing/summary.json": {
+      "sha256": "bc60e79a679ed86371a02294e9f9592b4f6b2cb265e7c8b20d28c822636c2400",
+      "jsonReadable": true
+    },
+    "docs/experiments/a2-signing/summary.json": {
+      "sha256": "dc8c8b2eb00de16681d01c67f56fea6c5c321438239b702c663363db49ee9e12",
+      "jsonReadable": true
+    },
+    "docs/experiments/a3-receiver/summary.json": {
+      "sha256": "a38e1c8ec2c895ccf8a8bddc1b1abddd0b61ea7b744bda22ca48264638a47b60",
+      "jsonReadable": true
+    },
+    "docs/experiments/a3-deployment/summary.json": {
+      "sha256": "f6f2fc43358f362759937d8f004a3604299c3e44eb1c55fcb96001110d955b3a",
+      "jsonReadable": true
+    },
+    "docs/experiments/b1-issuance/summary.json": {
+      "sha256": "37ad0e76f7a57de066f1ead50dc478774ed4dd6de18b82aafabbbb9243075c21",
+      "jsonReadable": true
+    },
+    "docs/experiments/b2-cutover/summary.json": {
+      "sha256": "2164aa82d783c913b33f88a41157d67f2f2ccbbf3ad56932f9d0cb7a09cd27b9",
+      "jsonReadable": true
+    },
+    "docs/experiments/acceptance-delivery/summary.json": {
+      "sha256": "899999b834e2058727f6109ed1102cdaaba91d61c9ccd2a6cca41e52e3ca3cc7",
+      "jsonReadable": true
+    }
+  },
+  "lastWholeSuite": {
+    "source": "docs/experiments/b2-cutover/summary.json",
+    "totals": {
+      "tests": 196,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "latestScopedSuite": {
+    "source": "docs/experiments/acceptance-delivery/summary.json",
+    "totals": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "limitations": [
+    "latest worker10 includes2 new checks after whole196; whole application not rerun afterward",
+    "remote state/billing/deployment not rechecked",
+    "no commit/push/deploy/production auth settings changed"
+  ],
+  "documentationChecks": {
+    "checkedAt": "2026-12-05T08:05:39.492630+00:00",
+    "missingLiveLinks": [],
+    "archivedXmlTotals": {
+      "lastWholeSuite": {
+        "tests": 196,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "latestScopedSuite": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "python28OriginalRead": true,
+    "node10OriginalRead": true,
+    "scope": "existing artifacts inspected; no new tests or remote calls"
+  },
+  "documentationSha256": {
+    "docs/STATUS.md": "54be26501bed8d4100c44baedd29c6d4520e3418e01076a0921e88e3c989daa2",
+    "docs/progress/056-session-record-summary.md": "3d93433ded18ea1dc29ae1fd878a577c6e436f269e14a2c736ddbfa970db5307",
+    "docs/PROJECT_REVIEW.md": "abe833302be9c18e3182bc9e26162d77f432f8e518c30c4ef491b21dc2abd464"
+  },
+  "statusArchiveSha256": "70eb6df9c6240221fb16ace921486e3d7ba8d5224b49cf264ae070efb340be59",
+  "originalStatusBodySha256": "7d74e4ad46cc05350ac91c3ecbf60fefbcb86041b49cd5b03dca307420d957a7"
+}

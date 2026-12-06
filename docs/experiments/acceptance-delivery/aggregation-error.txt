@@ -1,0 +1,4 @@
+Post-processing tool-output correction (2026-12-05):
+XML reported tests=10 failures=0 errors=0 skipped=0.
+Initial aggregation script asserted tests==11 using an annotation grep count that included @Testcontainers. It raised AssertionError after writing summary.json.
+No product test failed. Corrected expected count to authoritative XML10, preserved all execution originals, no test rerun/acceptance relaxation.

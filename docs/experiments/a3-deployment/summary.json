@@ -1,0 +1,39 @@
+{
+  "recordedAt": "2026-12-05T01:24:04.283484+00:00",
+  "commands": {
+    "red": "python3 -m unittest discover -s scripts/tests -p 'test_deploy*.py'",
+    "green": "python3 -m unittest discover -s scripts/tests",
+    "actual": "python3 scripts/container-smoke.py"
+  },
+  "red": {
+    "tests": 22,
+    "failures": 6,
+    "original": "red.txt"
+  },
+  "green": {
+    "tests": 28,
+    "failures": 0,
+    "original": "python-tests.txt",
+    "scope": "fake deployment/payload/load target tests; no cloud"
+  },
+  "actual": {
+    "exitCode": 0,
+    "original": "container-smoke.txt",
+    "loadOriginal": "load.json",
+    "conditions": "disposable Compose project flowhook-smoke-e9ae9f13; fresh synthetic DB/admin secrets; Java21 app and receiver images built; runtime UID10001; separate read-only volumes and compatibility labels; real signed legacy delivery; actual 25-event synthetic smoke (full original load JSON includes all conditions); only own containers and volumes removed"
+  },
+  "static": "bash -n deploy-demo/deploy-azure, py_compile container-smoke, git diff --check succeeded",
+  "limits": "No Azure deployment. Earlier actual report receiverImageId metadata used obsolete lab image reference; final run uses correct own source-built receiver image. container-smoke unique output path change syntax-checked, not rerun whole smoke. All previous raw reports retained.",
+  "updatedAt": "2026-12-05T01:27:55.319439+00:00",
+  "actualRollbackReports": [
+    "../flowhook-deploy-dc876971/deployment.json",
+    "../flowhook-deploy-7b374828/deployment.json",
+    "../flowhook-deploy-4848196d/deployment.json"
+  ],
+  "finalActualRollback": {
+    "exitCode": 0,
+    "log": "actual-final.txt",
+    "report": "../flowhook-deploy-4848196d/deployment.json",
+    "conditions": "own freshly source-built app/receiver images, disposable local registry and DB; successful digest deployment, crashing compatible update rollback, incompatible label0 candidate rejection before replacement; cleanup own resources succeeded"
+  }
+}

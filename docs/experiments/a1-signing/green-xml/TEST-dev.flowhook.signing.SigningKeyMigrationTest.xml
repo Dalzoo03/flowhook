@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.flowhook.signing.SigningKeyMigrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-03T06:46:41.764Z" hostname="hwangmoonjoo-ui-MacBookPro.local" time="1.686">
+  <properties/>
+  <testcase name="preservesLegacyDataAndEnforcesKeyOwnershipAndStorage()" classname="dev.flowhook.signing.SigningKeyMigrationTest" time="0.402"/>
+  <system-out><![CDATA[15:46:41.792 [Test worker] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+15:46:41.794 [Test worker] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+15:46:41.799 [Test worker] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+15:46:41.884 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+15:46:42.046 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+15:46:42.046 [Test worker] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+15:46:42.054 [Test worker] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Docker Desktop
+  Total Memory: 7836 MB
+  Labels: 
+    com.docker.desktop.address=unix:///Users/dalzoo/Library/Containers/com.docker.docker/Data/docker-cli.sock
+15:46:42.142 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+15:46:42.258 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: 0115a3f8ba3750f52d386f37d3d087b542efddc98f78e3a921bb8739fd2f7ed5
+15:46:42.413 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.27105S
+15:46:42.415 [Test worker] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+15:46:42.415 [Test worker] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+15:46:42.415 [Test worker] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+15:46:42.416 [Test worker] INFO tc.postgres:17-bookworm -- Creating container for image: postgres:17-bookworm
+15:46:42.449 [Test worker] INFO tc.postgres:17-bookworm -- Container postgres:17-bookworm is starting: cb41db6ca333d1cfb1499dfcca17e95a037c79beab895fc44570f9ad52315ac1
+15:46:43.044 [Test worker] INFO tc.postgres:17-bookworm -- Container postgres:17-bookworm started in PT0.628384S
+15:46:43.045 [Test worker] INFO tc.postgres:17-bookworm -- Container is started (JDBC URL: jdbc:postgresql://localhost:56935/test?loggerLevel=OFF)
+15:46:43.236 [Test worker] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://localhost:56935/test?loggerLevel=OFF (PostgreSQL 17.12)
+15:46:43.273 [Test worker] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+15:46:43.275 [Test worker] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 9 migrations (execution time 00:00.010s)
+15:46:43.288 [Test worker] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+15:46:43.313 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+15:46:43.317 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - create endpoints"
+15:46:43.331 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - create events and deliveries"
+15:46:43.340 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - create delivery attempts"
+15:46:43.347 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "4 - reserve delivery retries"
+15:46:43.355 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "5 - add delivery leases"
+15:46:43.364 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "6 - users projects and api keys"
+15:46:43.367 [Test worker] INFO org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor -- +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+15:46:43.369 [Test worker] INFO org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor -- +--------+
+| setval |
++--------+
+| 1      |
++--------+
+
+15:46:43.378 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "7 - delivery replays"
+15:46:43.385 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "8 - index deliveries by endpoint"
+15:46:43.390 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 8 migrations to schema "public", now at version v8 (execution time 00:00.031s)
+15:46:43.408 [Test worker] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://localhost:56935/test?loggerLevel=OFF (PostgreSQL 17.12)
+15:46:43.417 [Test worker] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 9 migrations (execution time 00:00.003s)
+15:46:43.425 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 8
+15:46:43.427 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "9 - endpoint signing keys"
+15:46:43.434 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema "public", now at version v9 (execution time 00:00.004s)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

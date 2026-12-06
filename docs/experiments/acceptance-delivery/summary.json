@@ -1,0 +1,197 @@
+{
+  "recordedAt": "2026-12-05T07:58:17.929722+00:00",
+  "commands": {
+    "targeted": "./scripts/backend.sh test --tests 'dev.flowhook.deliveries.DeliveryWorkerTest.isolatesOne*' --tests 'dev.flowhook.deliveries.DeliveryWorkerTest.pausesWith*'",
+    "workerRegression": "./scripts/backend.sh test --tests 'dev.flowhook.deliveries.DeliveryWorkerTest'"
+  },
+  "runs": {
+    "targeted": {
+      "suites": [
+        {
+          "name": "dev.flowhook.deliveries.DeliveryWorkerTest",
+          "tests": "2",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "timestamp": "2026-12-05T07:51:06.733Z",
+          "time": "29.218"
+        }
+      ],
+      "totals": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "firstWorker": {
+      "suites": [
+        {
+          "name": "dev.flowhook.deliveries.DeliveryWorkerTest",
+          "tests": "10",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "timestamp": "2026-12-05T07:53:29.439Z",
+          "time": "55.675"
+        }
+      ],
+      "totals": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "finalWorker": {
+      "suites": [
+        {
+          "name": "dev.flowhook.deliveries.DeliveryWorkerTest",
+          "tests": "10",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "timestamp": "2026-12-05T07:55:28.224Z",
+          "time": "55.351"
+        }
+      ],
+      "totals": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "conditions": {
+    "java": "21",
+    "db": "isolated Testcontainers postgres:17-bookworm",
+    "receiver": "actual loopback HttpServer, controlled per-query HTTP failures and in-flight gate",
+    "worker": "actual local-profile scheduled worker,1s fixedDelay; no manual send in new tests",
+    "retry": "real RetryPolicy spy calls real method; no fake clock/no makeDue in added tests;\u00b120% jitter on5s/10s; actual draws vary",
+    "sampling": "await polls25ms; completion observation includes scheduling/poll overhead; not production SLA/p95",
+    "keys": "legacy compatibility fixture signing key; per-endpoint key path is separately covered by A2/B2 integrations",
+    "probeFixtures": "two independent successful probe deliveries inserted via existing SQL fixture helper; not event API fanout"
+  },
+  "isolation": {
+    "successfulEndpointAttempts": 1,
+    "failingEndpointAttempts": 3,
+    "failedReceiverCodes": [
+      500,
+      500,
+      200
+    ],
+    "finalStates": [
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ],
+    "waits": [
+      {
+        "attempt": 1,
+        "selectedDelayMs": 4356,
+        "storedDue": "2026-12-05T07:56:10.790395Z",
+        "finishedAt": "2026-12-05T07:56:06.433608Z",
+        "storedDelayFromFinishMs": 4356.786999999999,
+        "storageSchedulingOverheadMs": 0.7869999999993524,
+        "nextAttemptStartedAt": "2026-12-05T07:56:11.463035Z",
+        "nextAttemptLatenessAfterDueMs": 672.64
+      },
+      {
+        "attempt": 2,
+        "selectedDelayMs": 9732,
+        "storedDue": "2026-12-05T07:56:21.198765Z",
+        "finishedAt": "2026-12-05T07:56:11.466059Z",
+        "storedDelayFromFinishMs": 9732.706,
+        "storageSchedulingOverheadMs": 0.706000000000131,
+        "nextAttemptStartedAt": "2026-12-05T07:56:21.524840Z",
+        "nextAttemptLatenessAfterDueMs": 326.075
+      }
+    ],
+    "successfulEndpointRetries": 0,
+    "successfulEndpointRetriesFormula": "persisted attempt count1 minus initial attempt1"
+  },
+  "pause": {
+    "retryWhilePaused": {
+      "id": 1,
+      "endpointId": 1,
+      "eventId": "retry",
+      "state": "RETRY_WAIT",
+      "attempts": 1,
+      "nextAttemptAt": "2026-12-05T07:55:53.742537Z"
+    },
+    "probeAfterDueStartedAt": "2026-12-05T07:55:54.534216Z",
+    "probeAfterDueVerified": true,
+    "pendingWhilePaused": {
+      "id": 3,
+      "endpointId": 1,
+      "eventId": "pending",
+      "state": "PENDING",
+      "attempts": 0,
+      "nextAttemptAt": null
+    },
+    "inFlightCompletedWhilePaused": {
+      "id": 2,
+      "endpointId": 1,
+      "eventId": "in-flight",
+      "state": "SUCCEEDED",
+      "attempts": 1,
+      "nextAttemptAt": null
+    },
+    "finalJobs": [
+      {
+        "id": 1,
+        "endpointId": 1,
+        "eventId": "retry",
+        "state": "SUCCEEDED",
+        "attempts": 2,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 2,
+        "endpointId": 1,
+        "eventId": "in-flight",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 3,
+        "endpointId": 1,
+        "eventId": "pending",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 4,
+        "endpointId": 2,
+        "eventId": "event-2",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      },
+      {
+        "id": 5,
+        "endpointId": 3,
+        "eventId": "event-3",
+        "state": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": null
+      }
+    ],
+    "noRetroactiveDelivery": "asserted against event API duplicate response and DB count in test"
+  },
+  "review": {
+    "firstPass": "identified lack of proof that original retry was due during pause; earlier green runs are not final AC07 evidence",
+    "fix": "wait for DB clock>=original due, then complete new probe while still paused; no date change",
+    "final": "no remaining concrete issues; reviewer did not run tests"
+  },
+  "scope": "test-only fixture+acceptance coverage; no product behavior changed; current worker suite10 freshly executed, whole application suite not rerun; no remote/credentials/commit/push/deploy",
+  "sourceSha256": "d4972b11fb12f908925c6a1b125a86c658dc5f1602b39a663789971a06adf731",
+  "aggregationCorrection": {
+    "earlierAnnotationCount": 11,
+    "actualJUnitCases": 10,
+    "cause": "rg @Test also counted @Testcontainers; XML totals authoritative",
+    "result": "post-processing expected-count assertion failed; test execution remained green; corrected without rerunning tests"
+  }
+}
