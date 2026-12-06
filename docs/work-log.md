@@ -303,3 +303,63 @@
   - `cd backend && ./gradlew --no-daemon clean test --tests dev.flowhook.deliveries.DeliveryManagementTest`: exit 0 (`BUILD SUCCESSFUL in 12s`, XML 8 tests, 0 failures, 0 errors, 0 skipped; 최초 보고의 10은 Codex 전사 오류로 정정).
   - `existingDeliveryStaysReadableAndReplayableAtResourceLimits` (AC-33) 통과.
 - **문서 갱신:** `docs/ACCEPTANCE_MATRIX.md`의 AC-33을 `근거 있음`으로 갱신 완료. 커밋·푸시·배포 미실시.
+
+### Task 7 로컬 커밋 완료 (2026-12-06)
+- **브랜치 / 커밋 SHA:** `dev` / `c69365b` (로컬 커밋만 수행, 원격 푸시·배포 없음)
+
+---
+
+## Task 8: 커밋 `c69365b` 기준 전체 테스트 최종 일괄 검증 (Codex)
+
+- **결과:** **205/206 JUnit 성공 (1건 로컬 Testcontainers PostgreSQL 연결 실패)** + Node 10/10 + Python 22/22 성공
+- **실제 실행 결과:**
+  - `cd backend && ./gradlew --no-daemon clean test receiverCheck assemble`: exit 1 (`BUILD FAILED in 2m 26s`, XML 23개 합산 **tests 206, failures 1, errors 0, skipped 0**; `:test` 실패로 `receiverCheck`/`assemble` 미도달).
+  - 유일한 실패: `dev.flowhook.migrations.FlywayMigrationTest.upgradesV4WithGraceLeaseAndPreservesCountsAndUnknownHistory()` (`FlywayMigrationTest.java:102`) — 로컬 Testcontainers PostgreSQL(`localhost:58460`) `PSQLException` SSL 연결 오류(`SQL State 08P01`). 제품 코드 결함은 아니며 재실행 원인 확정은 미실시.
+  - `node --test scripts/tests/console-secrets.test.mjs`: exit 0 (10 passed, 0 failed, 0 skipped)
+  - `python3 scripts/tests/test_deploy_azure.py`: exit 0 (11 passed, 0 failed, 0 errors, 0 skipped)
+  - `python3 scripts/tests/test_deploy_demo.py`: exit 0 (11 passed, 0 failed, 0 errors, 0 skipped)
+
+### Task 8 보충 재실행 결과 (Codex 보고 — 2026-12-06)
+- **실제 실행 결과:**
+  - `cd backend && ./gradlew --no-daemon clean test --tests dev.flowhook.migrations.FlywayMigrationTest receiverCheck assemble`: exit 0 (`BUILD SUCCESSFUL in 13s`).
+  - `TEST-dev.flowhook.migrations.FlywayMigrationTest.xml`: **tests 4, failures 0, errors 0, skipped 0** (`upgradesV4WithGraceLeaseAndPreservesCountsAndUnknownHistory` 포함 통과).
+  - `receiverCheck` loopback 및 `assemble` 통과.
+- **기록 원칙:** 직전 전체 실행(205/206 + 1 로컬 Testcontainers 연결 오류)과 이번 표적 재실행(4/4 + `receiverCheck assemble` 통과)은 별도 실행 결과로 구분 보존함.
+
+---
+
+## Task 9: SC-004 — 100개 작업 도중 앱 강제 종료(SIGKILL)·복구 대조 실험 (로컬 격리 Compose)
+
+- **상태:** 진행 중 (Claude 구현·실행)
+- **담당자:** Claude (격리 실험 스크립트 작성·실행·원본 보존) / Antigravity (중재·기록)
+- **선정 근거:** 남은 항목 중 원격 배포·유료 자원 없이 로컬에서 즉시 완결할 수 있는 핵심 인수 기준 `SC-004`("요구한 100작업 ID/상태 종료 대조는 미실행")를 먼저 해결한다. (Azure `dev` 푸시·배포 및 공개 HTTPS/도메인은 사용자 명시 승인 필요.)
+- **완료 조건:**
+  1. 격리 로컬 Compose(임시 프로젝트명·임시 포트·종료 시 볼륨 정리)에서 서로 다른 **100개 이벤트**를 접수해 100개 delivery를 생성한다.
+  2. 일부 delivery가 처리 중일 때 `app` 컨테이너를 강제 종료(`docker kill -s KILL`)한 뒤 재기동한다.
+  3. lease 만료 회수 및 재시도를 거쳐 **100개 delivery ID 전부가 `SUCCEEDED`**에 도달하고, receiver DB에 **고유 business receipt 100건(중복 적용 0, 유실 0)**이 기록됨을 대조한다.
+  4. 원본 JSON 결과(100개 ID 대조 요약, 종료 시점 상태, 복구 소요 시간, 정리 성공 여부)를 `docs/experiments/sc004-crash-100/summary.json`에 보존한다.
+  5. 원격 자원·`.env` 접근 금지, 커밋·푸시·배포 금지.
+
+### Task 9 결과 (Claude 보고 — 2026-12-06)
+- **추가 파일:**
+  - `scripts/crash-recovery-100.py`
+  - `docs/experiments/sc004-crash-100/summary.json`
+- **실제 실행 결과 (`python3 scripts/crash-recovery-100.py`):**
+  - exit 0, 소요 `60.3s` (`totalSeconds 59.3`).
+  - `docker kill -s KILL app` 직후 스냅샷: `PENDING 96`, `PROCESSING 1`, `RETRY_WAIT 0`, `SUCCEEDED 3`, `DEAD 0` (`midFlightKill=true`).
+  - 재기동 readiness: `4.4s`, 종료 후 전체 100건 `SUCCEEDED` 완료: `35.8s` (30초 lease 회수 포함).
+  - 최종 대조: `deliveries` 100건 전부 `SUCCEEDED`(100개 `eventId` 1:1 일치), `attempts` `SUCCESS 100` + `UNKNOWN 1`, receiver 고유 delivery **100건**, `business_effects` **100건**(중복 적용 0, in-flight 1건 재수신 포함 총 101회 수신을 멱등성으로 흡수).
+  - 정리: 격리 컨테이너·볼륨 잔존 0.
+
+---
+
+## Task 9 독립 검증 (Codex 전달)
+- **상태:** 진행 중 (Codex 검증)
+
+### Task 9 독립 검증 결과 (Codex 보고 — 2026-12-06)
+- **결과:** **통과 (실제 in-flight 장애 복구·100건 1:1 대조·비밀 비노출 확인)**
+- **확인 사항:**
+  - `python3 -m py_compile scripts/crash-recovery-100.py`: exit 0.
+  - `summary.json`에 비밀 값 없음. 기록된 96 PENDING + 1 PROCESSING + 3 SUCCEEDED → 100 SUCCEEDED, receiver 101 수신 / 100 고유 business_effects, `UNKNOWN 1` 회수가 스크립트 집계와 일치.
+  - 향후 재실행 시 개선 메모: `midFlightKill` 판정에 `PROCESSING > 0` 조건을 추가하면 더 엄격함.
+- **문서 갱신:** `docs/ACCEPTANCE_MATRIX.md`의 `SC-004`를 `근거 있음`으로 갱신 완료. 커밋·푸시·배포 미실시.

@@ -1,0 +1,49 @@
+{
+  "experiment": "SC-004 crash during 100 deliveries",
+  "project": "flowhook-sc004-0d7e592b",
+  "startedAt": "2026-12-06T09:14:20.956517+00:00",
+  "passed": true,
+  "initialReadySeconds": 4.4,
+  "acceptedEvents": 100,
+  "countsBeforeKill": {
+    "PENDING": 97,
+    "PROCESSING": 1,
+    "RETRY_WAIT": 0,
+    "SUCCEEDED": 2,
+    "DEAD": 0
+  },
+  "killedAtSeconds": 23.1,
+  "snapshotAfterKill": {
+    "PENDING": 96,
+    "PROCESSING": 1,
+    "RETRY_WAIT": 0,
+    "SUCCEEDED": 3,
+    "DEAD": 0
+  },
+  "midFlightKill": true,
+  "restartReadySeconds": 4.4,
+  "recoverySecondsAfterKill": 35.8,
+  "finalCounts": {
+    "PENDING": 0,
+    "PROCESSING": 0,
+    "RETRY_WAIT": 0,
+    "SUCCEEDED": 100,
+    "DEAD": 0
+  },
+  "receiverRedeliveredCount": 1,
+  "receiverTotalReceipts": 101,
+  "attemptOutcomes": {
+    "UNKNOWN": "1",
+    "SUCCESS": "100"
+  },
+  "checks": {
+    "deliveriesExactly100": true,
+    "allSucceeded": true,
+    "eventIdsOneToOne": true,
+    "receiverUniqueDeliveries100": true,
+    "businessEffects100NoDuplicates": true,
+    "midFlightKill": true
+  },
+  "totalSeconds": 59.3,
+  "cleanup": "compose down --volumes --remove-orphans succeeded"
+}
