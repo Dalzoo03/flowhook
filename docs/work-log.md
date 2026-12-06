@@ -392,3 +392,11 @@
 
 - **상태:** 진행 중 (사용자 명시 승인 완료)
 - **목표:** Task 10 로컬 커밋 후 `git push origin dev`로 Azure 자동 배포 파이프라인을 트리거하고, 워크플로 실행 상태와 결과를 확인한다.
+
+### Task 11 결과 (2026-12-06)
+- **푸시 커밋:** `dev` `f76fea2` (`1f1ce66..f76fea2`)
+- **GitHub Actions `Azure demo CI/CD` (`47632725858`):** **성공 (`success`)**
+  - `verify`: 통과 (`3m 26s`)
+  - `deploy`: 1차 시도에서 Maven Central 일시적 `429` 발생 후 `--failed` 재실행으로 통과 (`4m 14s`, 불변 이미지 빌드·푸시 및 Azure VM 배포·readiness 완료)
+- **남은 운영자 수동 절차 (비밀 원문 비노출 원칙):**
+  - 두 VM에 동일 32바이트 AES 보호키 파일(`/app/protection/<id>.key`, mode `600`/`400`) 공급 및 `signing_protection_keys` 테이블에 SHA-256 fingerprint 등록 → 준비 확인 후 `endpoint_signing_configuration`의 `enabled`/`cutover_enabled` 활성화([ENDPOINT_KEY_MIGRATION.md](ENDPOINT_KEY_MIGRATION.md) 참고).

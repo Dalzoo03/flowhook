@@ -1,56 +1,76 @@
 # FlowHook
 
-이벤트를 받아 목적지별로 전달하고, 실패를 재시도·조회·복구하는 Java/Spring 백엔드 학습 프로젝트.
+![Java](https://img.shields.io/badge/Java-21-007396?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-MVC%20%2F%20JPA-6DB33F?logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
+![Flyway](https://img.shields.io/badge/Flyway-V1--V12-CC0200?logo=flyway&logoColor=white)
+![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub_Actions_%E2%86%92_Azure-2088FF?logo=githubactions&logoColor=white)
 
-현재는 **관리 화면·로그인·프로젝트/API 키·이벤트 접수·자동 전달·상세 검색·DEAD 재처리**를 구현했다. PostgreSQL에 작업·시도·복구 이력을 보존하고, 데모 수신기는 HMAC 서명과 DB 멱등 처리를 수행한다. Redis/Kafka/Kubernetes는 본체와 분리한 학습 실험이다.
+> 이벤트를 원자적으로 접수하고, **트랜잭션 밖 비동기 HTTP 전달 · 지수 백오프 재시도 · Lease 장애 복구 · Endpoint별 AES-256-GCM 서명키**를 제공하는 웹훅 전달 플랫폼.
 
-## 실행
+---
 
-Docker Desktop과 기존 PostgreSQL 설정을 준비한 뒤 프로젝트 루트에서:
+## 핵심 아키텍처
 
-```bash
-docker compose --profile db up -d postgres
-./scripts/receiver.sh
+```mermaid
+flowchart LR
+    Client["Producer (API Key)"] -->|POST /v1/events| API["FlowHook API\n(Spring MVC)"]
+    API -->|1. 원자적 저장 + 키 고정| PG[("PostgreSQL 17\n(Flyway V1~V12)")]
+    Worker["DB Polling Worker"] -->|2. Claim + 30s Lease| PG
+    Worker -->|3. 트랜잭션 밖 HTTP + HMAC| Receiver["Webhook Receiver\n(Key ID 검증 · DB 멱등성)"]
+    Worker -->|4. 결과 기록 / 재시도 / DEAD| PG
+    Console["Web Console\n(Session + CSRF)"] -->|관리 · 조회 · 수동 재처리| API
 ```
 
-다른 터미널에서:
+### 주요 설계 결정
+- **트랜잭션 밖 외부 HTTP:** DB 커넥션 고갈을 막기 위해 `claim` → 커밋 → 외부 HTTP(연결 2초 / 요청 5초 / 전체 10초) → `finish`로 트랜잭션을 분리했습니다.
+- **장애 복구와 멱등성:** `PROCESSING` 작업에 30초 `lease_token`을 부여해 프로세스 강제 종료 시 만료 회수(`UNKNOWN` → `RETRY_WAIT`)하며, 수신기는 DB 유니크 제약으로 중복 수신을 흡수합니다.
+- **Endpoint별 서명키 보호 저장:** 32바이트 HMAC 키를 **AES-256-GCM**(고유 12바이트 nonce + 서버 결정 AAD)으로 암호화 저장하고, 보호키 SHA-256 fingerprint 검증 및 `prepared_signing_key_id` 기반 무중단 준비·명시 전환·롤백 하한을 구현했습니다.
+- **비밀 비노출 경계:** API 키와 서명키 원문은 최초 생성 응답(`Cache-Control: no-store`)에만 1회 노출하며, 목록·수정·로그·오류·`toString()`에서 원문을 차단했습니다.
+
+---
+
+## 빠른 실행 (로컬)
+
+Docker Desktop 실행 후 프로젝트 루트에서:
 
 ```bash
+# 1. PostgreSQL + 데모 수신기 기동
+docker compose --profile db up -d postgres
+./scripts/receiver.sh
+
+# 2. 다른 터미널에서 백엔드 기동 (Flyway V1~V12 자동 적용)
 SPRING_PROFILES_ACTIVE=local ./scripts/backend.sh
 ```
 
-기존 구버전 앱은 먼저 종료한다. 새 앱이 Flyway V6/V7을 적용한다. 기존 프로젝트와 데이터는 admin 소유로 보존된다.
-브라우저에서 http://localhost:8080/ 를 연다. 아이디는 `admin`, 첫 비밀번호는 직접 지정한 `FLOWHOOK_ADMIN_PASSWORD` 또는 프로젝트의 비공개 `.local/admin-password` 파일에서 직접 확인한다. 파일·키 내용은 Git에 올리지 않는다. 이미 활성화한 계정의 비밀번호는 재시작으로 바뀌지 않는다.
+- 콘솔 접속: `http://localhost:8080/` (`admin` / `FLOWHOOK_ADMIN_PASSWORD` 또는 `.local/admin-password`)
+- 이벤트 접수: 콘솔에서 API 키 발급 후 `Authorization: Bearer <API_KEY>` 헤더로 `POST /v1/events` 호출
 
-관리 화면에서 전달 대상을 확인하고 API 키를 발급한다. **이벤트 접수에는 로그인 세션 대신 `Authorization: Bearer <API키>`가 필요하다.** 원문 키는 발급 때만 표시한다.
+---
 
-## 확인한 것
+## 검증 현황
 
-| 구성 | 구현·검증 |
-|---|---|
-| Java21 / Spring MVC / JPA / PostgreSQL / Flyway V1~V8 | 기존 데이터·이력 보존, Hibernate 스키마 검증 |
-| 인증 | 세션+CSRF, 프로젝트 소유권, 접수 전용 API 키·폐기 |
-| 전달 | 고정 URL·본문, 회차별 최대5회, lease 복구, 명시적 DEAD 재처리 |
-| 관리 화면 | 프로젝트·대상·키·이벤트·전달·상세·재처리 |
-| 테스트 | 최신 로컬 전체 JUnit167개(040), 이후 GitHub 새 runner 검증 성공(042) |
-| Docker | 앱/수신기 비root 실행, 격리 Compose에서 서명 송신 성공 |
-| 지표·작은 부하 | 25건 접수202·SUCCEEDED, 성공 counter 증가25 |
-| Redis / Kafka / Kubernetes | 실제 격리 실험과 관측 결과 기록 |
-| CI / CD | GitHub 테스트→ECR 게시→Azure 앱VM2대 자동 배포 실제 성공(042) |
+| 영역 | 실제 검증 결과 | 근거 |
+|---|---|---|
+| **백엔드 JUnit (Testcontainers)** | 커밋 `c69365b` 일괄 실행 **205/206** (로컬 컨테이너 일시 SSL 오류 1건) + `FlywayMigrationTest` 표적 재실행 **4/4 통과** · `receiverCheck assemble` 통과 | [작업 로그](docs/work-log.md) |
+| **100건 강제 종료·복구 (SC-004)** | 100개 이벤트 처리 중 `SIGKILL`(PENDING 96 / PROCESSING 1 / SUCCEEDED 3) → 재기동 `35.8s` 만에 **100/100 `SUCCEEDED`**, 수신기 고유 업무 적용 **100건(중복 0)** | [원본 JSON](docs/experiments/sc004-crash-100/summary.json) |
+| **프론트엔드 비밀 모달 회귀** | 닫기·로그아웃·프로젝트/모달 전환 후 늦은 응답 차단 **Node 10/10 통과** | [테스트](scripts/tests/console-secrets.test.mjs) |
+| **배포·롤백 하한 도구** | 격리 Compose·로컬 레지스트리 다운그레이드 차단 **Python 22/22 통과** | [배포 스크립트](scripts/deploy-azure.sh) |
+| **CI / CD (Azure)** | `dev` 푸시 → GitHub Actions `verify` + `deploy` 성공(ECR 불변 이미지 · Azure VM 배포 · readiness 통과) | [워크플로](.github/workflows/azure-deploy.yml) |
 
-일반 외부 URL 송신·공개 회원가입·endpoint별 서명키 관리·운영 HA는 아직 지원하지 않는다. local은 `127.0.0.1`, Compose demo는 내부 `receiver`만 송신한다.
+---
 
-## 문서
+## 문서 바로가기
 
-- [진행 현황과 검증 근거](docs/STATUS.md)
-- [원래 목표 대비 전체 정리](docs/PROJECT_REVIEW.md)
-- [실행·설정 설명](docs/GETTING_STARTED.md)
-- [자동 전송·재처리 실습](docs/SEND_ONCE.md)
-- [백엔드 API·구조](backend/README.md)
-- [컨테이너·CD 준비](infra/README.md)
-- [Redis](experiments/redis/README.md) · [Kafka](experiments/kafka/README.md) · [Kubernetes](experiments/kubernetes/README.md)
-- [기획·명세·학습 로드맵](docs/README.md) · [pi 하네스](docs/PI_HARNESS.md)
+- **포트폴리오 핵심:** [대표 포트폴리오 보고서](docs/PORTFOLIO_REPORT.md) · [3~5분 시연 대본](docs/DEMO_SCRIPT.md)
+- **현황 및 검증:** [진행 현황](docs/STATUS.md) · [인수 근거표](docs/ACCEPTANCE_MATRIX.md) · [작업 로그](docs/work-log.md)
+- **설계 및 운영:** [Endpoint 서명키 설계](docs/design/ENDPOINT_SIGNING_KEYS.md) · [키 이전·운영 절차](docs/ENDPOINT_KEY_MIGRATION.md) · [인프라·배포](infra/README.md)
+- **실습 가이드:** [실행·설정 안내](docs/GETTING_STARTED.md) · [전송·재처리 실습](docs/SEND_ONCE.md) · [백엔드 구조](backend/README.md)
+- **분리 학습 실험:** [Redis](experiments/redis/README.md) · [Kafka](experiments/kafka/README.md) · [Kubernetes](experiments/kubernetes/README.md)
 
-2026-12-01 기준 핵심 서비스와 제한된 Azure 배포를 검증했다. 공개 HTTPS 및 원래 명세 전체 인수 완료는 아직이다. [원래 목표 대비 현황과 다음 순서](docs/PROJECT_REVIEW.md)를 참고한다.
+---
 
-개발 통합·Azure 실습 배포 브랜치는 `dev`, 검증 버전 보관은 `main`이다. [브랜치 운영](docs/BRANCH_WORKFLOW.md).
+## 명시적 한계
+
+- 외부 HTTP는 at-least-once 전달이며 수신기 멱등성에 의존합니다(exactly-once 미보장).
+- 현재 Azure 데모는 단일 Nginx 진입점·DB HA 비활성·SSH 터널 기반이며, 공개 HTTPS/도메인 및 운영 VM 보호키 수동 공급은 별도 운영 절차([ENDPOINT_KEY_MIGRATION.md](docs/ENDPOINT_KEY_MIGRATION.md))를 따릅니다.
