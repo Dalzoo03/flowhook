@@ -54,7 +54,7 @@
 | SC-003 동일100회 | 자동검사 근거 | EventApiTest의100동시동일요청 검사; Azure다른100건과구분 |
 | SC-004 종료100작업 | 근거 있음 | 041은 20건. 2026-12-06: 격리 로컬 Compose에서 `scripts/crash-recovery-100.py` 실행(`docs/experiments/sc004-crash-100/summary.json`) — 100개 서로 다른 이벤트 처리 중 `SIGKILL`(스냅샷 PENDING 96, PROCESSING 1, SUCCEEDED 3) 후 재기동, 35.8초 만에 100/100 `SUCCEEDED`·`eventId` 1:1 일치·receiver 고유 100건/`business_effects` 100건(중복 적용 0, `UNKNOWN` 1 회수) 확인 |
 | SC-005 원인파악3분 | 미측정 | 조회·상세구현과별개로SQL없이사용자가원인/조치를찾는시간측정필요 |
-| SC-006 보고서·시연 | 부분 | 보고서/CI근거있음;대표보고서선정·3~5분시연리허설기록필요 |
+| SC-006 보고서·시연 | 부분 | 보고서/CI근거있음; 2026-12-06: 대표 보고서 [PORTFOLIO_REPORT.md](PORTFOLIO_REPORT.md)와 3~5분 시연 대본 [DEMO_SCRIPT.md](DEMO_SCRIPT.md) 작성. 실제 사용자 리허설(시간 측정·녹화) 기록만 남음 |
 
 ## AC 외 명세 공백
 

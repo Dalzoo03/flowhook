@@ -363,3 +363,32 @@
   - `summary.json`에 비밀 값 없음. 기록된 96 PENDING + 1 PROCESSING + 3 SUCCEEDED → 100 SUCCEEDED, receiver 101 수신 / 100 고유 business_effects, `UNKNOWN 1` 회수가 스크립트 집계와 일치.
   - 향후 재실행 시 개선 메모: `midFlightKill` 판정에 `PROCESSING > 0` 조건을 추가하면 더 엄격함.
 - **문서 갱신:** `docs/ACCEPTANCE_MATRIX.md`의 `SC-004`를 `근거 있음`으로 갱신 완료. 커밋·푸시·배포 미실시.
+
+### Task 9 로컬 커밋 완료 (2026-12-06)
+- **브랜치 / 커밋 SHA:** `dev` / `b4f30ef` (로컬 커밋 완료)
+
+---
+
+## Task 10: SC-006 대표 포트폴리오 보고서 및 3~5분 시연 대본 작성
+
+- **상태:** 진행 중 (Claude 작성)
+- **담당자:** Claude (작성) / Codex (사실·링크·수치 검증) / Antigravity (중재·기록)
+- **목표:** 2027년 1학기 인턴 포트폴리오 제출·면접 시연용 대표 보고서(`docs/PORTFOLIO_REPORT.md`)와 3~5분 시연 대본(`docs/DEMO_SCRIPT.md`)을 실제 검증 수치·원본 링크에 근거해 작성하고, `docs/ACCEPTANCE_MATRIX.md`의 `SC-006`을 갱신한다.
+- **완료 조건:**
+  - 추정·과장 금지, 실제 검증된 수치(205/206 + 4/4 재실행, SC-004 100/100, Node 10/10, Python 22/22, Azure 배포·운영 한계)만 정직하게 기재.
+  - 비밀/토큰/실제 IP·키 원문 없음.
+  - 커밋·푸시·배포는 Antigravity가 Codex 검증 후 수행.
+
+### Task 10 결과 (Claude 보고 — 2026-12-06)
+- **작성·수정 파일:**
+  - `docs/PORTFOLIO_REPORT.md`: 프로젝트 개요, 핵심 설계 의사결정, 실제 검증 수치·원본 링크(205/206 + 별도 4/4 재실행, SC-004 100/100, Node 10/10, Python 22/22, Azure 045 근거), 명시적 한계·트레이드오프 정리.
+  - `docs/DEMO_SCRIPT.md`: 3~5분 시연 대본(준비·비밀 마스킹 규칙, 0:00~4:30 구간별 화면/명령/설명 포인트).
+  - `docs/ACCEPTANCE_MATRIX.md`: `SC-006` 행에 두 문서 링크 연결(실제 사용자 리허설만 남음, `부분` 유지).
+- **링크 점검:** 신규 문서 내 14개 상대 링크 모두 실제 파일 존재 확인.
+
+---
+
+## Task 11: `dev` 푸시 및 GitHub Actions → Azure 자동 배포 실행·모니터링
+
+- **상태:** 진행 중 (사용자 명시 승인 완료)
+- **목표:** Task 10 로컬 커밋 후 `git push origin dev`로 Azure 자동 배포 파이프라인을 트리거하고, 워크플로 실행 상태와 결과를 확인한다.
