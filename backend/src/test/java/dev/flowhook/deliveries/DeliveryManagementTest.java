@@ -81,6 +81,24 @@ class DeliveryManagementTest {
         mvc.perform(replay(id,"cross",0,"x")).andExpect(status().isNotFound());
         assertEquals(0L,jdbc.sql("SELECT count(*) FROM public.delivery_replays").query(Long.class).single());
     }
+    @Test void existingDeliveryStaysReadableAndReplayableAtResourceLimits() throws Exception {
+        long id=seed("DEAD");
+        jdbc.sql("INSERT INTO public.endpoints(project_id,name,url,event_type) SELECT 1,'fill-'||g,'https://old.example.com','demo' FROM generate_series(2,10) g").update();
+        jdbc.sql("INSERT INTO public.events(project_id,event_id,type,data) SELECT 1,'seed-'||g,'demo','{}'::jsonb FROM generate_series(2,10000) g").update();
+        assertEquals(10L,jdbc.sql("SELECT count(*) FROM public.endpoints WHERE project_id=1").query(Long.class).single());
+        assertEquals(10000L,jdbc.sql("SELECT count(*) FROM public.events WHERE project_id=1").query(Long.class).single());
+        mvc.perform(post("/v1/events").contentType(MediaType.APPLICATION_JSON).content("{\"eventId\":\"over-limit\",\"type\":\"demo\",\"data\":{}}"))
+                .andExpect(status().isConflict());
+        mvc.perform(post("/api/projects/1/endpoints").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":\"eleventh\",\"url\":\"https://partner.example.com/webhooks\",\"eventType\":\"demo\"}")).andExpect(status().isConflict());
+        mvc.perform(get("/api/projects/1/deliveries")).andExpect(status().isOk()).andExpect(jsonPath("$.content[0].id").value(id));
+        mvc.perform(get("/api/projects/1/deliveries/"+id)).andExpect(status().isOk()).andExpect(jsonPath("$.delivery.status").value("DEAD"));
+        mvc.perform(replay(id,"at-limit",0,"limit")).andExpect(status().isAccepted());
+        assertEquals("PENDING|2",jdbc.sql("SELECT status||'|'||current_round FROM public.deliveries WHERE id=:id").param("id",id).query(String.class).single());
+        assertEquals(1L,jdbc.sql("SELECT count(*) FROM public.delivery_replays WHERE delivery_id=:id").param("id",id).query(Long.class).single());
+        assertEquals(10L,jdbc.sql("SELECT count(*) FROM public.endpoints WHERE project_id=1").query(Long.class).single());
+        assertEquals(10000L,jdbc.sql("SELECT count(*) FROM public.events WHERE project_id=1").query(Long.class).single());
+    }
     @Test void sameKeyReturnsOriginalResultEvenAfterLaterStateChanges() throws Exception {
         long id=seed("DEAD");
         var created=mvc.perform(replay(id,"original",0,"retry")).andExpect(status().isAccepted()).andExpect(jsonPath("$.roundNo").value(2)).andReturn().getResponse().getContentAsString();

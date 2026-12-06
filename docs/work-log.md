@@ -271,3 +271,35 @@
   - `cd backend && ./gradlew --no-daemon clean test --tests dev.flowhook.deliveries.DeliveryApiTest --tests dev.flowhook.deliveries.DeliveryManagementTest`: exit 0 (`BUILD SUCCESSFUL in 30s`, XML 합산 42 tests, 0 failures, 0 errors, 0 skipped).
   - `revokedApiKeyRejectsNewEventsButExistingPendingDeliveryStillSucceeds` (AC-04) 및 `rejectsProcessingReplayWithoutChangingLease` (AC-23, `lease_expires_at` 포함) 모두 통과.
 - **문서 갱신:** `docs/ACCEPTANCE_MATRIX.md`의 AC-04, AC-23을 `근거 있음`으로 갱신 완료. 커밋·푸시·배포 미실시.
+
+### Task 6 로컬 커밋 완료 (2026-12-06)
+- **브랜치 / 커밋 SHA:** `dev` / `a6b2258` (로컬 커밋만 수행, 원격 푸시·배포 없음)
+
+---
+
+## Task 7: 인수 공백 보완 — AC-33(자원 한도 도달 상태에서 기존 전달 조회·수동 재처리 유지)
+
+- **상태:** 진행 중 (Claude 전달)
+- **담당자:** Claude (테스트 구현·실행) / Antigravity (중재·기록)
+- **선정 근거:** `docs/ACCEPTANCE_MATRIX.md`의 AC-33("한도 상태에서 조회/재처리까지 결합한 근거 부족") 보완.
+- **완료 조건:**
+  1. 프로젝트의 이벤트 한도(10,000건) 및/또는 endpoint 한도(10개)에 도달한 상태에서:
+     - 새 이벤트 접수(`409 RESOURCE_LIMIT`)와 11번째 endpoint 등록(`409`)은 거절되고,
+     - 기존 전달 목록 조회(`GET .../deliveries`), 상세 조회(`GET .../deliveries/{id}`), `DEAD` 상태 기존 전달의 수동 재처리(`POST .../deliveries/{id}/replays`)가 모두 정상 동작(`200`/`202` 및 `PENDING` 전환·`current_round` 증가)함을 검증하는 통합 테스트 추가 및 통과.
+  2. `clean test`로 실제 통과 확인. 커밋·푸시·배포 없음.
+
+### Task 7 결과 (Claude 보고 — 2026-12-06)
+- **변경 파일:** `backend/src/test/java/dev/flowhook/deliveries/DeliveryManagementTest.java` (`existingDeliveryStaysReadableAndReplayableAtResourceLimits` 추가).
+- **실제 실행 결과:** `./gradlew --no-daemon clean test --tests dev.flowhook.deliveries.DeliveryManagementTest` — BUILD SUCCESSFUL in 11s (8 tests, 0 failures, 0 errors, 0 skipped). 제품 버그 없음.
+
+---
+
+## Task 7 독립 검증 (Codex 전달)
+- **상태:** 진행 중 (Codex 검증)
+
+### Task 7 재검증 결과 (Codex 보고 — 2026-12-06)
+- **결과:** **통과 (추가 결함 없음)**
+- **실제 검증 결과:**
+  - `cd backend && ./gradlew --no-daemon clean test --tests dev.flowhook.deliveries.DeliveryManagementTest`: exit 0 (`BUILD SUCCESSFUL in 12s`, XML 8 tests, 0 failures, 0 errors, 0 skipped; 최초 보고의 10은 Codex 전사 오류로 정정).
+  - `existingDeliveryStaysReadableAndReplayableAtResourceLimits` (AC-33) 통과.
+- **문서 갱신:** `docs/ACCEPTANCE_MATRIX.md`의 AC-33을 `근거 있음`으로 갱신 완료. 커밋·푸시·배포 미실시.

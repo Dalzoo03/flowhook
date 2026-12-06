@@ -43,7 +43,7 @@
 | AC-30 | 부분 | 허용URL·redirect 제한 | [DeliveryApiTest.java](../backend/src/test/java/dev/flowhook/deliveries/DeliveryApiTest.java) — `blockedUrlsNeverReachReceiver / redirectIsNotFollowed` | 현재 내부HTTP데모. 공개 소유HTTPS 허용목적지 검증은 미구현 |
 | AC-31 | 부분 | 추적·비밀 비노출 | [DeliveryMetricsTest.java](../backend/src/test/java/dev/flowhook/observability/DeliveryMetricsTest.java) — `지표/관리접근 검사 및 api 오류 처리 구현` | 운영 로그에서한전달traceId를끝까지추적하고비밀부재를검증한 통합 기록 부족. 2026-12-06: `DeliveryService` 선점/완료 로그가 시도별 traceId·deliveryId·attemptId 공유, URL/payload/본문 부재(`DeliveryServiceLogTest` 비-Docker 통과); 실제 운영·통합 로그 추적과 Docker 재실행 미실시로 판정 유지 |
 | AC-32 | 근거 있음 | 입출력 크기·미정의 필드 | [EventApiTest.java](../backend/src/test/java/dev/flowhook/events/EventApiTest.java) — `enforcesIdentifierAndUtf8BodyLimits / rejectsInvalidRequestsWithoutSaving` | DeliveryApiTest storesOnly4096ResponseBytesIncludingBinaryData 포함 |
-| AC-33 | 부분 | 자원 한도와 기존 작업 유지 | [EventApiTest.java](../backend/src/test/java/dev/flowhook/events/EventApiTest.java) — `duplicateWorksAtCapacityButNewEventIsRejected` | EndpointApiTest 11번째·동시한도 확인; 한도상태에서조회/재처리까지결합한근거 부족 |
+| AC-33 | 근거 있음 | 자원 한도와 기존 작업 유지 | [EventApiTest.java](../backend/src/test/java/dev/flowhook/events/EventApiTest.java) — `duplicateWorksAtCapacityButNewEventIsRejected`, [DeliveryManagementTest.java](../backend/src/test/java/dev/flowhook/deliveries/DeliveryManagementTest.java) — `existingDeliveryStaysReadableAndReplayableAtResourceLimits` | EndpointApiTest 11번째·동시한도 확인; 2026-12-06: endpoint 10개·이벤트 10,000건 한도 도달 상태에서 새 접수/등록 409 거절 및 기존 DEAD 전달 목록·상세 조회 200·수동 재처리 202(PENDING/round 2/replay 1) 결합 검증 추가·통과 |
 
 ## SC 6개
 
