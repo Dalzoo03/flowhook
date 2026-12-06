@@ -98,6 +98,16 @@ class DeliveryManagementTest {
         mvc.perform(replay(id,"a",0,"x")).andExpect(status().isConflict());
         mvc.perform(post("/api/projects/1/deliveries/"+id+"/replays").header("Idempotency-Key","a").contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isBadRequest());
     }
+    @Test void rejectsProcessingReplayWithoutChangingLease() throws Exception {
+        long id=seed("PROCESSING");
+        var lease=java.util.UUID.randomUUID();
+        jdbc.sql("UPDATE public.deliveries SET lease_token=:lease,lease_expires_at=clock_timestamp()+interval '30 seconds' WHERE id=:id").param("lease",lease).param("id",id).update();
+        String before=jdbc.sql("SELECT status||'|'||version||'|'||current_round||'|'||lease_token||'|'||lease_expires_at::text FROM public.deliveries WHERE id=:id").param("id",id).query(String.class).single();
+        mvc.perform(replay(id,"processing",0,"x")).andExpect(status().isConflict());
+        assertTrue(before.startsWith("PROCESSING|0|1|"+lease+"|") && before.length()>("PROCESSING|0|1|"+lease+"|").length(),before);
+        assertEquals(before,jdbc.sql("SELECT status||'|'||version||'|'||current_round||'|'||lease_token||'|'||lease_expires_at::text FROM public.deliveries WHERE id=:id").param("id",id).query(String.class).single());
+        assertEquals(0L,jdbc.sql("SELECT count(*) FROM public.delivery_replays").query(Long.class).single());
+    }
     @Test void concurrentDifferentKeysCreateExactlyOneRound() throws Exception {
         long id=seed("DEAD");
         try(var executor=Executors.newVirtualThreadPerTaskExecutor()) {

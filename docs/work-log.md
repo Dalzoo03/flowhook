@@ -220,3 +220,54 @@
   - `python3 scripts/tests/test_deploy_azure.py`: exit 0 (11 passed, 0 failed, 0 skipped)
   - `python3 scripts/tests/test_deploy_demo.py`: exit 0 (11 passed, 0 failed, 0 skipped)
 - **문서 갱신:** `docs/STATUS.md`에 전체 203개 통합 검증 결과 반영 완료. 커밋·푸시·배포 미실시.
+
+### 로컬 커밋 완료 (2026-12-06)
+- **브랜치 / 커밋 SHA:** `dev` / `de8934a` (로컬 커밋만 수행, 원격 푸시·배포 없음)
+
+---
+
+## Task 6: 인수 공백 보완 — AC-04(폐기 API 키·기존 대기 delivery 지속) 및 AC-23(PROCESSING 수동 재처리 거절)
+
+- **상태:** 진행 중 (Claude 전달)
+- **담당자:** Claude (테스트 구현·실행) / Antigravity (중재·기록)
+- **선정 근거:** `docs/ACCEPTANCE_MATRIX.md`의 남은 `부분` 항목 중 기존 테스트 클래스에 최소 변경으로 결합 검증을 추가할 수 있는 AC-04와 AC-23을 선정.
+- **완료 조건:**
+  1. **AC-04:** 유효한 API 키로 이벤트를 접수해 `PENDING` delivery를 생성한 뒤, 해당 API 키를 폐기하면 새 이벤트 접수는 `401`로 거절되지만 이미 생성된 기존 `PENDING` delivery는 정상 송신(`SUCCEEDED`)됨을 검증하는 통합 테스트 추가 및 통과.
+  2. **AC-23:** `DeliveryManagementTest`에 `PROCESSING` 상태 delivery에 대한 수동 재처리(`POST .../replay`)가 `409 CONFLICT`로 거절되고 상태·시도 횟수·lease가 변경되지 않음을 검증하는 통합 테스트 추가 및 통과.
+  3. 추가한 테스트가 실제 Testcontainers로 통과함을 확인(Docker 가동 중). 커밋·푸시·배포 없음.
+
+### Task 6 결과 (Claude 보고 — 2026-12-06)
+- **변경 파일:**
+  - `backend/src/test/java/dev/flowhook/deliveries/DeliveryApiTest.java`: `revokedApiKeyRejectsNewEventsButExistingPendingDeliveryStillSucceeds` 추가 (AC-04).
+  - `backend/src/test/java/dev/flowhook/deliveries/DeliveryManagementTest.java`: `rejectsProcessingReplayWithoutChangingLease` 추가 (AC-23).
+- **실제 실행 결과:**
+  - `./gradlew --no-daemon test --tests dev.flowhook.deliveries.DeliveryApiTest --tests dev.flowhook.deliveries.DeliveryManagementTest --rerun-tasks`: BUILD SUCCESSFUL in 29s (`DeliveryApiTest` 35 + `DeliveryManagementTest` 7 = 42 tests, 0 failures, 0 errors, 0 skipped). 제품 버그 없음.
+
+---
+
+## Task 6 독립 검증 (Codex 전달)
+- **상태:** 진행 중 (Codex 검증)
+
+### Task 6 독립 검증 결과 (Codex 보고 — 2026-12-06)
+- **결과:** **보완 필요 (P2 테스트 공백 1건 + `backend/build/` 중복 복사본 재발)**
+- **세부:**
+  - AC-04 신규 테스트: 유효함.
+  - AC-23 신규 테스트(`DeliveryManagementTest.java:105-108`): `lease_expires_at` 불변 비교 누락(P2).
+  - 실행: `backend/build/`에 iCloud 충돌 복사본(`V1__create_endpoints 2.sql`)이 재발해 `clean` 없이 실행한 `--rerun-tasks`에서 42/42 컨텍스트 초기화 실패.
+- **조치:** Claude에게 `lease_expires_at` 불변 검증을 추가하고 `clean test`로 재실행하도록 지시.
+
+### Task 6 보완 1차 결과 (Claude 보고 — 2026-12-06)
+- **변경 파일:** `backend/src/test/java/dev/flowhook/deliveries/DeliveryManagementTest.java` (`status|version|current_round|lease_token|lease_expires_at::text` 전후 스냅샷 일치 검증 추가).
+- **실제 실행 결과:** `./gradlew --no-daemon clean test --tests dev.flowhook.deliveries.DeliveryApiTest --tests dev.flowhook.deliveries.DeliveryManagementTest` — BUILD SUCCESSFUL in 30s (35 + 7 = 42 tests, 0 failures/errors/skipped).
+
+---
+
+## Task 6 재검증 (Codex 전달)
+- **상태:** 진행 중 (Codex 재검증)
+
+### Task 6 재검증 결과 (Codex 보고 — 2026-12-06)
+- **결과:** **통과 (추가 결함 없음)**
+- **실제 검증 결과:**
+  - `cd backend && ./gradlew --no-daemon clean test --tests dev.flowhook.deliveries.DeliveryApiTest --tests dev.flowhook.deliveries.DeliveryManagementTest`: exit 0 (`BUILD SUCCESSFUL in 30s`, XML 합산 42 tests, 0 failures, 0 errors, 0 skipped).
+  - `revokedApiKeyRejectsNewEventsButExistingPendingDeliveryStillSucceeds` (AC-04) 및 `rejectsProcessingReplayWithoutChangingLease` (AC-23, `lease_expires_at` 포함) 모두 통과.
+- **문서 갱신:** `docs/ACCEPTANCE_MATRIX.md`의 AC-04, AC-23을 `근거 있음`으로 갱신 완료. 커밋·푸시·배포 미실시.

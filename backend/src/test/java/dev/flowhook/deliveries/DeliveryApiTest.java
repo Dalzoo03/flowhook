@@ -286,6 +286,24 @@ class DeliveryApiTest {
         mvc.perform(post(send(1))).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("SUCCEEDED"));
     }
 
+    @Test void revokedApiKeyRejectsNewEventsButExistingPendingDeliveryStillSucceeds() throws Exception {
+        mvc.perform(post("/api/projects/1/endpoints").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":\"demo\",\"url\":\"" + target() + "\",\"eventType\":\"order.created\"}"))
+                .andExpect(status().isCreated());
+        var issued = tools.jackson.databind.json.JsonMapper.builder().build().readTree(mvc.perform(post("/api/projects/1/api-keys").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":\"revoked\"}")).andExpect(status().isCreated()).andReturn().getResponse().getContentAsString());
+        String key = issued.get("key").asString();
+        mvc.perform(post("/v1/events").header("Authorization", "Bearer " + key).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"eventId\":\"before-revoke\",\"type\":\"order.created\",\"data\":{}}")).andExpect(status().isAccepted());
+        long id = jdbc.sql("SELECT id FROM public.deliveries WHERE status='PENDING'").query(Long.class).single();
+        mvc.perform(delete("/api/projects/1/api-keys/" + issued.get("id").asLong())).andExpect(status().isNoContent());
+        mvc.perform(post("/v1/events").header("Authorization", "Bearer " + key).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"eventId\":\"after-revoke\",\"type\":\"order.created\",\"data\":{}}")).andExpect(status().isUnauthorized());
+        assertEquals(1L, jdbc.sql("SELECT count(*) FROM public.events").query(Long.class).single());
+        assertEquals("SUCCEEDED", service.sendOnce(1, id).status());
+        assertEquals(1, hits.get());
+    }
+
     @Test void reservesHttpFailureWithoutAutomaticWorker() throws Exception {
         handler.set(exchange -> reply(exchange, 500, "failure".getBytes(StandardCharsets.UTF_8)));
         mvc.perform(post(send(delivery(target() + "?mode=failure")))).andExpect(status().isOk())
