@@ -450,3 +450,19 @@
 - **실제 검증 결과:**
   - `node --test scripts/tests/console-secrets.test.mjs`: exit 0 (**18/18 통과**, 실패·건너뜀 0)
   - `cd backend && ./gradlew --no-daemon clean receiverCheck assemble`: exit 0 (`BUILD SUCCESSFUL in 6s`, loopback `receiverCheck` 통과)
+
+---
+
+## Task 13: Azure 두 VM 보호키 공급 및 서명키 활성화 (2026-12-15)
+
+- **상태:** 완료
+- **수행 내용:**
+  1. Task 12 (`b71fc5b`, 서명키 준비·전환 콘솔 UI 포함) `dev` 푸시 → GitHub Actions `Azure demo CI/CD` (`49335560870`) 성공(`verify` 3m32s, `deploy` 4m46s).
+  2. 로컬 프로젝트 외부 `~/.flowhook-infra/protection-v1.key` (mode `600`, 32바이트 CSPRNG Base64) 생성 — 원문 미출력. 비비밀 SHA-256 fingerprint: `78106f914f8482327309e4c68f398463e99699098a8742d4435392b98e29ec3e`.
+  3. Azure NSG `nsg-flowhook-jpe`의 `Allow-SSH-MyIP`를 현재 단일 IP(`/32`)로 갱신.
+  4. `vm-flowhook-jpe` (`20.48.36.202`) 및 `vm-flowhook-jpe-2` (`52.140.197.81`) 양쪽의 `flowhook-azure_protection-data` 볼륨에 `v1.key` (`400:10001:10001`, 읽기 전용 마운트 `/app/protection/v1.key`)를 SSH stdin 파이프로 공급하고, 양 VM에서 디코드된 32바이트의 SHA-256 fingerprint 일치 확인.
+  5. Azure PostgreSQL `public.signing_protection_keys`에 `v1` fingerprint 등록 및 `public.endpoint_signing_configuration`을 `enabled=true, protection_key_id='v1', cutover_enabled=true`로 갱신.
+- **실제 검증 결과:**
+  - `vm-flowhook-jpe`: `GET http://127.0.0.1:8080/actuator/health/readiness` → `{"status":"UP"} HTTP=200` (`app`, `receiver` Up)
+  - `vm-flowhook-jpe-2`: `GET http://127.0.0.1:8080/actuator/health/readiness` → `{"status":"UP"} HTTP=200` (`app`, `receiver` Up)
+- **운영 참고:** 공개 HTTPS/도메인은 사용자 결정에 따라 제외. 두 VM은 매일 03:00 KST 자동 종료 정책을 따름.

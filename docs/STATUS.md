@@ -14,7 +14,7 @@
 | 비동기 신뢰성 | DB worker·재시도/backoff/429·DEAD·수동 재처리·lease/UNKNOWN 회수·늦은 결과 방어 | 정확한100개 작업 종료·복구 실험 등 |
 | 관리·수신 | 콘솔 조회/필터/이력, HMAC 검증·수신 DB 멱등성 | 운영 로그의 비밀 비노출·한 전달 추적 등 인수 근거 |
 | 기존 배포 기반 | Azure 관리형PG·앱VM2대·Nginx·관측, dev 기반 GitHub CI→ECR digest 순차 배포 근거 | 이번 개선 미배포, 현재 원격 상태 미조회 |
-| endpoint별 키 | A1~B2 로컬 구현·검증 완료 | 실제 보호키/receiver 등록·두 서버 rollout·운영 전환 미실행 |
+| endpoint별 키 | A1~B2 + 콘솔 준비/전환 UI + Azure 두 VM 보호키(`v1`) 공급·활성화(`enabled=true`, `cutover_enabled=true`) 및 readiness `UP` 확인 | 실제 운영 endpoint별 개별 키 발급·수신기 등록 실습 |
 | 공개 시연 | SSH 터널을 통한 제한 데모 근거 | 공개 HTTPS/도메인, 최종 사용자 실습·시연 |
 
 기존 운영 근거는 [045](progress/045-dev-deployment.md) 및 [2026-12-01 목표 검토](PROJECT_REVIEW.md)를 따른다. 지금 서버가 켜져 있거나 정상이라는 새 확인은 하지 않았다.
@@ -79,4 +79,4 @@ Nginx 진입점 단일장애점, DB HA 꺼짐, DB 백업 복원·장기 부하/�
 - [043 이전 현황 원문](progress/043-status-before-review.md) · [044 정리/인수표](progress/044-cleanup-and-acceptance.md) · [045 dev 배포](progress/045-dev-deployment.md)
 - [PRD](PRD.md) · [기능 명세](FUNCTIONAL_SPEC.md) · [로드맵](FLOWHOOK_PROJECT_ROADMAP.md) · [측정 규칙](DEBUGGING_AND_MEASUREMENT.md)
 
-2026-12-06 후속 작업에서 로컬 Docker 기반 전체 JUnit **203개** 일괄 통과를 확인했고([작업 로그](work-log.md)), 커밋·푸시·원격 작업은 아직 수행하지 않았다.
+2026-12-15 기준 서명키 준비·명시 전환 콘솔 UI(`b71fc5b`, Node 18/18 통과)와 Azure 두 VM 보호키(`v1`) 공급·활성화(`enabled=true`, `cutover_enabled=true`, 두 VM readiness `UP`)까지 완료했다([작업 로그](work-log.md)). 공개 HTTPS/도메인은 제외한다.
