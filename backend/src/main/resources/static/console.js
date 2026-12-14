@@ -89,11 +89,14 @@ function editForm(title, fields, submitLabel, save) {
   const errorBox = el("div", "", "error"); errorBox.setAttribute("role", "alert");
   const submit = el("button", submitLabel, "primary"); submit.type = "submit";
   form.append(errorBox, submit); root.append(form);
+  let submitting = false;
   form.addEventListener("submit", async event => {
-    event.preventDefault(); submit.disabled = true; errorBox.textContent = "";
+    event.preventDefault();
+    if (submitting) return;
+    submitting = true; submit.disabled = true; errorBox.textContent = "";
     try { await save(Object.fromEntries(new FormData(form))); }
     catch (error) { errorBox.textContent = errorText(error); }
-    finally { submit.disabled = false; }
+    finally { submitting = false; submit.disabled = false; }
   });
   return root;
 }
@@ -210,6 +213,39 @@ function revokeKey(key) {
   const root = openModal("API 키 폐기"); root.append(el("p", `‘${key.name}’ 키를 폐기하면 이 키의 이벤트 접수가 즉시 차단됩니다. 되돌릴 수 없습니다.`));
   root.append(button("취소", () => modal.close()), button("키 폐기", async () => { await api(path, {method:"DELETE"}); modal.close(); await render(); notify("API 키를 폐기했습니다."); }, "danger"));
 }
+function prepareSigningKeyForm(endpoint) {
+  const path = projectPath(`/endpoints/${endpoint.id}/signing-keys`);
+  editForm("새 서명키 준비", form => {
+    form.append(el("p", "현재 전달과 기존 키는 유지되며 새 후보 키를 발급합니다. 원문은 다음 화면에서 한 번만 표시됩니다.", "help"));
+  }, "새 키 준비", async () => {
+    const current = modalScope(), user = state.user, project = state.project;
+    const result = await api(path, {method:"POST"});
+    if (!current()) { if (user === state.user && String(project) === String(state.project)) await render(); return; }
+    const root = openModal("새 서명키가 준비되었습니다");
+    root.append(el("p", "키 원문은 지금 한 번만 표시됩니다. 수신 서버에 등록·재시작한 뒤 ‘준비 키 전환’을 실행하세요.", "warning"));
+    details(root, [["준비 키 ID", result.signingKeyId],["확인 URL", result.expectedUrl]]);
+    root.append(el("pre", result.signingKey, "key"));
+    root.append(button("서명키 복사", async () => { await navigator.clipboard.writeText(result.signingKey); notify("서명키를 복사했습니다. 안전한 곳에 보관하세요."); }), button("보관했습니다 · 닫기", () => modal.close(), "primary"));
+    await render();
+  });
+}
+function activateSigningKeyForm(endpoint) {
+  const path = projectPath(`/endpoints/${endpoint.id}/signing-keys/activate`);
+  editForm("준비 키 전환", form => {
+    details(form, [["현재 키", endpoint.signingKeyId ?? "legacy"],["전환할 준비 키", endpoint.preparedSigningKeyId],["확인 URL", endpoint.url]]);
+    const label = el("label", "수신 서버에 새 서명키 등록 및 재시작을 완료했습니다"), box = el("input");
+    box.type = "checkbox"; box.name = "receiverReady"; box.required = true; label.prepend(box); form.append(label);
+  }, "서명키 전환", async values => {
+    if (!values.receiverReady) throw new Error("수신 서버 준비 완료를 확인해 주세요.");
+    const current = modalScope(), user = state.user, project = state.project;
+    const sameSession = () => user === state.user && String(project) === String(state.project);
+    try {
+      await api(path, {method:"POST", body:{signingKeyId:endpoint.preparedSigningKeyId, expectedCurrentKeyId:endpoint.signingKeyId ?? null, expectedUrl:endpoint.url, receiverReady:true}});
+    } catch (error) { if (sameSession()) await render(); if (current()) throw error; return; }
+    if (!current()) { if (sameSession()) await render(); return; }
+    modal.close(); await render(); notify("서명키를 전환했습니다.");
+  });
+}
 function filters(panel) {
   const form = el("form", null, "filters");
   const label = el("label", "상태"), select = el("select"); select.name = "status";
@@ -249,7 +285,7 @@ async function render() {
     loading.remove();
     const rows = paged ? result.content : result;
     if (!rows.length) empty(panel, "아직 표시할 내역이 없습니다", state.view === "deliveries" ? "검색 조건을 바꾸거나 새로운 이벤트를 접수해 보세요." : state.view === "events" ? "API 키로 이벤트를 접수하면 여기에 표시됩니다." : "오른쪽 위 버튼에서 새 항목을 등록하세요.");
-    else if (state.view === "endpoints") table(panel, ["이름", "수신 URL", "이벤트 유형", "상태", "관리"], rows.map(r => [r.name, r.url, r.eventType, badge(r.active ? "활성" : "비활성"), button("수정", () => endpointForm(r))]));
+    else if (state.view === "endpoints") table(panel, ["이름", "수신 URL", "이벤트 유형", "상태", "서명키", "관리"], rows.map(r => { const actions = el("div"); actions.append(button("수정", () => endpointForm(r)), button("새 키 준비", () => prepareSigningKeyForm(r))); if (r.preparedSigningKeyId) actions.append(button("준비 키 전환", () => activateSigningKeyForm(r))); return [r.name, r.url, r.eventType, badge(r.active ? "활성" : "비활성"), (r.signingKeyId ?? "legacy") + (r.preparedSigningKeyId ? ` (준비: ${r.preparedSigningKeyId})` : ""), actions]; }));
     else if (state.view === "api-keys") table(panel, ["이름", "키 접두사", "발급 시각", "상태", "관리"], rows.map(r => [r.name, r.prefix, time(r.createdAt), badge(r.revokedAt ? "폐기됨" : "활성"), r.revokedAt ? time(r.revokedAt) : button("폐기", () => revokeKey(r), "danger")]));
     else if (state.view === "events") table(panel, ["이벤트 ID", "유형", "전달 수", "접수 시각", "상세"], rows.map(r => [r.eventId, r.type, r.matchedDeliveryCount, time(r.receivedAt), button("원본 보기", () => eventDetail(r.id))]));
     else table(panel, ["전달 ID", "이벤트 ID", "대상 ID", "상태", "HTTP", "시도 / 회차", "상세"], rows.map(r => [r.id, r.eventId, r.endpointId, badge(r.status), r.httpStatus, `${r.attemptCount} / ${r.currentRound}`, button("전달 보기", () => deliveryDetail(r.id))]));

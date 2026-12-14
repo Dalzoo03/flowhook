@@ -400,3 +400,53 @@
   - `deploy`: 1차 시도에서 Maven Central 일시적 `429` 발생 후 `--failed` 재실행으로 통과 (`4m 14s`, 불변 이미지 빌드·푸시 및 Azure VM 배포·readiness 완료)
 - **남은 운영자 수동 절차 (비밀 원문 비노출 원칙):**
   - 두 VM에 동일 32바이트 AES 보호키 파일(`/app/protection/<id>.key`, mode `600`/`400`) 공급 및 `signing_protection_keys` 테이블에 SHA-256 fingerprint 등록 → 준비 확인 후 `endpoint_signing_configuration`의 `enabled`/`cutover_enabled` 활성화([ENDPOINT_KEY_MIGRATION.md](ENDPOINT_KEY_MIGRATION.md) 참고).
+
+---
+
+## Task 12: 서명키 교체(준비·명시 전환) 콘솔 UI 구현 및 회귀 테스트
+
+- **상태:** 진행 중 (Claude 전달)
+- **담당자:** Claude (구현·Node 테스트) / Codex (독립 리뷰·검증) / Antigravity (중재·기록)
+- **목표:** 이미 구현된 백엔드 서명키 준비(`POST /api/projects/{project}/endpoints/{id}/signing-keys`)와 명시 전환(`POST /api/projects/{project}/endpoints/{id}/signing-keys/activate`) API를 관리 콘솔(`console.js`)에 연결해, 브라우저에서 기존 endpoint의 서명키 준비 → 원문 1회 확인 → 수신기 등록 확인 후 명시 전환까지 완료할 수 있게 한다.
+- **완료 조건:**
+  1. 전달 대상 목록(`endpoints` 뷰)에 현재 서명키 ID(또는 legacy 표시), 준비 키 ID(`preparedSigningKeyId`)와 **"새 키 준비"**, (준비 키가 있을 때) **"준비 키 전환"** 액션을 추가한다.
+  2. **새 키 준비:** 확인 모달 → `POST .../signing-keys` 호출 → `modalScope()`로 늦은 응답 방어(모달 닫기/로그아웃/프로젝트 변경 시 비밀 모달 절대 미노출, 같은 user/project면 목록만 갱신) → 원문 1회 표시(`signingKeyId`, `expectedUrl`, `signingKey` 복사 버튼) + 목록 갱신.
+  3. **준비 키 전환:** `POST .../signing-keys/activate` 모달에서 `signingKeyId`(=`endpoint.preparedSigningKeyId`), `expectedCurrentKeyId`(=`endpoint.signingKeyId ?? null`), `expectedUrl`(=`endpoint.url`), 수신기 등록 완료 체크박스(`receiverReady`) 확인 후 요청 → 성공 시 모달 닫고 목록 갱신, 409 등 오류 시 안내 메시지 표시.
+  4. `scripts/tests/console-secrets.test.mjs`에 새 키 준비 모달의 늦은 응답 방어(`none`/`close`/`logout`/`other-project`/`new-modal`) 회귀 테스트 추가 및 통과.
+  5. 커밋·푸시·배포 없음.
+
+### Task 12 결과 (Claude 보고 — 2026-12-15)
+- **수정 파일:**
+  - `backend/src/main/resources/static/console.js`: `revokeKey` 뒤에 `prepareSigningKeyForm`, `activateSigningKeyForm` 추가; `endpoints` 테이블에 서명키 컬럼(현재 키/legacy + 준비 키)과 `새 키 준비`/`준비 키 전환` 버튼 추가.
+  - `scripts/tests/console-secrets.test.mjs`: `prepareSigningKeyForm`에 5가지 늦은 응답 시나리오 검증 추가.
+- **실제 실행 결과:**
+  - `node --test scripts/tests/console-secrets.test.mjs`: **15/15 통과** (실패 0)
+  - `cd backend && ./gradlew --no-daemon clean receiverCheck assemble`: BUILD SUCCESSFUL
+
+---
+
+## Task 12 독립 검증 (Codex 전달)
+- **상태:** 진행 중 (Codex 검증)
+
+### Task 12 독립 검증 결과 (Codex 보고 — 2026-12-15)
+- **검증 실행:** `node --test scripts/tests/console-secrets.test.mjs` **15/15 통과**, `clean receiverCheck assemble` **성공(6s)**.
+- **보완 지적:**
+  1. `editForm`에 in-flight 재진입 가드(`inFlight`) 추가.
+  2. `activateSigningKeyForm`에도 `modalScope()` 가드를 적용해 늦은 응답이 다른 모달을 닫지 않게 방어.
+  3. `console-secrets.test.mjs`에 `activateSigningKeyForm`의 경로·method·4필드 payload·미체크 거절·늦은 응답 방어 테스트 추가.
+- **조치:** Claude에게 위 3건 최소 보완 지시.
+
+### Task 12 보완 결과 (Claude 보고 — 2026-12-15)
+- `editForm` `submitting` 재제출 가드, `activateSigningKeyForm` `modalScope` 가드(오류 경로 포함), `console-secrets.test.mjs` `activateSigningKeyForm` 테스트 3건 추가.
+- `node --test scripts/tests/console-secrets.test.mjs`: **18/18 통과**, `clean receiverCheck assemble`: **BUILD SUCCESSFUL**.
+
+---
+
+## Task 12 재검증 (Codex 전달)
+- **상태:** 진행 중 (Codex 재검증)
+
+### Task 12 재검증 결과 (Codex 보고 — 2026-12-15)
+- **결과:** **통과 (추가 차단 결함 없음)**
+- **실제 검증 결과:**
+  - `node --test scripts/tests/console-secrets.test.mjs`: exit 0 (**18/18 통과**, 실패·건너뜀 0)
+  - `cd backend && ./gradlew --no-daemon clean receiverCheck assemble`: exit 0 (`BUILD SUCCESSFUL in 6s`, loopback `receiverCheck` 통과)
