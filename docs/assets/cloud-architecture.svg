@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" width="980" height="620" role="img" aria-label="FlowHook Cloud Infrastructure Architecture">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.4; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .card-blue { fill: #ffffff; stroke: #2563eb; stroke-width: 1.7; }
+      .card-amber { fill: #ffffff; stroke: #d97706; stroke-width: 1.7; }
+      .card-green { fill: #ffffff; stroke: #16a34a; stroke-width: 1.7; }
+      .vnet { fill: #f8fafc; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 6 4; }
+      .subcard { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+      .keybox { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.2; }
+      .nsg { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.1; }
+      .h1 { font: 700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+      .h2 { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+      .h3 { font: 700 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+      .sub { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .tiny { font: 500 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .blue { fill: #1d4ed8; }
+      .amber { fill: #b45309; }
+      .green { fill: #15803d; }
+      .purple { fill: #6d28d9; }
+      .red { fill: #b91c1c; }
+      .mono { font: 500 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#d97706" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#16a34a" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#7c3aed" />
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect class="bg" x="0" y="0" width="980" height="620" rx="14" />
+
+  <!-- Title -->
+  <text x="24" y="34" class="h1">FlowHook Cloud Infrastructure Architecture</text>
+  <text x="24" y="52" class="sub">GitHub Actions (OIDC) · AWS ECR (Immutable Images) · Azure VNet (2 App VMs + Private PostgreSQL 17)</text>
+
+  <!-- ================= TOP ROW: CI/CD & REGISTRY ================= -->
+  <rect class="card" x="24" y="68" width="206" height="82" rx="10" />
+  <text x="40" y="92" class="h2">Developer (dev)</text>
+  <text x="40" y="111" class="sub">Java 21 · Spring Boot · Flyway</text>
+  <text x="40" y="130" class="mono sub">git push origin dev</text>
+
+  <rect class="card-blue" x="284" y="68" width="322" height="82" rx="10" />
+  <text x="300" y="92" class="h2">GitHub Actions (CI / CD)</text>
+  <text x="300" y="111" class="sub">1) verify: JUnit · Node · Python · receiverCheck</text>
+  <text x="300" y="130" class="sub">2) deploy: AWS/Azure OIDC → Sequential Rollout</text>
+
+  <rect class="card-amber" x="660" y="68" width="296" height="82" rx="10" />
+  <text x="676" y="92" class="h2">AWS ECR (Container Registry)</text>
+  <text x="676" y="111" class="sub">Immutable Commit SHA Images: app / receiver</text>
+  <text x="676" y="130" class="mono amber">LABEL dev.flowhook.signing-keys=1</text>
+
+  <!-- CI/CD arrows -->
+  <path d="M230 109 L280 109" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arr-blue)" />
+  <path d="M606 109 L656 109" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#arr-amber)" />
+
+  <!-- ================= LEFT: OPERATOR ACCESS ================= -->
+  <rect class="card-green" x="24" y="216" width="166" height="128" rx="10" />
+  <text x="38" y="240" class="h2">Operator Workstation</text>
+  <text x="38" y="259" class="sub">SSH Tunnel (Single /32 IP)</text>
+  <text x="38" y="280" class="mono">localhost:18082 → Console</text>
+  <text x="38" y="297" class="mono">localhost:13000 → Grafana</text>
+  <text x="38" y="321" class="mono purple">Out-of-band AES Key Supply</text>
+
+  <!-- ================= AZURE VNET BOUNDARY ================= -->
+  <rect class="vnet" x="226" y="176" width="730" height="422" rx="14" />
+  <text x="244" y="200" class="h2 blue">Azure Region · Virtual Network (Private VNet)</text>
+
+  <rect class="nsg" x="646" y="183" width="294" height="24" rx="6" />
+  <text x="658" y="199" class="tiny red">NSG: SSH 22 (/32) Only · 8080 / 5432 / 9090 Blocked</text>
+
+  <!-- snet-app -->
+  <rect class="panel" x="244" y="216" width="694" height="252" rx="10" />
+  <text x="260" y="236" class="tiny">snet-app (10.30.0.0/24) · 2 App VMs (Ubuntu 24.04 · Auto-Shutdown Schedule)</text>
+
+  <!-- VM 1 -->
+  <rect class="card" x="260" y="248" width="322" height="206" rx="10" />
+  <text x="274" y="269" class="h2">App VM 1</text>
+  <text x="512" y="269" class="mono sub">10.30.0.4</text>
+
+  <rect class="subcard" x="274" y="279" width="294" height="42" rx="7" />
+  <text x="286" y="297" class="h3">Nginx LB (:8082) + Prometheus / Grafana (:3000)</text>
+  <text x="286" y="312" class="tiny">Load balancing across VM1 &amp; VM2 · Metrics scraping</text>
+
+  <rect class="card-blue" x="274" y="329" width="142" height="68" rx="7" />
+  <text x="284" y="347" class="h3">app (:8080)</text>
+  <text x="284" y="362" class="tiny">API · Console · Worker</text>
+  <text x="284" y="376" class="tiny green">readiness: UP</text>
+  <text x="284" y="390" class="mono purple">/app/protection:ro</text>
+
+  <rect class="card" x="426" y="329" width="142" height="68" rx="7" />
+  <text x="436" y="347" class="h3">receiver (:9090)</text>
+  <text x="436" y="362" class="tiny">Docker internal only</text>
+  <text x="436" y="376" class="tiny">Key ID HMAC Verify</text>
+  <text x="436" y="390" class="mono purple">/app/receiver-keys:ro</text>
+
+  <rect class="keybox" x="274" y="405" width="294" height="38" rx="6" />
+  <text x="286" y="421" class="tiny purple">AES-256 Protection Key v1.key (mode 400 · UID 10001)</text>
+  <text x="286" y="435" class="tiny">Rollback compatibility floor enforced by deploy script</text>
+
+  <!-- VM 2 -->
+  <rect class="card" x="602" y="248" width="320" height="206" rx="10" />
+  <text x="616" y="269" class="h2">App VM 2</text>
+  <text x="852" y="269" class="mono sub">10.30.0.5</text>
+
+  <rect class="subcard" x="616" y="279" width="292" height="42" rx="7" />
+  <text x="628" y="297" class="h3">node-exporter + Identical App / Receiver Pair</text>
+  <text x="628" y="312" class="tiny">30s lease recovery &amp; continuous delivery on VM1 failure</text>
+
+  <rect class="card-blue" x="616" y="329" width="141" height="68" rx="7" />
+  <text x="626" y="347" class="h3">app (:8080)</text>
+  <text x="626" y="362" class="tiny">API · Console · Worker</text>
+  <text x="626" y="376" class="tiny green">readiness: UP</text>
+  <text x="626" y="390" class="mono purple">/app/protection:ro</text>
+
+  <rect class="card" x="767" y="329" width="141" height="68" rx="7" />
+  <text x="777" y="347" class="h3">receiver (:9090)</text>
+  <text x="777" y="362" class="tiny">Docker internal only</text>
+  <text x="777" y="376" class="tiny">Key ID HMAC Verify</text>
+  <text x="777" y="390" class="mono purple">/app/receiver-keys:ro</text>
+
+  <rect class="keybox" x="616" y="405" width="292" height="38" rx="6" />
+  <text x="628" y="421" class="tiny purple">Identical AES-256 Key v1.key (SHA-256 Fingerprint Verified)</text>
+  <text x="628" y="435" class="tiny">Rollback compatibility floor enforced by deploy script</text>
+
+  <!-- snet-postgres -->
+  <rect class="panel" x="244" y="482" width="694" height="104" rx="10" />
+  <text x="260" y="501" class="tiny">snet-postgres (10.30.1.0/24 · Private VNet Delegated · Public Access Disabled)</text>
+
+  <rect class="card-blue" x="260" y="510" width="662" height="66" rx="8" />
+  <text x="276" y="529" class="h2">Azure Database for PostgreSQL 17 (TLS 1.3 verify-full)</text>
+  <text x="276" y="547" class="tiny">• public (Flyway V1~V12): events · endpoints · deliveries · delivery_attempts · SPRING_SESSION · endpoint_signing_keys (AES-GCM)</text>
+  <text x="276" y="563" class="tiny">• signing_protection_keys (SHA-256 verifier) · endpoint_signing_configuration (enabled=true, cutover=true) · demo_receiver (idempotency)</text>
+
+  <!-- ================= CONNECTIONS ================= -->
+  <!-- ECR -> VM1 & VM2 -->
+  <path d="M768 150 L768 168 L421 168 L421 244" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#arr-amber)" />
+  <path d="M808 150 L808 244" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#arr-amber)" />
+
+  <!-- Operator SSH -> VM1 Nginx -->
+  <path d="M190 296 L270 296" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arr-green)" />
+  <!-- Operator out-of-band key pipe -> VM1 -->
+  <path d="M107 344 L107 424 L270 424" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-purple)" />
+
+  <!-- Nginx -> VM2 app -->
+  <path d="M568 300 L590 300 L590 363 L612 363" stroke="#16a34a" stroke-width="1.8" fill="none" marker-end="url(#arr-green)" />
+  <!-- App <-> Receiver -->
+  <path d="M416 363 L424 363" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)" />
+  <path d="M757 363 L765 363" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)" />
+
+  <!-- VM1 & VM2 -> PostgreSQL -->
+  <path d="M421 454 L421 506" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arr-blue)" />
+  <path d="M762 454 L762 506" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arr-blue)" />
+</svg>

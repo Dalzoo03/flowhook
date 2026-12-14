@@ -10,7 +10,11 @@
 
 ---
 
-## 핵심 아키텍처
+## 클라우드 인프라 아키텍처
+
+![FlowHook Cloud Infrastructure Architecture](docs/assets/cloud-architecture.svg)
+
+## 애플리케이션 전달 흐름
 
 ```mermaid
 flowchart LR
@@ -54,7 +58,7 @@ SPRING_PROFILES_ACTIVE=local ./scripts/backend.sh
 |---|---|---|
 | **백엔드 JUnit (Testcontainers)** | 커밋 `c69365b` 일괄 실행 **205/206** (로컬 컨테이너 일시 SSL 오류 1건) + `FlywayMigrationTest` 표적 재실행 **4/4 통과** · `receiverCheck assemble` 통과 | [작업 로그](docs/work-log.md) |
 | **100건 강제 종료·복구 (SC-004)** | 100개 이벤트 처리 중 `SIGKILL`(PENDING 96 / PROCESSING 1 / SUCCEEDED 3) → 재기동 `35.8s` 만에 **100/100 `SUCCEEDED`**, 수신기 고유 업무 적용 **100건(중복 0)** | [원본 JSON](docs/experiments/sc004-crash-100/summary.json) |
-| **프론트엔드 비밀 모달 회귀** | 닫기·로그아웃·프로젝트/모달 전환 후 늦은 응답 차단 **Node 10/10 통과** | [테스트](scripts/tests/console-secrets.test.mjs) |
+| **프론트엔드 비밀 모달·전환 UI 회귀** | 닫기·로그아웃·프로젝트/모달 전환 후 늦은 응답 차단 및 키 준비/전환 UI 검증 **Node 18/18 통과** | [테스트](scripts/tests/console-secrets.test.mjs) |
 | **배포·롤백 하한 도구** | 격리 Compose·로컬 레지스트리 다운그레이드 차단 **Python 22/22 통과** | [배포 스크립트](scripts/deploy-azure.sh) |
 | **CI / CD (Azure)** | `dev` 푸시 → GitHub Actions `verify` + `deploy` 성공(ECR 불변 이미지 · Azure VM 배포 · readiness 통과) | [워크플로](.github/workflows/azure-deploy.yml) |
 
@@ -73,4 +77,4 @@ SPRING_PROFILES_ACTIVE=local ./scripts/backend.sh
 ## 명시적 한계
 
 - 외부 HTTP는 at-least-once 전달이며 수신기 멱등성에 의존합니다(exactly-once 미보장).
-- 현재 Azure 데모는 단일 Nginx 진입점·DB HA 비활성·SSH 터널 기반이며, 공개 HTTPS/도메인 및 운영 VM 보호키 수동 공급은 별도 운영 절차([ENDPOINT_KEY_MIGRATION.md](docs/ENDPOINT_KEY_MIGRATION.md))를 따릅니다.
+- 현재 Azure 데모는 단일 Nginx 진입점·DB HA 비활성·SSH 터널 기반이며, 공개 HTTPS/도메인은 제외했습니다. 두 Azure VM에 보호키(`v1`) 공급 및 서명키 활성화(`enabled=true`, `cutover_enabled=true`)까지 완료했습니다([운영 절차](docs/ENDPOINT_KEY_MIGRATION.md)).
