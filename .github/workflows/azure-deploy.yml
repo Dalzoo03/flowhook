@@ -45,51 +45,50 @@ jobs:
     environment: demo
     permissions:
       contents: read
+      packages: write
       id-token: write
     env:
-      AWS_REGION: ${{ vars.AWS_REGION }}
-      ECR_REGISTRY: ${{ vars.ECR_REGISTRY }}
       AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
       AZURE_VM_NAMES: ${{ vars.AZURE_VM_NAMES }}
       AZURE_LOCATION: japaneast
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: AWS short-lived credentials
-        uses: aws-actions/configure-aws-credentials@ff717079ee2060e4bcee96c4779b553acc87447c # v4
-        with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
       - name: Azure federated login
         uses: Azure/login@8216e11d8cd9b42fe925c852af8e76311ff067ac # v2
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-      - name: Build and publish immutable commit images
+      - name: Build and publish immutable commit images to GHCR
         id: images
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
-          aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY"
+          owner="$(printf '%s' "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')"
+          registry="ghcr.io/$owner"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           for target in app receiver; do
-            repository="flowhook-$target"
-            if aws ecr describe-images --repository-name "$repository" --image-ids "imageTag=$GITHUB_SHA" > /tmp/image.json 2>/tmp/image-error; then
+            image="$registry/flowhook-$target:$GITHUB_SHA"
+            if docker buildx imagetools inspect "$image" > /tmp/image.txt 2>/dev/null; then
               echo "Reusing published commit image for $target"
-            elif grep -q ImageNotFoundException /tmp/image-error; then
-              docker build --platform linux/amd64 --target "$target" -f backend/Dockerfile -t "$ECR_REGISTRY/$repository:$GITHUB_SHA" .
-              docker push "$ECR_REGISTRY/$repository:$GITHUB_SHA"
             else
-              cat /tmp/image-error >&2
-              exit 1
+              docker build --platform linux/amd64 --target "$target" -f backend/Dockerfile -t "$image" .
+              docker push "$image"
             fi
-            digest=$(aws ecr describe-images --repository-name "$repository" --image-ids "imageTag=$GITHUB_SHA" --query 'imageDetails[0].imageDigest' --output text)
-            echo "$target=$ECR_REGISTRY/$repository@$digest" >> "$GITHUB_OUTPUT"
+            digest="$(docker buildx imagetools inspect "$image" --format '{{json .Manifest.Digest}}' | tr -d '"')"
+            echo "$target=$registry/flowhook-$target@$digest" >> "$GITHUB_OUTPUT"
           done
+          echo "registry=$registry" >> "$GITHUB_OUTPUT"
       - name: Start the existing VM and deploy protected image credentials
         env:
           APP_IMAGE: ${{ steps.images.outputs.app }}
           RECEIVER_IMAGE: ${{ steps.images.outputs.receiver }}
+          CONTAINER_REGISTRY: ${{ steps.images.outputs.registry }}
+          REGISTRY_USERNAME: ${{ github.actor }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           IFS=, read -r -a vms <<< "$AZURE_VM_NAMES"
           test "${#vms[@]}" -gt 0
@@ -100,4 +99,4 @@ jobs:
           done
       - name: Remove runner registry login
         if: always()
-        run: docker logout "$ECR_REGISTRY" || true
+        run: docker logout ghcr.io || true

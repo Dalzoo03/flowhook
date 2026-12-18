@@ -60,7 +60,7 @@ SPRING_PROFILES_ACTIVE=local ./scripts/backend.sh
 | **100건 강제 종료·복구 (SC-004)** | 100개 이벤트 처리 중 `SIGKILL`(PENDING 96 / PROCESSING 1 / SUCCEEDED 3) → 재기동 `35.8s` 만에 **100/100 `SUCCEEDED`**, 수신기 고유 업무 적용 **100건(중복 0)** | [원본 JSON](docs/experiments/sc004-crash-100/summary.json) |
 | **프론트엔드 비밀 모달·전환 UI 회귀** | 닫기·로그아웃·프로젝트/모달 전환 후 늦은 응답 차단 및 키 준비/전환 UI 검증 **Node 18/18 통과** | [테스트](scripts/tests/console-secrets.test.mjs) |
 | **배포·롤백 하한 도구** | 격리 Compose·로컬 레지스트리 다운그레이드 차단 **Python 22/22 통과** | [배포 스크립트](scripts/deploy-azure.sh) |
-| **CI / CD (Azure)** | `dev` 푸시 → GitHub Actions `verify` + `deploy` 성공(ECR 불변 이미지 · Azure VM 배포 · readiness 통과) | [워크플로](.github/workflows/azure-deploy.yml) |
+| **CI / CD (Azure)** | `dev` 푸시 → GitHub Actions `verify` + `deploy` 성공(GHCR 불변 이미지 · Azure VM 배포 · readiness 통과) | [워크플로](.github/workflows/azure-deploy.yml) |
 
 ---
 

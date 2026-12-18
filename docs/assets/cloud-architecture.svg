@@ -42,7 +42,7 @@
 
   <!-- Title -->
   <text x="24" y="34" class="h1">FlowHook Cloud Infrastructure Architecture</text>
-  <text x="24" y="52" class="sub">GitHub Actions (OIDC) · AWS ECR (Immutable Images) · Azure VNet (2 App VMs + Private PostgreSQL 17)</text>
+  <text x="24" y="52" class="sub">GitHub Actions (OIDC) · GitHub Container Registry (GHCR) · Azure VNet (2 App VMs + Private PostgreSQL 17)</text>
 
   <!-- ================= TOP ROW: CI/CD & REGISTRY ================= -->
   <rect class="card" x="24" y="68" width="206" height="82" rx="10" />
@@ -53,10 +53,10 @@
   <rect class="card-blue" x="284" y="68" width="322" height="82" rx="10" />
   <text x="300" y="92" class="h2">GitHub Actions (CI / CD)</text>
   <text x="300" y="111" class="sub">1) verify: JUnit · Node · Python · receiverCheck</text>
-  <text x="300" y="130" class="sub">2) deploy: AWS/Azure OIDC → Sequential Rollout</text>
+  <text x="300" y="130" class="sub">2) deploy: GHCR + Azure OIDC → Sequential Rollout</text>
 
   <rect class="card-amber" x="660" y="68" width="296" height="82" rx="10" />
-  <text x="676" y="92" class="h2">AWS ECR (Container Registry)</text>
+  <text x="676" y="92" class="h2">GitHub Container Registry (GHCR)</text>
   <text x="676" y="111" class="sub">Immutable Commit SHA Images: app / receiver</text>
   <text x="676" y="130" class="mono amber">LABEL dev.flowhook.signing-keys=1</text>
 
