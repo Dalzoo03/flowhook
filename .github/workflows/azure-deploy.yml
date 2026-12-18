@@ -75,7 +75,7 @@ jobs:
             if docker buildx imagetools inspect "$image" > /tmp/image.txt 2>/dev/null; then
               echo "Reusing published commit image for $target"
             else
-              docker build --platform linux/amd64 --target "$target" -f backend/Dockerfile -t "$image" .
+              docker build --platform linux/amd64 --target "$target" --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -f backend/Dockerfile -t "$image" .
               docker push "$image"
             fi
             digest="$(docker buildx imagetools inspect "$image" --format '{{json .Manifest.Digest}}' | tr -d '"')"
